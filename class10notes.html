@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4eb">
+  <meta name="description" content="Class 10 subject and chapter wise notes study area.">
+  <title>Class 10th Notes | Target Education</title>
+  <link rel="icon" type="image/svg+xml" href="titlebar.svg">
+  <style>
+    :root {
+      --gold: #a77c13;
+      --gold-deep: #79590f;
+      --gold-soft: #f5ecd5;
+      --paper: #f7f4eb;
+      --ink: #211f18;
+      --muted: #686255;
+      --line: rgba(132,98,20,.18);
+      --white: #fff;
+      --teal: #236f68;
+      --shadow: 0 18px 50px rgba(58,48,25,.11);
+      font-family: Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { min-width: 320px; margin: 0; color: var(--ink); background: var(--paper); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1180px,calc(100% - 48px)); margin-inline: auto; }
+    .topbar { position: sticky; z-index: 30; top: 0; border-bottom: 1px solid var(--line); background: rgba(255,255,252,.94); backdrop-filter: blur(16px); }
+    .nav { display: flex; min-height: 72px; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-mark { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--gold-deep); background: linear-gradient(145deg,#fff,var(--gold-soft)); }
+    .brand-mark svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .brand strong { display: block; font: 600 16px Georgia,serif; }
+    .brand small { display: block; margin-top: 2px; color: var(--muted); font-size: 9px; letter-spacing: .11em; text-transform: uppercase; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .nav-button { display: inline-flex; min-height: 40px; align-items: center; gap: 7px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: #604b13; font-size: 10px; font-weight: 800; }
+    .nav-button svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .hero { position: relative; overflow: hidden; padding: 48px 0 38px; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 82% 10%,rgba(212,175,55,.15),transparent 30%),linear-gradient(145deg,#fff,#f8f5ec); }
+    .hero::after { position: absolute; right: -170px; bottom: -290px; width: 520px; height: 520px; border: 1px solid rgba(132,98,20,.1); border-radius: 50%; content: ""; }
+    .hero-content { position: relative; z-index: 1; max-width: 760px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--teal); font-size: 9px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .eyebrow::before { width: 20px; height: 1px; background: currentColor; content: ""; }
+    h1 { margin: 12px 0 8px; font: 500 clamp(38px,6vw,62px)/1 Georgia,serif; letter-spacing: -.05em; }
+    h1 span { color: var(--gold-deep); }
+    .hero p { max-width: 620px; margin: 0; color: var(--muted); font-size: 13px; }
+    .study-area { padding: 36px 0 72px; }
+    .selection-panel { overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: var(--white); box-shadow: var(--shadow); }
+    .selection-head { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
+    .selection-section { min-width: 0; padding: 20px 22px; }
+    .selection-section + .selection-section { border-left: 1px solid var(--line); }
+    .selection-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .selection-title span { color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .step-count { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 50%; color: var(--gold-deep); background: var(--gold-soft); font-size: 9px; }
+    .subject-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 8px; }
+    .subject-button { min-height: 74px; cursor: pointer; border: 1px solid var(--line); border-radius: 13px; color: #504d43; background: #fdfcf8; text-align: left; transition: .2s ease; }
+    .subject-button:hover { transform: translateY(-2px); border-color: rgba(132,98,20,.38); }
+    .subject-button.active { border-color: var(--gold); color: var(--gold-deep); background: linear-gradient(145deg,#fff8e7,#fff); box-shadow: 0 7px 18px rgba(167,124,19,.1); }
+    .subject-button strong { display: block; padding: 10px 10px 3px; font-size: 11px; }
+    .subject-button small { display: block; padding: 0 10px 8px; color: var(--muted); font-size: 8px; }
+    .chapter-area { min-height: 164px; }
+    .chapter-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; max-height: 250px; overflow-y: auto; }
+    .chapter-button { min-height: 48px; display: flex; align-items: center; gap: 9px; cursor: pointer; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; color: #555146; background: #fff; text-align: left; font-size: 10px; font-weight: 700; }
+    .chapter-button:hover { border-color: rgba(132,98,20,.35); background: #fffdf6; }
+    .chapter-button.active { border-color: var(--gold); color: var(--gold-deep); background: var(--gold-soft); }
+    .chapter-number { display: grid; width: 28px; height: 28px; flex: 0 0 28px; place-items: center; border-radius: 50%; background: rgba(132,98,20,.08); font-size: 8px; }
+    .selection-footer { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 14px 22px; background: #fbfaf5; }
+    .selection-summary { color: var(--muted); font-size: 11px; }
+    .selection-summary strong { color: var(--ink); }
+    .start-button { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; padding: 0 20px; border: 1px solid var(--gold-deep); border-radius: 999px; color: #fff; background: linear-gradient(135deg,#95701d,var(--gold-deep)); box-shadow: 0 10px 24px rgba(121,89,15,.16); font-size: 10px; font-weight: 800; }
+    .start-button:hover { filter: brightness(1.06); transform: translateY(-2px); }
+    .start-button svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .preview { scroll-margin-top: 92px; padding: 72px 0 80px; }
+    .preview-layout { display: grid; grid-template-columns: 230px minmax(0,1fr); align-items: start; gap: 24px; }
+    .preview-index { position: sticky; top: 92px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+    .preview-index strong { display: block; margin-bottom: 10px; color: var(--muted); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+    .preview-index a { display: flex; min-height: 38px; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 8px; color: #555146; font-size: 10px; font-weight: 700; }
+    .preview-index a:hover { color: var(--gold-deep); background: #faf5e7; }
+    .preview-index span { color: var(--gold); font-size: 8px; }
+    .note-page { overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: #fff; box-shadow: 0 14px 42px rgba(58,48,25,.07); }
+    .note-header { padding: 28px 32px 22px; border-bottom: 1px solid var(--line); background: linear-gradient(145deg,#fff,#faf7ef); }
+    .note-meta { display: flex; align-items: center; gap: 8px; color: var(--gold-deep); font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .note-header h2 { margin: 11px 0 7px; font: 600 clamp(30px,4vw,42px)/1.08 Georgia,serif; letter-spacing: -.035em; }
+    .note-header p { max-width: 720px; margin: 0; color: var(--muted); font-size: 12px; }
+    .note-body { display: grid; grid-template-columns: 1fr 220px; gap: 28px; padding: 30px 32px 34px; }
+    .note-content h3 { margin: 0 0 9px; font: 600 20px Georgia,serif; }
+    .note-content p { margin: 0 0 16px; color: var(--muted); font-size: 12px; line-height: 1.75; }
+    .key-box { margin: 18px 0; padding: 16px 18px; border: 1px solid rgba(35,111,104,.16); border-radius: 12px; background: #eff6f3; }
+    .key-box strong { display: block; margin-bottom: 5px; color: var(--teal); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+    .key-box code { color: #29433e; font-family: Georgia,serif; font-size: 13px; }
+    .note-content ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 11px; }
+    .note-content li { margin: 7px 0; }
+    .note-aside { display: grid; align-content: start; gap: 10px; }
+    .quick-card { padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #fffdf7; }
+    .quick-card strong { display: block; margin-bottom: 5px; color: var(--gold-deep); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+    .quick-card span { color: var(--muted); font-size: 10px; line-height: 1.55; }
+    footer { padding: 20px 0; border-top: 1px solid var(--line); background: #fff; }
+    .footer-row { display: flex; justify-content: space-between; color: var(--muted); font-size: 9px; }
+    @media (max-width:900px) {
+      .selection-head { grid-template-columns: 1fr; }
+      .selection-section + .selection-section { border-top: 1px solid var(--line); border-left: 0; }
+      .subject-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+      .preview-layout { grid-template-columns: 1fr; }
+      .preview-index { position: static; }
+    }
+    @media (max-width:620px) {
+      .wrap { width: min(1180px,calc(100% - 34px)); }
+      .brand small { display: none; }
+      .nav-button span { display: none; }
+      .hero { padding: 38px 0 30px; }
+      .study-area { padding: 24px 0 48px; }
+      .selection-section { padding: 16px; }
+      .subject-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .chapter-list { grid-template-columns: 1fr; max-height: 220px; }
+      .selection-footer { align-items: stretch; flex-direction: column; padding: 14px 16px; }
+      .start-button { width: 100%; }
+      .preview { padding: 48px 0 58px; }
+      .note-header { padding: 22px 20px 18px; }
+      .note-body { grid-template-columns: 1fr; padding: 22px 20px 26px; }
+      .footer-row { flex-direction: column; gap: 5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="education.html">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10l9-5 9 5-9 5-9-5Z"/><path d="M7 12v5c2.8 2 7.2 2 10 0v-5"/></svg></span>
+        <span><strong>Class 10th Notes</strong><small>Target Education</small></span>
+      </a>
+      <div class="nav-actions">
+        <a class="nav-button" href="education.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>All Classes</span></a>
+        <a class="nav-button" href="index.html"><span>Home</span></a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-content">
+        <span class="eyebrow">Class 10 · Study library</span>
+        <h1>Choose, select &amp; <span>start studying</span></h1>
+        <p>Select a subject, choose a chapter, and open a complete one-page study preview.</p>
+      </div>
+    </section>
+    <section class="study-area" aria-label="Class 10 study selector">
+      <div class="wrap">
+        <div class="selection-panel">
+          <div class="selection-head">
+            <div class="selection-section">
+              <div class="selection-title"><span>Step 1 · Select subject</span><b class="step-count">01</b></div>
+              <div class="subject-grid" id="subjectGrid"></div>
+            </div>
+            <div class="selection-section">
+              <div class="selection-title"><span>Step 2 · Select chapter</span><b class="step-count">02</b></div>
+              <div class="chapter-area" id="chapterArea"><div class="chapter-list" id="chapterList"></div></div>
+            </div>
+          </div>
+          <div class="selection-footer">
+            <div class="selection-summary">Selected: <strong id="selectionSummary">Mathematics · Chapter 1</strong></div>
+            <button class="start-button" id="startStudy" type="button">Start Study <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="preview" id="studyPreview">
+      <div class="wrap preview-layout">
+        <aside class="preview-index" id="previewIndex">
+          <strong>In this chapter</strong>
+          <a href="#concept"><span>01</span> Main concept</a>
+          <a href="#formula"><span>02</span> Key formula</a>
+          <a href="#points"><span>03</span> Revision points</a>
+        </aside>
+        <article class="note-page">
+          <header class="note-header">
+            <div class="note-meta" id="noteMeta">Mathematics · Chapter 1</div>
+            <h2 id="noteTitle">Real Numbers</h2>
+            <p id="noteIntro">Understand the structure and properties of real numbers.</p>
+          </header>
+          <div class="note-body">
+            <div class="note-content">
+              <section id="concept">
+                <h3>Main Concept</h3>
+                <p id="conceptText"></p>
+              </section>
+              <section id="formula">
+                <div class="key-box"><strong>Key Formula / Definition</strong><code id="keyFormula"></code></div>
+              </section>
+              <section id="points">
+                <h3>Revision Points</h3>
+                <ul id="revisionPoints"></ul>
+              </section>
+            </div>
+            <aside class="note-aside">
+              <div class="quick-card"><strong>Learning Goal</strong><span id="learningGoal"></span></div>
+              <div class="quick-card"><strong>Exam Tip</strong><span id="examTip"></span></div>
+              <div class="quick-card"><strong>Remember</strong><span>Revise formulas and solve at least five practice questions.</span></div>
+            </aside>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-row"><span>Target Education · Class 10th</span><span>Chapter-wise study preview</span></div></footer>
+  <script>
+    const subjectData = {
+      Mathematics: {
+        short: "Maths",
+        chapters: [
+          ["Real Numbers","Real numbers include rational and irrational numbers. This chapter studies Euclid’s division lemma, the Fundamental Theorem of Arithmetic, and decimal representation.","HCF(a,b) × LCM(a,b) = a × b","Use prime factorization to find HCF and LCM.","Check whether a rational number has a terminating decimal.","Verify each step using a worked example.","Understand the difference between rational and irrational numbers.","Euclid’s division lemma is useful for finding HCF.","Look for applications of prime factorization."],
+          ["Polynomials","A polynomial is an algebraic expression involving variables and coefficients. The chapter explains zeros and the relationship between zeros and coefficients.","α + β = −b/a, αβ = c/a","Identify the degree before choosing the factorization method.","Connect zero of polynomial with x-intercept.","Apply identities before direct multiplication.","Verify coefficients after factorization.","Use synthetic or normal division carefully.","Board questions often test relationship between zeros."],
+          ["Pair of Linear Equations","Two linear equations with two variables can be solved using graphical, substitution, elimination, and cross-multiplication methods.","a₁/a₂, b₁/b₂, c₁/c₂ determine consistency","Compare coefficients before choosing a method.","Eliminate one variable step by step.","Check the solution in both equations.","Substitution is efficient when one variable is isolated.","Graphical solutions may require accurate axes.","Interpret each type of solution."],
+          ["Quadratic Equations","Quadratic equations can be solved by factorization, completing the square, or the quadratic formula.","x = (−b ± √(b²−4ac)) / 2a","Calculate discriminant before identifying roots.","Bring all terms to one side.","Check every root by substitution.","A positive discriminant gives two real roots.","Use factorization for simple integral roots.","Translate word problems into equations."],
+          ["Arithmetic Progressions","An arithmetic progression has a constant difference between consecutive terms.","aₙ = a + (n−1)d; Sₙ = n/2[2a+(n−1)d]","Identify the first term and common difference.","Use sum formula based on available terms.","Write terms clearly to avoid sign mistakes.","Check whether the sequence has a constant difference.","Midterm questions often include reverse sums.","Include units in word problems."],
+          ["Triangles","Similar triangles have equal corresponding angles and proportional corresponding sides.","ΔABC ~ ΔDEF ⇒ AB/DE = BC/EF = AC/DF","Match corresponding vertices before writing ratios.","Use AA, SAS, or SSS similarity tests.","Do not confuse similarity with congruence.","Mark equal angles clearly.","Apply Pythagoras theorem where applicable.","Write final proof statements in order."],
+          ["Coordinate Geometry","Coordinate geometry represents geometric shapes using ordered pairs and algebraic formulas.","Section formula: (mₓ₂+nₓ₁)/(m+n), (my₂+ny₁)/(m+n)","Plot signs correctly in all quadrants.","Use distance formula for lengths.","Use section formula for internal division.","Simplify ratios before substitution.","For midpoint, use m:n = 1:1.","Always include both coordinates."]
+        ]
+      },
+      Science: {
+        short: "Science",
+        chapters: [
+          ["Chemical Reactions","Chemical reactions describe the transformation of reactants into products through rearrangement of atoms.","Number of atoms of each element is equal on both sides","Balance equations by changing coefficients only.","Observe state symbols and reaction conditions.","Identify combination, decomposition, displacement, and redox reactions.","Never change a formula while balancing.","Corrosion and rancidity are real-life redox processes.","Check both sides of the equation."],
+          ["Acids, Bases and Salts","Acids and bases change the properties of indicators and participate in neutralization and salt-forming reactions.","pH + pOH = 14 for aqueous solutions at 25°C","Learn indicator color changes.","Understand strong and weak ionization.","Neutralization produces salt and water.","Memorize important natural indicators.","Relate pH to hydrogen ion concentration.","Practice reaction equations."],
+          ["Metals and Non-metals","Metals and non-metals differ in physical and chemical properties, bonding behavior, and reactivity.","Metal + Acid → Salt + Hydrogen gas","Compare reactivity using activity series.","Learn ionic bond formation.","Distinguish ores, minerals, and gangue.","Observe exceptions in physical properties.","Study extraction steps by reactivity.","Learn uses of common metals."],
+          ["Carbon and Its Compounds","Carbon forms covalent compounds through catenation and tetravalency, producing many functional group families.","Catenation: carbon forms chains and rings","Identify homologous series.","Learn IUPAC name structure.","Separate saturated and unsaturated compounds.","Practice electron-dot structures.","Memorize common functional groups.","Understand soaps and detergents."],
+          ["Life Processes","Life processes maintain organisms through nutrition, respiration, transportation, and excretion.","Cellular respiration: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy","Separate autotrophic and heterotrophic nutrition.","Trace blood flow through the heart.","Compare aerobic and anaerobic respiration.","Memorize kidney and nephron functions.","Draw labeled diagrams accurately.","Link structure with function."],
+          ["Control and Coordination","Nervous and hormonal systems coordinate responses and maintain internal regulation.","Reflex arc: receptor → sensory neuron → CNS → motor neuron → effector","Differentiate neurons and hormones.","Learn reflex arc sequence.","Study plant movements as tropic or nastic.","Memorize major endocrine glands.","Interpret stimulus-response diagrams.","Check feedback mechanisms."],
+          ["Light – Reflection and Refraction","Light follows reflection and refraction laws as it interacts with mirrors and lenses.","1/f = 1/v + 1/u; m = hᵢ/hₒ = v/u","Apply sign conventions consistently.","Draw rays with arrows.","Identify image position and nature.","Use focal length in SI units.","Choose a formula after ray diagram analysis.","Check real and virtual sign conventions."]
+        ]
+      },
+      "Social Science": {
+        short: "SST",
+        chapters: [
+          ["The Rise of Nationalism in Europe","Nationalism reshaped European political boundaries through revolutions, unification movements, and cultural identity.","Nation-state = a shared political community with sovereign government","Relate events to a timeline.","Compare liberal and nationalist goals.","Study the role of French Revolution.","Use maps to track unification.","Define key terms exactly.","Link visual sources with text."],
+          ["Nationalism in India","The Indian freedom movement developed through mass participation, political organizations, and changing forms of resistance.","Satyagraha emphasizes truth and nonviolent struggle","Understand Gandhian movements in sequence.","Compare civil disobedience and non-cooperation.","Study Hind Swaraj and mass politics.","Analyze peasants, tribals, and workers.","Use evidence in answers.","Keep event years accurate."],
+          ["The Making of a Global World","Globalization developed through trade, migration, capital flows, and industrialization across historical periods.","Globalization = growing cross-border economic and cultural connections","Separate pre-modern and modern globalization.","Study trade routes and colonialism.","Analyze the Great Depression.","Understand technological effects.","Compare local and global impacts.","Use case examples."],
+          ["Resources and Development","Resources need to be classified and managed sustainably to meet current and future needs.","Sustainable development = present needs without harming future generations","Classify resources by origin and status.","Learn soil types and conservation.","Interpret resource maps.","Use development as a comparison concept.","Practice data-based questions.","Link overuse to land degradation."],
+          ["Power Sharing","Power sharing distributes authority among institutions and social groups to reduce conflict and improve democracy.","Majority rule must protect minority rights","Compare Belgium and Sri Lanka.","Explain vertical and horizontal power sharing.","Identify community government features.","Use examples with arguments.","Practice case-based questions.","Clarify federal vs unitary systems."],
+          ["Federalism","Federalism divides powers between central and state governments under a constitution.","Union List, State List, and Concurrent List","Distinguish coming together and holding together federations.","Study constitutional features.","Analyze language and regional diversity.","Explain devolution of powers.","Use state government examples.","Connect federalism with decentralization."],
+          ["Economics: Development","Economic development considers income, welfare, sustainability, and equality, not only per capita income.","Per capita income = total income / total population","Compare countries using indicators.","Explain the Public Facilities example.","Study sustainable development.","Use income and HDI limits.","Interpret tables and averages.","Write concise development arguments."]
+        ]
+      },
+      English: {
+        short: "English",
+        chapters: [
+          ["A Letter to God","The story shows faith, innocence, and irony through Lencho’s trust in nature and in divine help.","Faith is belief based on confidence beyond immediate evidence","Identify central conflict.","Explain the story’s irony.","Use textual evidence in answers.","Study Lencho’s character traits.","Understand the ending.","Practice short character sketches.","Learn important vocabulary."],
+          ["Dust of Snow","The poem presents a small natural event that changes the speaker’s mood and restores hope.","Nature is shown through sensory and emotional imagery","Explain the symbolic action.","Identify rhyme scheme and imagery.","Interpret mood shift.","Analyze crow and hemlock tree symbolism.","Quote evidence briefly.","Use tone words accurately.","Avoid plot-only answers."],
+          ["From the Diary of Anne Frank","The diary reflects Anne’s need for a trustworthy friend and her observations of everyday life under difficult conditions.","Diary = a personal record of thoughts and experiences","Study Anne’s reasons for writing.","Compare public and private identity.","Explain her relation with others.","Identify mood and tone.","Use character-based evidence.","Understand her satirical observations.","Prepare literary answers."],
+          ["Nelson Mandela","Mandela reflects on freedom, courage, oppression, and the shared responsibility of citizens.","Courage means fear overcome in the service of principles","Explain twin obligations.","Analyze the victory of South Africa.","Study Mandela’s leadership.","Identify values and ideals.","Use textual examples.","Distinguish ordinary and political courage.","Practice first-lesson questions."],
+          ["Glimpses of India","The chapter presents regional food, history, geography, and traditions through connected travel narratives.","Regional identity grows from geography, culture, and history","Summarize each narrative.","Compare the three regions.","Identify descriptive details.","Explain cultural significance.","Use geographical context.","Practice map-related answers.","Learn key place names."],
+          ["Writing Skills","Writing tasks require format, purpose, audience awareness, clarity, organization, and correct language.","Purpose + format + evidence + conclusion","Choose a clear thesis for formal writing.","Follow prescribed letter or article format.","Avoid repetition and unsupported claims.","Maintain paragraph unity.","Use factual but engaging expressions.","Proofread for tense and grammar.","Plan before writing."]
+        ]
+      },
+      Hindi: {
+        short: "Hindi",
+        chapters: [
+          ["कबीर की साखियाँ","कबीर की साखियाँ जीवन के मूल्यों, आंतरिक पवित्रता और सत्य के महत्व को सरल भाषा में व्यक्त करती हैं।","साखी: दोहे के माध्यम से गहन विचार की संक्षिप्त अभिव्यक्ति","भावार्थ को सरल व स्पष्ट लिखें।","कवि का उद्देश्य समझें।","प्रतीकात्मक शब्दों का अर्थ जोड़ें।","पाठ्य-पंक्ति का संदर्भ दें।","व्यक्ति और समाज से संबंध लिखें।","भाषा की सरलता पर ध्यान दें।"],
+          ["मीरा के पद","मीरा के पद भक्ति, प्रेम, समर्पण और साधना की भावनाओं को व्यक्त करते हैं।","भक्ति में आत्मसमर्पण और ईश्वर से स्नेह प्रमुख है","काव्य का भाव स्पष्ट करें।","मीरा के पदों की विशेषता समझें।","भक्ति आंदोलन से संबंध जोड़ें।","अलंकार और प्रतीक पहचानें।","शब्दार्थ की शुद्धता रखें।","तर्क सहित उत्तर लिखें।"],
+          ["बडे भाई साहब","यह कहानी भाई-बहन के संबंध, शिक्षा और व्यवहार में व्यावहारिक जीवन की सीख का चित्रण करती है।","अनुभव ज्ञान का महत्वपूर्ण स्रोत है","चरित्र चित्रण आधारित उत्तर दें।","कहानी का व्यंग्य समझें।","बड़े भाई और छोटे भाई के विचारों की तुलना करें।","शिक्षा और व्यवहार में अंतर लिखें।","पाठ का संदेश स्पष्ट करें।","उदाहरण देकर उत्तर विस्तार दें।"],
+          ["आत्मकथ्य","कविता में कवि जीवन की क्षणिकता, संघर्ष और अपने योगदान को विनम्रता से व्यक्त करता है।","आत्मकथ्य में जीवन-संस्मरण और अनुभव मुख्य होते हैं","कविता का केंद्रीय भाव पहचानें।","पंक्तियों का भावार्थ लिखें।","कवि की विनम्रता समझें।","शब्दों का प्रतीकात्मक अर्थ देखें।","अलंकार पहचानें।","उत्तर में पाठ-संदर्भ दें।"],
+          ["लेखन कौशल","औपचारिक लेखन में विषय, उद्देश्य, प्रारूप, भाषा और प्रस्तुति का संतुलन आवश्यक है।","विषय + उचित प्रारूप + स्पष्ट विचार + निष्कर्ष","पत्र में संबोधन और समापन रखें।","निबंध में भूमिका और निष्कर्ष हो।","वाक्य छोटे और अर्थपूर्ण हों।","विषय से हटकर न लिखें।","वर्तनी और विराम की जांच करें।","उदाहरण और तथ्य जोड़ें।"]
+        ]
+      }
+    };
+
+    let selectedSubject = "Mathematics";
+    let selectedChapter = 0;
+    const subjectGrid = document.getElementById("subjectGrid");
+    const chapterList = document.getElementById("chapterList");
+    const selectionSummary = document.getElementById("selectionSummary");
+
+    function renderSubjects() {
+      subjectGrid.innerHTML = "";
+      Object.keys(subjectData).forEach((name) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "subject-button" + (name === selectedSubject ? " active" : "");
+        button.innerHTML = `<strong>${name}</strong><small>${subjectData[name].short} · ${subjectData[name].chapters.length} chapters</small>`;
+        button.addEventListener("click", () => selectSubject(name));
+        subjectGrid.appendChild(button);
+      });
+    }
+
+    function selectSubject(name) {
+      selectedSubject = name;
+      selectedChapter = 0;
+      renderSubjects();
+      renderChapters();
+    }
+
+    function renderChapters() {
+      chapterList.innerHTML = "";
+      subjectData[selectedSubject].chapters.forEach((chapter, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "chapter-button" + (index === selectedChapter ? " active" : "");
+        button.innerHTML = `<span class="chapter-number">${String(index + 1).padStart(2,"0")}</span><span>${chapter[0]}</span>`;
+        button.addEventListener("click", () => {
+          selectedChapter = index;
+          renderChapters();
+          updateSummary();
+        });
+        chapterList.appendChild(button);
+      });
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const chapter = subjectData[selectedSubject].chapters[selectedChapter];
+      selectionSummary.textContent = `${selectedSubject} · Chapter ${selectedChapter + 1} · ${chapter[0]}`;
+    }
+
+    function renderPreview() {
+      const chapter = subjectData[selectedSubject].chapters[selectedChapter];
+      const [title, concept, formula, goal, tip, ...points] = chapter;
+      document.getElementById("noteMeta").textContent = `Class 10 · ${selectedSubject} · Chapter ${selectedChapter + 1}`;
+      document.getElementById("noteTitle").textContent = title;
+      document.getElementById("noteIntro").textContent = `Complete study preview for ${title}, including the main idea, key formula or definition, and revision points.`;
+      document.getElementById("conceptText").textContent = concept;
+      document.getElementBy("keyFormula").textContent = formula;
+      document.getElementById("learningGoal").textContent = goal;
+      document.getElementById("examTip").textContent = tip;
+      const pointsList = document.getElementById("revisionPoints");
+      pointsList.innerHTML = "";
+      points.forEach((point) => {
+        const li = document.createElement("li");
+        li.textContent = point;
+        pointsList.appendChild(li);
+      });
+    }
+
+    document.getElementById("startStudy").addEventListener("click", () => {
+      renderPreview();
+      document.getElementById("studyPreview").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+
+    renderSubjects();
+    renderChapters();
+    renderPreview();
+  </script>
+</body>
+</html>
