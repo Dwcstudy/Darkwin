@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "website": {
-    "version": "1.0",
-    "releaseDate": "2026-11-24",
+    "version": "1.1",
+    "releaseDate": "2026-12-11",
     "minimumRefreshIntervalMinutes": 15,
     "channel": "stable"
   },
@@ -13,6 +13,27 @@
     "channel": "stable"
   },
   "updates": [
+    {
+      "id": "darkwin-1-1-education-network",
+      "version": "1.1",
+      "releaseDate": "2026-12-11",
+      "title": "DarkWin 1.1 - Education Ecosystem",
+      "summary": "Major education, networking, feedback and notification update with a complete Classes 6–12 experience.",
+      "notes": [
+        "Dedicated doctor-style landing pages for Classes 6th to 12th",
+        "Subject cards for Mathematics, Science, English, Social Science, Physics, Chemistry and Biology",
+        "Chapter and subject heading trees with one professional A4 study page",
+        "Physics, Chemistry and Biology A4 PDF direct download with 3-second loading animation",
+        "Dark and light animated backgrounds matched across Education, Doctor and class pages",
+        "Education Network tree with member profiles, content publishing and post deletion",
+        "250 unique post previews reward 100 virtual coins with estimated redeem requests",
+        "Firebase visitor, feedback, likes, subscriptions and latest-update notification features",
+        "Protected interested-user name and email list with admin password reveal",
+        "Advanced responsive design with golden glow, animations and mobile navigation"
+      ],
+      "website": true,
+      "apk": false
+    },
     {
       "id": "darkwin-1-0",
       "version": "1.0",

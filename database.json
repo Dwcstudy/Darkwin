@@ -1,0 +1,20 @@
+{
+  "analytics": {
+    "visitors": {},
+    "visits": {}
+  },
+  "feedback": {},
+  "subscribers": {},
+  "educationNetwork": {
+    "users": {},
+    "referrals": {},
+    "posts": {},
+    "postViews": {},
+    "rewards": {},
+    "redemptionRequests": {}
+  },
+  "notificationStats": {
+    "interestedCount": 0
+  },
+  "notificationSubscribers": {}
+}

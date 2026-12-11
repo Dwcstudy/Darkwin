@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070707">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://dwcstudy-ad27f-default-rtdb.firebaseio.com https://*.firebaseio.com https://identitytoolkit.googleapis.com; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+  <title>Education Network | DarkWin</title>
+  <link rel="icon" type="image/svg+xml" href="titlebar.svg">
+  <style>
+    :root{color-scheme:dark;--gold:#d4af37;--gold-light:#f5d78e;--ink:#f4f0e5;--muted:#aaa69c;--line:rgba(212,175,55,.19)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{min-width:320px;margin:0;overflow-x:hidden;color:var(--ink);background:#070707;font:400 15px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    body::before{position:fixed;z-index:-1;inset:0;content:"";background-image:linear-gradient(rgba(212,175,55,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,55,.035) 1px,transparent 1px);background-size:80px 80px;mask-image:linear-gradient(to bottom,#000,transparent 82%)}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    .wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+    .topbar{position:sticky;z-index:30;top:0;border-bottom:1px solid rgba(212,175,55,.2);background:rgba(6,6,6,.94);backdrop-filter:blur(18px)}
+    .nav{display:flex;min-height:72px;align-items:center;justify-content:space-between;gap:15px}
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand img{width:43px;height:43px;border:1px solid rgba(212,175,55,.28);border-radius:50%;object-fit:cover;box-shadow:0 0 22px rgba(212,175,55,.09)}
+    .brand strong{display:block;font:600 16px Georgia,serif}
+    .brand small{display:block;color:var(--muted);font-size:8px;letter-spacing:.12em;text-transform:uppercase}
+    .theme-switch{display:inline-flex;gap:3px;padding:4px;border:1px solid rgba(212,175,55,.25);border-radius:999px;background:#0f0f0f}
+    .theme-switch button{min-width:62px;padding:7px 12px;border:0;border-radius:999px;color:#fff;background:transparent;font-size:10px;font-weight:800;letter-spacing:.08em}
+    .theme-switch button.active{color:#171107;background:linear-gradient(105deg,#a8822c,#f5d78e 48%,#c39a38)}
+    .network-hero{position:relative;overflow:hidden;padding:62px 0 38px;border-bottom:1px solid rgba(212,175,55,.12)}
+    .network-hero::after{position:absolute;right:-180px;bottom:-320px;width:650px;height:650px;border:1px solid rgba(212,175,55,.09);border-radius:50%;content:"";box-shadow:0 0 0 55px rgba(212,175,55,.018),0 0 0 112px rgba(212,175,55,.012)}
+    .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 210px;align-items:center;gap:24px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:#f5d78e;font-size:9px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
+    .eyebrow::before{width:22px;height:1px;background:currentColor;content:""}
+    h1,h2,h3,p{margin-top:0}
+    h1{margin:14px 0 10px;font:600 clamp(42px,7vw,74px)/.98 Georgia,"Times New Roman",serif;letter-spacing:-.055em;animation:network-rise .85s both}
+    h1 span{color:transparent;background:linear-gradient(105deg,#a27a20,#f5d78e 34%,#d4af37 58%,#fff0b5 76%,#a47c23);background-size:200% 100%;background-clip:text;-webkit-background-clip:text;animation:gold-sheen 8s ease-in-out infinite}
+    .network-hero p{max-width:680px;margin:0;color:var(--muted)}
+    .network-wallet{justify-self:end;width:210px;padding:16px;border:1px solid rgba(212,175,55,.18);border-radius:18px;background:linear-gradient(145deg,rgba(20,20,20,.94),rgba(10,10,10,.94));box-shadow:0 16px 42px rgba(0,0,0,.25)}
+    .network-wallet span{display:block;color:var(--muted);font-size:9px;letter-spacing:.11em;text-transform:uppercase}
+    .network-wallet strong{display:block;margin-top:4px;color:#f5d78e;font:600 28px Georgia,serif}
+    .network-main{padding:38px 0 80px}
+    .network-grid{display:grid;grid-template-columns:260px minmax(0,1fr);align-items:start;gap:18px}
+    .network-panel{border:1px solid rgba(212,175,55,.16);border-radius:18px;background:linear-gradient(145deg,rgba(20,20,20,.94),rgba(10,10,10,.94));box-shadow:0 16px 42px rgba(0,0,0,.22)}
+    .profile-panel{position:sticky;top:92px;padding:18px}
+    .profile-panel h2,.publisher h2,.tree-panel h2{margin:0 0 12px;font:600 20px Georgia,serif}
+    .profile-node{display:grid;justify-items:center;padding:18px 10px;border-bottom:1px solid rgba(212,175,55,.12)}
+    .profile-avatar,.tree-avatar{display:grid;width:68px;height:68px;place-items:center;border:1px solid rgba(212,175,55,.36);border-radius:50%;color:#171107;background:linear-gradient(135deg,#f5d78e,#d4af37);box-shadow:0 0 26px rgba(212,175,55,.16);font:600 28px Georgia,serif}
+    .profile-node strong{margin-top:10px;font-size:12px}
+    .profile-node span{color:var(--muted);font-size:9px}
+    .profile-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+    .profile-stat{padding:10px;border:1px solid rgba(212,175,55,.12);border-radius:12px;text-align:center}
+    .profile-stat strong{display:block;color:#f5d78e;font-size:15px}
+    .profile-stat small{color:var(--muted);font-size:8px;text-transform:uppercase}
+    .gold-button{min-height:44px;padding:0 16px;border:1px solid rgba(255,224,133,.72);border-radius:999px;color:#171107;background:linear-gradient(105deg,#a8822c,#f5d78e 48%,#c39a38);box-shadow:0 8px 24px rgba(164,123,31,.18);font-size:10px;font-weight:900;letter-spacing:.06em}
+    .profile-panel .gold-button{width:100%;margin-top:12px}
+    .redeem-button{width:100%;margin-top:8px;min-height:40px;border:1px solid rgba(212,175,55,.28);border-radius:999px;color:#e8dcc0;background:rgba(212,175,55,.055);font-size:9px;font-weight:850;letter-spacing:.055em}
+    .network-content{display:grid;gap:18px}
+    .publisher{padding:18px}
+    .publisher-form{display:grid;gap:10px}
+    .publisher-row{display:grid;grid-template-columns:1fr 180px;gap:9px}
+    .publisher input,.publisher textarea,.profile-modal input,.profile-modal textarea,.profile-modal select{width:100%;border:1px solid rgba(212,175,55,.18);border-radius:12px;outline:none;color:#f4f0e5;background:rgba(255,255,255,.035)}
+    .publisher input,.profile-modal input,.profile-modal select{height:44px;padding:0 12px}
+    .publisher textarea,.profile-modal textarea{min-height:112px;resize:vertical;padding:11px 12px}
+    .publisher input:focus,.publisher textarea:focus,.profile-modal input:focus,.profile-modal textarea:focus,.profile-modal select:focus{border-color:#d4af37;box-shadow:0 0 0 3px rgba(212,175,55,.08)}
+    .publisher-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .publisher-actions small{color:var(--muted)}
+    .tree-panel{overflow:hidden}
+    .tree-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px;border-bottom:1px solid rgba(212,175,55,.12)}
+    .tree-header h2{margin:0}
+    .tree-header span{color:var(--muted);font-size:9px}
+    .tree-canvas{min-height:430px;overflow:auto;padding:28px 18px 44px;scrollbar-width:thin}
+    .tree{display:flex;justify-content:center;min-width:max(100%,620px)}
+    .tree ul{position:relative;display:flex;justify-content:center;padding-top:34px}
+    .tree ul::before{position:absolute;top:0;left:50%;width:1px;height:34px;background:rgba(212,175,55,.42);content:""}
+    .tree li{position:relative;display:flex;flex-direction:column;align-items:center;padding:34px 9px 0}
+    .tree li::before,.tree li::after{position:absolute;top:0;right:50%;width:50%;height:34px;border-top:1px solid rgba(212,175,55,.42);content:""}
+    .tree li::after{right:auto;left:50%;border-left:1px solid rgba(212,175,55,.42)}
+    .tree li:only-child{padding-top:34px}
+    .tree li:only-child::before,.tree li:only-child::after{display:none}
+    .tree li:first-child::before,.tree li:last-child::after{border:0}
+    .tree li:first-child::after{border-radius:12px 0 0}
+    .tree li:last-child::before{border-right:1px solid rgba(212,175,55,.42);border-radius:0 12px 0 0}
+    .tree-node{position:relative;display:grid;justify-items:center;width:130px;padding:12px 8px;border:1px solid rgba(212,175,55,.22);border-radius:16px;background:linear-gradient(145deg,rgba(24,24,24,.98),rgba(9,9,9,.98));box-shadow:0 10px 28px rgba(0,0,0,.28);text-align:center}
+    .tree-node.admin{border-color:rgba(245,215,142,.65);box-shadow:0 0 28px rgba(212,175,55,.16)}
+    .tree-avatar{width:46px;height:46px;font-size:18px}
+    .tree-node strong{width:100%;margin-top:7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+    .tree-node small{color:var(--muted);font-size:8px}
+    .tree-add{position:absolute;right:-10px;bottom:-10px;display:grid;width:28px;height:28px;place-items:center;border:1px solid #f5d78e;border-radius:50%;color:#171107;background:linear-gradient(135deg,#f5d78e,#d4af37);font-size:18px;font-weight:900;box-shadow:0 0 14px rgba(212,175,55,.24)}
+    .posts-list{display:grid;gap:12px;padding:18px}
+    .post-card{position:relative;padding:16px;border:1px solid rgba(212,175,55,.14);border-radius:16px;background:rgba(255,255,255,.018)}
+    .post-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .post-author{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:850}
+    .post-author b{display:grid;width:31px;height:31px;place-items:center;border-radius:50%;color:#171107;background:linear-gradient(135deg,#f5d78e,#d4af37)}
+    .post-card h3{margin:12px 0 6px;font:600 18px Georgia,serif}
+    .post-card p{margin:0;color:var(--muted);font-size:11px;white-space:pre-wrap}
+    .post-actions{display:flex;align-items:center;gap:8px;margin-top:12px}
+    .post-action{min-height:34px;padding:0 10px;border:1px solid rgba(212,175,55,.16);border-radius:999px;color:#d7cda9;background:rgba(212,175,55,.04);font-size:9px;font-weight:800}
+    .post-delete{color:#ffb8a9;border-color:rgba(255,145,120,.28);background:rgba(255,145,120,.055)}
+    .post-delete:hover{border-color:#ff9f89;box-shadow:0 0 16px rgba(255,145,120,.12)}
+    .modal-backdrop{position:fixed;z-index:700;inset:0;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.68);opacity:0;visibility:hidden;pointer-events:none;transition:.28s;backdrop-filter:blur(10px)}
+    .modal-backdrop.open{opacity:1;visibility:visible;pointer-events:auto}
+    .profile-modal,.success-modal{position:relative;width:min(500px,100%);overflow:hidden;border:1px solid rgba(245,215,142,.38);border-radius:22px;background:linear-gradient(145deg,rgba(20,20,20,.98),rgba(8,8,8,.98));box-shadow:0 28px 80px rgba(0,0,0,.55),0 0 42px rgba(212,175,55,.12);transform:translateY(18px) scale(.98);transition:.35s}
+    .modal-backdrop.open .profile-modal,.modal-backdrop.open .success-modal{transform:none}
+    .profile-modal-header{display:flex;align-items:flex-start;justify-content:space-between;padding:22px 22px 10px}
+    .profile-modal-header h2,.success-modal h2{margin:5px 0 0;font:600 26px Georgia,serif}
+    .modal-close{display:grid;width:38px;height:38px;place-items:center;border:1px solid rgba(212,175,55,.24);border-radius:50%;color:#f5d78e;background:rgba(212,175,55,.05)}
+    .profile-modal-form{display:grid;gap:10px;padding:10px 22px 22px}
+    .profile-modal-form label{display:grid;gap:5px;color:#bfb59a;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .success-modal{text-align:center;padding:28px 22px}
+    .success-icon{display:grid;width:68px;height:68px;margin:0 auto 14px;place-items:center;border:1px solid rgba(212,175,55,.36);border-radius:50%;color:#171107;background:linear-gradient(135deg,#f5d78e,#d4af37);box-shadow:0 0 28px rgba(212,175,55,.18);font-size:28px}
+    .success-modal p{color:var(--muted)}
+    @keyframes network-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+    @keyframes gold-sheen{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+    body.light-theme{color-scheme:light;--ink:#27241e;--muted:#625d52;--line:rgba(132,98,20,.24);background:#f5f3ed}
+    body.light-theme .topbar{border-bottom-color:rgba(132,98,20,.24);background:rgba(255,255,255,.94)}
+    body.light-theme .theme-switch{border-color:rgba(132,98,20,.25);background:#fff}
+    body.light-theme .theme-switch button{color:#302917}
+    body.light-theme .theme-switch button.active{color:#171107}
+    body.light-theme .network-wallet,body.light-theme .network-panel,body.light-theme .post-card,body.light-theme .tree-node{border-color:rgba(132,98,20,.2);background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(247,244,235,.98));box-shadow:0 14px 38px rgba(58,48,25,.09)}
+    body.light-theme .publisher input,body.light-theme .publisher textarea,body.light-theme .profile-modal input,body.light-theme .profile-modal textarea,body.light-theme .profile-modal select{color:#27241e;background:#fff}
+    body.light-theme .profile-modal,body.light-theme .success-modal{color:#27241e;background:linear-gradient(145deg,#fff,#f7f4eb)}
+    body.light-theme .post-action,body.light-theme .interested-details-button{color:#514832}
+    @media(max-width:820px){.wrap{width:min(1180px,calc(100% - 34px))}.hero-grid{grid-template-columns:1fr}.network-wallet{justify-self:start}.network-grid{grid-template-columns:1fr}.profile-panel{position:static}.publisher-row{grid-template-columns:1fr}.tree-canvas{min-height:380px}}
+    @media(max-width:620px){.nav{min-height:64px}.brand small{display:none}.theme-switch button{min-width:48px;padding-inline:8px}.network-hero{padding:44px 0 30px}.network-wallet{width:180px}.posts-list{padding:12px}.publisher-actions{align-items:stretch;flex-direction:column}.publisher-actions .gold-button{width:100%}.tree-node{width:112px}.tree li{padding-inline:5px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="DarkWin home">
+        <img src="darkwinlogo.png" alt="DarkWin">
+        <span><strong>Education Network</strong><small>Knowledge • Country • World</small></span>
+      </a>
+      <div class="theme-switch" aria-label="Theme">
+        <button type="button" data-network-theme="dark" class="active">DARK</button>
+        <button type="button" data-network-theme="light">LIGHT</button>
+      </div>
+    </div>
+  </header>
+  <section class="network-hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Global education networking</span>
+        <h1>Share knowledge. <span>Grow together.</span></h1>
+        <p>Students, teachers and knowledge creators can publish lessons and build a verified education network across states and countries.</p>
+      </div>
+      <div class="network-wallet">
+        <span>My virtual coins</span>
+        <strong id="networkCoinCount">0 🪙</strong>
+      </div>
+    </div>
+  </section>
+  <main class="network-main">
+    <div class="wrap network-grid">
+      <aside class="network-panel profile-panel">
+        <h2>My network profile</h2>
+        <div class="profile-node">
+          <div class="profile-avatar" id="networkProfileAvatar">A</div>
+          <strong id="networkProfileName">New member</strong>
+          <span id="networkProfileRole">Student</span>
+        </div>
+        <div class="profile-stats">
+          <div class="profile-stat"><strong id="networkReferralCount">0</strong><small>Network</small></div>
+          <div class="profile-stat"><strong id="networkPostCount">0</strong><small>Posts</small></div>
+        </div>
+        <button type="button" class="gold-button" id="openProfileForm">Edit profile ✦</button>
+        <button type="button" class="redeem-button" id="redeemCoinsButton">Redeem coins / ₹ request</button>
+      </aside>
+      <div class="network-content">
+        <section class="network-panel publisher">
+          <h2>Publish education content</h2>
+          <form class="publisher-form" id="networkPublishForm">
+            <div class="publisher-row">
+              <input name="title" maxlength="80" placeholder="Post title" required>
+              <select name="category" aria-label="Category">
+                <option>Physics</option><option>Chemistry</option><option>Biology</option><option>Mathematics</option><option>General knowledge</option><option>Career</option><option>Health</option>
+              </select>
+            </div>
+            <textarea name="content" maxlength="2200" placeholder="Share a clear lesson, concept, tutorial or educational insight..." required></textarea>
+            <div class="publisher-actions">
+              <small id="networkPublishHint">250 unique previews = 100 coins</small>
+              <button type="submit" class="gold-button">Publish knowledge ✦</button>
+            </div>
+          </form>
+        </section>
+        <section class="network-panel tree-panel">
+          <div class="tree-header"><h2>Education networking tree</h2><span id="networkTreeCount">1 member</span></div>
+          <div class="tree-canvas"><div class="tree" id="networkTree"><ul></ul></div></div>
+        </section>
+        <section class="network-panel">
+          <div class="tree-header"><h2>Published knowledge</h2><span id="networkPostHeaderCount">0 posts</span></div>
+          <div class="posts-list" id="networkPosts"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="profileModal">
+    <div class="profile-modal">
+      <div class="profile-modal-header"><div><span class="eyebrow">Member details</span><h2>Your education profile</h2></div><button type="button" class="modal-close" aria-label="Close">✕</button></div>
+      <form class="profile-modal-form" id="networkProfileForm">
+        <label>Name<input name="name" maxlength="40" autocomplete="name" required></label>
+        <label>Role<select name="role"><option>Student</option><option>Teacher</option><option>Trainer</option><option>Professor</option><option>Researcher</option><option>Content creator</option><option>Other</option></select></label>
+        <label>Country<input name="country" maxlength="60" placeholder="India" required></label>
+        <label>Short knowledge bio<textarea name="bio" maxlength="300" placeholder="What do you teach or learn?"></textarea></label>
+        <button type="submit" class="gold-button">Save profile &amp; join network</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="successModal">
+    <div class="success-modal">
+      <div class="success-icon">✓</div>
+      <h2 id="successModalTitle">Congratulations!</h2>
+      <p id="successModalMessage">Your knowledge is now published.</p>
+      <button type="button" class="gold-button" id="successModalClose">Continue</button>
+    </div>
+  </div>
+
+  <script src="education-network.js" defer></script>
+</body>
+</html>

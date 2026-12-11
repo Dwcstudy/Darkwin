@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070707">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'sha256-FkbzZCI5IgOXxMDXvBowj+sBqsso4tab7WQmKuNGEE4='; style-src 'sha256-lVyH5ksRoZ8J3zdSUVdww26Ve4hlOg3QRk3wni4df6A='; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://dwcstudy-ad27f-default-rtdb.firebaseio.com https://*.googleapis.com https://*.firebaseio.com; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Discover Darkwin: learning support for classes 1–12, problem-solving resources, digital tools, APKs, and additional services.">
   <meta property="og:type" content="website">
@@ -1121,6 +1121,48 @@
       .preview-device-title { top: 24px; left: 22px; font-size: 17px; }
       .back-top { right: 13px; bottom: 13px; }
     }
+    .education-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .education-card {
+      min-height: 150px;
+      padding: 16px;
+      text-align: left;
+    }
+    .education-card .card-index {
+      display: grid;
+      width: 43px;
+      height: 43px;
+      place-items: center;
+      border: 1px solid rgba(212,175,55,.25);
+      border-radius: 12px;
+      background: rgba(212,175,55,.07);
+      font: 700 18px Georgia, serif;
+    }
+    .education-card h3 { margin: 16px 0 4px; font: 500 15px Georgia, serif; }
+    .education-card p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+    }
+    .subject-card { min-height: 205px; padding: 23px; }
+    .subject-card h3 { margin: 18px 0 7px; font: 500 20px Georgia, serif; }
+    .subject-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+    .subject-card .feature-icon { transition: transform .35s var(--ease), box-shadow .35s ease; }
+    .subject-card:hover .feature-icon { transform: translateY(-4px) rotate(-4deg); box-shadow: 0 0 28px rgba(212,175,55,.18); }
+    .subject-card .subject-link { display: inline-block; margin-top: 16px; color: var(--champagne); font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    @media (max-width: 920px) {
+      .education-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .subject-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 420px) {
+      .education-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .subject-grid { grid-template-columns: 1fr; }
+      .education-card { min-height: 138px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       .reveal { opacity: 1; transform: none; }
@@ -1140,9 +1182,9 @@
       </button>
       <div class="nav-links" id="primaryNav">
         <a href="#home" class="active">Home</a>
-        <a href="#overview">Overview</a>
-        <a href="#features">Features</a>
-        <a href="#specifications">Specifications</a>
+        <a href="#classes">Classes</a>
+        <a href="#subjects">Subjects</a>
+        <a href="#features">Resources</a>
         <a href="#faq">FAQ</a>
         <a href="#download" class="nav-download">Download</a>
       </div>
@@ -1165,6 +1207,10 @@
             <span class="profile-item-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10l9-5 9 5-9 5-9-5Z"/><path d="M7 12v5c2.8 2 7.2 2 10 0v-5"/></svg></span>
             <span>Target Education</span>
           </a>
+          <a class="profile-item" href="educationnetwork.html" role="menuitem">
+            <span class="profile-item-icon" aria-hidden="true">◎</span>
+            <span>Education Network</span>
+          </a>
         </div>
       </div>
     </nav>
@@ -1183,16 +1229,16 @@
       <div class="wrap">
         <div class="hero-layout">
           <div class="hero-copy">
-            <span class="eyebrow">Software information &amp; download</span>
+            <span class="eyebrow">Free education for classes 6–12</span>
             <span class="version-pill"><i aria-hidden="true"></i> Latest version: <span data-detail="version">1.0</span></span>
-            <h1 id="hero-title">Learn. Solve.<br><span class="gold-text">Explore more.</span></h1>
-            <p>Darkwin brings together learning support for classes 1–12, problem-solving resources, useful digital tools, APKs, and additional services. Explore what’s available and check each item’s details before use.</p>
+            <h1 id="hero-title">Learn freely.<br><span class="gold-text">Grow confidently.</span></h1>
+            <p>Darkwin brings free learning resources for classes 6–12 into one professional study platform. Explore class materials, subjects, notes and exam preparation resources.</p>
             <div class="hero-actions">
-              <a class="button" href="#download"><span>Download</span><i class="download-button-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg></i></a>
-              <a class="button button-secondary" href="#features"><span>Discover features</span><span aria-hidden="true">↓</span></a>
+              <a class="button" href="#classes"><span>Choose class</span><i class="download-button-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5"/></svg></i></a>
+              <a class="button button-secondary" href="education.html"><span>Open education</span><span aria-hidden="true">↓</span></a>
             </div>
             <div class="hero-meta" aria-label="Platform and release information">
-              <span>Education · Tools · Services</span><span>Availability may vary</span>
+              <span>100% free learning</span><span>Classes 6–12</span><span>All major subjects</span>
             </div>
           </div>
           <div class="hero-art" aria-label="Darkwin circular logo">
@@ -1212,29 +1258,84 @@
       </div>
     </section>
 
+    <section class="section" id="classes" aria-labelledby="classes-title">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Choose your level</span>
+          <h2 id="classes-title">A clear path for <span class="gold-text">every class.</span></h2>
+          <p>Select your class to open the education portal and explore resources built for your level.</p>
+        </div>
+        <div class="education-grid">
+          <a class="surface-card education-card reveal" href="education.html"><span class="card-index">6</span><h3>Class 6th</h3><p>Build strong fundamentals</p></a>
+          <a class="surface-card education-card reveal reveal-delay-1" href="education.html"><span class="card-index">7</span><h3>Class 7th</h3><p>Strengthen core concepts</p></a>
+          <a class="surface-card education-card reveal reveal-delay-2" href="education.html"><span class="card-index">8</span><h3>Class 8th</h3><p>Explore advanced foundations</p></a>
+          <a class="surface-card education-card reveal" href="education.html"><span class="card-index">9</span><h3>Class 9th</h3><p>Prepare for board learning</p></a>
+          <a class="surface-card education-card reveal reveal-delay-1" href="class10notes.html"><span class="card-index">10</span><h3>Class 10th</h3><p>Notes and exam revision</p></a>
+          <a class="surface-card education-card reveal reveal-delay-2" href="education.html"><span class="card-index">11</span><h3>Class 11th</h3><p>Build subject depth</p></a>
+          <a class="surface-card education-card reveal" href="education.html"><span class="card-index">12</span><h3>Class 12th</h3><p>Boards and entrance focus</p></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features" id="subjects" aria-labelledby="subjects-title">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Subject library</span>
+          <h2 id="subjects-title">Learn with <span class="gold-text">precision.</span></h2>
+          <p>Move from concepts to practice with focused resources from the Darkwin subject library.</p>
+        </div>
+        <div class="subject-grid">
+          <a class="surface-card subject-card reveal" href="physics.html">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="3.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)"/></svg></span>
+            <h3>Physics</h3><p>Motion, mechanics, electricity and numerical problem solving.</p><span class="subject-link">Explore physics →</span>
+          </a>
+          <a class="surface-card subject-card reveal reveal-delay-1" href="chemistry.html">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.2A1.8 1.8 0 0 0 6 21h12a1.8 1.8 0 0 0 1.5-2.8L14 9V3"/><path d="M7.5 16h9"/></svg></span>
+            <h3>Chemistry</h3><p>Elements, reactions, equations and real-world applications.</p><span class="subject-link">Explore chemistry →</span>
+          </a>
+          <a class="surface-card subject-card reveal reveal-delay-2" href="biology.html">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21V9"/><path d="M12 13C7 13 5 9 5 5c4 0 7 2 7 8ZM12 16c5 0 7-4 7-8-4 0-7 2-7 8Z"/></svg></span>
+            <h3>Biology</h3><p>Life processes, organisms, genetics and human biology.</p><span class="subject-link">Explore biology →</span>
+          </a>
+          <a class="surface-card subject-card reveal" href="education.html">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></span>
+            <h3>General Science</h3><p>Integrated science concepts for classes 6–10.</p><span class="subject-link">Explore science →</span>
+          </a>
+          <a class="surface-card subject-card reveal reveal-delay-1" href="class10notes.html">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5v-13A2.5 2.5 0 0 1 6.5 3Z"/></svg></span>
+            <h3>Exam Notes</h3><p>Concise revision notes for faster chapter recall.</p><span class="subject-link">Open class 10 notes →</span>
+          </a>
+          <a class="surface-card subject-card reveal reveal-delay-2" href="education.html">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10l9-5 9 5-9 5-9-5Z"/><path d="M7 12v5c2.8 2 7.2 2 10 0v-5"/></svg></span>
+            <h3>Complete Library</h3><p>Explore every available class and learning resource.</p><span class="subject-link">Open education portal →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="overview" aria-labelledby="overview-title">
       <div class="wrap">
         <div class="section-heading reveal">
           <span class="eyebrow">The overview</span>
           <h2 id="overview-title">Purpose, with <span class="gold-text">precision.</span></h2>
-          <p>A multi-purpose platform bringing education support and practical digital resources together.</p>
+          <p>A free education experience for classes 6–12, supported by learning tools and practical resources.</p>
         </div>
         <div class="overview-grid">
           <article class="surface-card overview-main reveal">
             <span class="card-index">01 / INTRODUCTION</span>
             <h3>What is Darkwin?</h3>
-            <p>Darkwin is a multi-purpose software platform for learning, problem solving, digital tools, APKs, and additional services. Its education offering is intended to support learners from class 1 through class 12. Specific subjects, features, and service availability depend on what Darkwin currently provides.</p>
+            <p>Darkwin is a free educational platform for learners from class 6 through class 12. It brings focused study resources, subject pages, notes and digital tools together in a simple, accessible experience.</p>
           </article>
           <div class="overview-mini-grid">
             <article class="surface-card overview-mini reveal reveal-delay-1">
               <span class="mini-icon" aria-hidden="true">✳</span>
               <h3>Learning support</h3>
-              <p>Education-related resources for students in classes 1–12. Check Darkwin for the subjects and materials currently available.</p>
+              <p>Structured educational resources for students in classes 6–12. Open the education portal to explore the learning path.</p>
             </article>
             <article class="surface-card overview-mini reveal reveal-delay-2">
               <span class="mini-icon" aria-hidden="true">⌁</span>
-              <h3>Problem solving</h3>
-              <p>Problem-solving resources and solutions for the needs supported by the platform.</p>
+              <h3>Concept clarity</h3>
+                <p>Subject explanations and practical problem-solving resources for stronger understanding.</p>
             </article>
             <article class="surface-card overview-mini reveal reveal-delay-1">
               <span class="mini-icon" aria-hidden="true">◈</span>
@@ -1261,11 +1362,11 @@
         <div class="feature-grid">
           <article class="surface-card feature-card reveal">
             <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17.5 9.5 12l3.5 3.5L20 8.5"/><path d="M15 8.5h5v5"/></svg></span>
-            <h3>Classes 1–12 learning</h3><p>Education support for learners from class 1 through class 12. Subjects, curriculum coverage, and materials may vary.</p>
+            <h3>Classes 6–12 learning</h3><p>Free education support for learners from class 6 through class 12, organized for clear subject exploration.</p>
           </article>
           <article class="surface-card feature-card reveal reveal-delay-1">
             <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span>
-            <h3>Problem-solving resources</h3><p>Access problem-solving help for the topics and needs supported by Darkwin.</p>
+            <h3>Problem-solving resources</h3><p>Access focused concepts, practice paths and problem-solving support across available subjects.</p>
           </article>
           <article class="surface-card feature-card reveal reveal-delay-2">
             <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5 19 7v5.5c0 4.1-3 6.8-7 8-4-1.2-7-3.9-7-8V7z"/><path d="m9 12 2 2 4-4"/></svg></span>
@@ -1273,7 +1374,7 @@
           </article>
           <article class="surface-card feature-card reveal">
             <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="15" rx="2"/><path d="M8 8.5h8M8 12h5M8 15.5h8"/></svg></span>
-            <h3>APK resources</h3><p>Find APKs made available through Darkwin. Verify the source, version, and device compatibility before installing.</p>
+            <h3>Android learning app</h3><p>Download Darkwin for supported Android devices and keep learning resources available on mobile.</p>
           </article>
           <article class="surface-card feature-card reveal reveal-delay-1">
             <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18.5h16M6.5 15V9.5M12 15V5M17.5 15v-3.5"/></svg></span>
@@ -1281,7 +1382,7 @@
           </article>
           <article class="surface-card feature-card reveal reveal-delay-2">
             <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5.5"/><path d="m10 12 1.3 1.3L14.5 10"/></svg></span>
-            <h3>One broad platform</h3><p>Explore education, problem-solving, tools, APKs, and services through Darkwin.</p>
+            <h3>One learning platform</h3><p>Explore classes, subjects, notes, practice resources and useful tools through Darkwin.</p>
           </article>
         </div>
       </div>
@@ -1445,6 +1546,70 @@
       </div>
     </section>
 
+    <section class="section feedback-section" id="feedback" aria-labelledby="feedback-title">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Community voices</span>
+          <h2 id="feedback-title">Learning together. <span class="gold-text">Growing together.</span></h2>
+          <p>Live community activity, thoughtful student feedback and simple appreciation for every lesson.</p>
+        </div>
+        <div class="feedback-stats" aria-label="Community statistics">
+          <article class="feedback-stat reveal">
+            <span class="feedback-stat-icon" aria-hidden="true">👥</span>
+            <strong id="darkwinVisitorCount">0</strong>
+            <small>All visitors</small>
+          </article>
+          <article class="feedback-stat reveal reveal-delay-1">
+            <span class="feedback-stat-icon" aria-hidden="true">💬</span>
+            <strong id="darkwinFeedbackCount">0</strong>
+            <small>Feedback received</small>
+          </article>
+          <article class="feedback-stat reveal reveal-delay-2">
+            <span class="feedback-stat-icon" aria-hidden="true">❤️</span>
+            <strong id="darkwinLikeCount">0</strong>
+            <small>Community likes</small>
+          </article>
+        </div>
+        <div class="feedback-toolbar reveal">
+          <button type="button" class="feedback-main-action" id="openFeedbackForm">
+            <span aria-hidden="true">✦</span> Share feedback
+          </button>
+          <button type="button" class="subscribe-button" id="subscribeButton" aria-pressed="false">
+            <span aria-hidden="true">🔔</span><span class="subscribe-label">Subscribe</span>
+            <strong id="subscriberCount">0</strong>
+          </button>
+        </div>
+        <div class="feedback-list" id="feedbackList" aria-live="polite">
+          <article class="feedback-empty"><span aria-hidden="true">✨</span><p>Be the first student to share feedback.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section interested-section" id="notifications" aria-labelledby="notifications-title">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Latest update alerts</span>
+          <h2 id="notifications-title">Interested <span class="gold-text">learners.</span></h2>
+          <p>Students who want new update notifications. Email addresses remain protected and are shown only inside the secure admin view.</p>
+        </div>
+        <div class="interested-summary reveal">
+          <article class="interested-count-card">
+            <span class="interested-count-icon" aria-hidden="true">🔔</span>
+            <strong id="interestedUserCount">0</strong>
+            <small>Interested users</small>
+          </article>
+          <div class="interested-summary-actions">
+            <button type="button" id="openNotificationSignup" class="feedback-main-action">
+              <span aria-hidden="true">✦</span> Register for updates
+            </button>
+            <button type="button" id="showInterestedDetails" class="interested-details-button">
+              <span aria-hidden="true">☰</span> Show details
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="wrap">
         <div class="section-heading reveal">
@@ -1454,12 +1619,12 @@
         </div>
         <div class="faq-list">
           <details class="faq-item reveal">
-            <summary><span>Where does the download button take me?</span><span class="faq-mark" aria-hidden="true"></span></summary>
-            <div class="faq-answer"><p>The Android button downloads darkwin.apk, and the desktop button downloads darkwin.exe from this site.</p></div>
+            <summary><span>Which classes does Darkwin support?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>Darkwin currently presents learning resources for classes 6 to 12. Available subjects and chapters may vary as the platform grows.</p></div>
           </details>
           <details class="faq-item reveal reveal-delay-1">
-            <summary><span>How can I verify that a download is legitimate?</span><span class="faq-mark" aria-hidden="true"></span></summary>
-            <div class="faq-answer"><p>Use a link published by the software developer or an authorized distributor. Check the domain, release details, and any publisher-provided checksums or signatures before installing.</p></div>
+            <summary><span>Are the educational resources free?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>Yes. The public class, subject and learning pages linked from this platform are presented as free educational resources.</p></div>
           </details>
           <details class="faq-item reveal reveal-delay-2">
             <summary><span>Are the version and system requirements current?</span><span class="faq-mark" aria-hidden="true"></span></summary>
@@ -1526,6 +1691,8 @@
   </footer>
   <button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
 
+  <script src="firebase-feedback.js" defer></script>
+  <script src="notification-signup.js" defer></script>
   <script>
     "use strict";
 
@@ -1538,7 +1705,7 @@
       platform: "Platform not provided",
       size: "Not provided"
     };
-    const CURRENT_WEBSITE_VERSION = "1.0";
+    const CURRENT_WEBSITE_VERSION = "1.1";
     const UPDATE_MANIFEST_URL = "update-manifest.json";
     const UPDATE_READ_STORAGE_KEY = "darkwin.read.update.ids";
     let updateManifest = null;

@@ -1,0 +1,30 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "analytics": {
+      ".read": true,
+      ".write": true
+    },
+    "feedback": {
+      ".read": true,
+      ".write": true
+    },
+    "subscribers": {
+      ".read": true,
+      ".write": true
+    },
+    "notificationStats": {
+      ".read": true,
+      ".write": true
+    },
+    "notificationSubscribers": {
+      ".read": true,
+      ".write": true
+    },
+    "educationNetwork": {
+      ".read": true,
+      ".write": true
+    }
+  }
+}

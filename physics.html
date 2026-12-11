@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070707">
   <meta name="description" content="Structured Physics notes for NEET and medical entrance preparation.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://dwcstudy-ad27f-default-rtdb.firebaseio.com https://*.firebaseio.com https://identitytoolkit.googleapis.com; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
   <title>Physics Notes | Dr. Sudhanshu Kumar</title>
   <link rel="icon" type="image/svg+xml" href="titlebar.svg">
   <link rel="stylesheet" href="science.css">
@@ -18,10 +18,6 @@
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4.5"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(60 12 12)"/></svg></span>
         <span class="brand-copy"><strong>Dr. Sudhanshu Kumar</strong><small>Science pathways</small></span>
       </a>
-      <nav class="subject-nav" aria-label="Science subjects">
-        <a href="physics.html" aria-current="page">Physics</a>
-        <a class="back-link" href="doctor.html" aria-label="Back to home" title="Back to home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></a>
-      </nav>
       <div class="theme-switch" role="group" aria-label="Color theme">
         <button type="button" data-theme-option="light" aria-pressed="false">LIGHT</button>
         <button type="button" data-theme-option="dark" aria-pressed="true">DARK</button>
@@ -32,8 +28,8 @@
     <section class="notes-hero">
       <div class="wrap notes-hero-grid">
         <div>
-          <span class="eyebrow">Physics · Notes Library</span>
-          <h1>Physics <span>Notes</span></h1>
+          <span class="eyebrow">Physics · Advanced Notes Library</span>
+          <h1 class="physics-flat-heading">Physics <span>Notes</span></h1>
           <p>Focused explanations, essential formulas, and quick revision points for Physics study.</p>
           <nav class="notes-jump" aria-label="Physics notes chapters">
             <a href="#mechanics">Mechanics</a>
@@ -41,6 +37,9 @@
             <a href="#optics">Optics</a>
             <a href="#modern">Modern Physics</a>
           </nav>
+          <button class="download-notes-button physics-download" type="button" data-download-notes="Physics Advanced Notes">
+            <i aria-hidden="true">⬇</i><span>Download PDF</span>
+          </button>
         </div>
         <div class="notes-orb" aria-hidden="true">
           <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="5"/><ellipse cx="50" cy="50" rx="43" ry="19"/><ellipse cx="50" cy="50" rx="43" ry="19" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="43" ry="19" transform="rotate(120 50 50)"/></svg>
@@ -50,6 +49,10 @@
 
     <section class="notes-section">
       <div class="wrap notes-layout">
+        <div class="a4-print-header">
+          <strong>Dr. Sudhanshu Kumar</strong>
+          <span>Physics · Advanced Notes · NEET Preparation</span>
+        </div>
         <aside class="notes-sidebar" aria-label="Notes index">
           <strong>Chapter index</strong>
           <a href="#mechanics"><span>01</span> Mechanics</a>
@@ -95,5 +98,7 @@
     </section>
   </main>
   <script src="science-theme.js" defer></script>
+  <script src="notes-download.js" defer></script>
+  <script src="firebase-feedback.js" defer></script>
 </body>
 </html>

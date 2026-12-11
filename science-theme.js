@@ -19,6 +19,7 @@ function playPageBackground() {
 function setTheme(theme) {
   const isLight = theme === "light";
   document.body.classList.toggle("light-theme", isLight);
+  document.body.classList.toggle("dark-theme", !isLight);
   themeButtons.forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.themeOption === theme));
   });

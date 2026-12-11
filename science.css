@@ -119,6 +119,148 @@ h1, h2, h3, p { margin-top: 0; }
 .formula-box code { color: #273c38; font-family: Georgia, "Times New Roman", serif; font-size: 13px; white-space: normal; }
 .note-points { display: grid; gap: 7px; margin: 0; padding-left: 18px; color: var(--muted); font-size: 11px; }
 .note-points li::marker { color: var(--gold); }
+
+.download-notes-button {
+  display:inline-flex;
+  min-height:46px;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  margin-top:18px;
+  padding:0 18px;
+  border:1px solid rgba(245,215,142,.72);
+  border-radius:999px;
+  color:#171107;
+  background:linear-gradient(105deg,#a8822c,#f5d78e 48%,#c39a38);
+  box-shadow:0 8px 24px rgba(164,123,31,.18),inset 0 1px rgba(255,255,255,.55);
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:.055em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:transform .25s ease,filter .25s ease,box-shadow .25s ease;
+}
+.download-notes-button i { font-style:normal; }
+.download-notes-button:hover { transform:translateY(-2px); filter:saturate(1.12); box-shadow:0 12px 30px rgba(212,175,55,.26); }
+.download-notes-button[disabled] { cursor:wait; opacity:.82; }
+.notes-page .eyebrow i,
+.notes-hero h1 i { display:inline-block; margin-right:7px; font-style:normal; }
+.a4-print-header { display:none; }
+body.physics .physics-flat-heading,
+.physics .physics-flat-heading {
+  position:relative;
+  display:inline-block;
+  max-width:none;
+  margin:18px 0 12px;
+  padding:0 0 16px;
+  border-radius:0;
+  color:var(--ink);
+  background:none;
+  box-shadow:none;
+  font-family:"Iowan Old Style","Palatino Linotype",Georgia,"Times New Roman",serif;
+  font-weight:600;
+  letter-spacing:-.055em;
+  line-height:.98;
+  animation:none;
+}
+body.physics .physics-flat-heading::after,
+.physics .physics-flat-heading::after {
+  position:absolute;
+  right:0;
+  bottom:0;
+  left:0;
+  height:2px;
+  content:"";
+  background:linear-gradient(90deg,#8f6515,#fff0a6 28%,#d6ad43 58%,#fff5bd 78%,#8f6515);
+  box-shadow:0 0 8px rgba(212,175,55,.62),0 0 18px rgba(212,175,55,.28);
+  animation:physics-border-glow 3.8s ease-in-out infinite;
+}
+body.physics .physics-flat-heading span,
+.physics .physics-flat-heading span {
+  margin:0;
+  color:transparent;
+  background:linear-gradient(105deg,#a27a20 3%,#f5d78e 34%,#d4af37 58%,#fff0b5 76%,#a47c23 100%);
+  background-size:200% 100%;
+  background-clip:text;
+  -webkit-background-clip:text;
+  animation:physics-gold-shift 5s ease-in-out infinite;
+}
+@keyframes physics-border-glow {
+  0%,100% { opacity:.72; filter:brightness(.9); transform:scaleX(.96); }
+  50% { opacity:1; filter:brightness(1.28); transform:scaleX(1); }
+}
+body .notes-page .gold-i,
+body .notes-page .eyebrow i,
+body .notes-page .download-notes-button i {
+  color:transparent;
+  background:linear-gradient(135deg,#9e7417,#ffe69a 38%,#d2a83a 72%,#fff1ad);
+  background-clip:text;
+  -webkit-background-clip:text;
+  text-shadow:0 0 14px rgba(212,175,55,.28);
+  filter:drop-shadow(0 3px 7px rgba(212,175,55,.22));
+}
+.physics .download-notes-button,
+.physics-download {
+  position:relative;
+  min-width:190px;
+  min-height:52px;
+  overflow:hidden;
+  gap:10px;
+  padding:0 22px;
+  border:1px solid rgba(255,224,133,.92);
+  border-radius:999px;
+  color:#171107;
+  background:linear-gradient(105deg,#8f6515 0%,#d5ad45 24%,#fff0aa 50%,#bd8d26 76%,#806016 100%);
+  background-size:220% 100%;
+  box-shadow:0 10px 28px rgba(164,123,31,.28),0 0 22px rgba(212,175,55,.12),inset 0 1px rgba(255,255,255,.78);
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.08em;
+  animation:physics-gold-shift 4s ease-in-out infinite;
+}
+.physics .download-notes-button::before {
+  position:absolute;
+  top:-60%;
+  left:-38%;
+  width:28%;
+  height:220%;
+  content:"";
+  transform:rotate(24deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.58),transparent);
+  animation:physics-button-shine 3.2s ease-in-out infinite;
+}
+.physics .download-notes-button i,
+.physics .download-notes-button span { position:relative; z-index:1; }
+.physics .download-notes-button i { font-size:16px; }
+.physics .download-notes-button:hover {
+  transform:translateY(-3px) scale(1.015);
+  box-shadow:0 15px 34px rgba(164,123,31,.34),0 0 32px rgba(212,175,55,.22),inset 0 1px rgba(255,255,255,.8);
+}
+.physics .download-notes-button[disabled] {
+  background:linear-gradient(105deg,#806016,#d9b85e,#fff0aa,#b88926);
+  background-size:220% 100%;
+  animation:physics-downloading 1.1s linear infinite;
+}
+.physics .download-notes-button[disabled] i { animation:download-spin 1s linear infinite; }
+.physics .download-notes-button i.gold-circle-loader,
+.download-notes-button i.gold-circle-loader,
+.download-a4-button i.gold-circle-loader {
+  width:16px;
+  height:16px;
+  display:inline-block;
+  border:2px solid rgba(23,17,7,.24);
+  border-top-color:#171107;
+  border-right-color:rgba(23,17,7,.72);
+  border-radius:50%;
+  background:none;
+  box-shadow:0 0 10px rgba(255,239,166,.48);
+  filter:none;
+  animation:download-spin .85s linear infinite;
+}
+@keyframes physics-gold-shift { 0%,100% { background-position:0 50%; } 50% { background-position:100% 50%; } }
+@keyframes physics-button-shine { 0%,20% { left:-38%; } 65%,100% { left:115%; } }
+@keyframes physics-downloading { to { background-position:220% 50%; } }
+@keyframes download-spin { to { transform:rotate(360deg); } }
 .notes-page {
   --note-ink: #252820;
   --note-muted: #5e6257;
@@ -662,6 +804,47 @@ body.light-theme .theme-switch button[aria-pressed="true"] { color: #171107; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+@media print {
+  @page { size:A4 portrait; margin:12mm; }
+  html, body { min-width:0 !important; width:210mm; background:#fff !important; color:#24261f !important; }
+  body::before, body::after, #page-background, .site-header, .notes-hero, .notes-sidebar,
+  .notes-jump, .download-notes-button { display:none !important; }
+  .notes-page { background:#fff !important; color:#24261f !important; font-size:11pt; }
+  .notes-section { padding:0 !important; }
+  .wrap { width:186mm !important; margin:0 auto !important; }
+  .notes-layout { display:block !important; }
+  .a4-print-header {
+    display:flex;
+    height:14mm;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:5mm;
+    border-bottom:1.5pt solid #9a741c;
+    color:#3e3521;
+  }
+  .a4-print-header strong { font:700 16pt Georgia,"Times New Roman",serif; }
+  .a4-print-header span { font-size:8pt; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+  .notes-content { display:block !important; }
+  .note-card {
+    break-inside:avoid;
+    page-break-inside:avoid;
+    margin:0 0 5mm;
+    padding:7mm;
+    border:0.5pt solid #b7aa86;
+    border-radius:2mm;
+    background:#fff !important;
+    box-shadow:none !important;
+  }
+  .note-heading { margin-bottom:4mm; padding-bottom:3mm; border-bottom:.5pt solid #d8cfb5; }
+  .note-heading span { border:.5pt solid #b7aa86; background:#f8f3e7; color:#79590f; }
+  .note-heading h2 { color:#29261e !important; font-size:16pt; }
+  .note-card h3 { color:#3f4d49 !important; font-size:12pt; }
+  .note-card > p, .note-points { color:#3f433a !important; font-size:9.5pt; }
+  .formula-box { break-inside:avoid; border:.5pt solid #8faeA5; background:#f3f8f6 !important; }
+  .formula-box strong { color:#3f6f66 !important; }
+  .formula-box code { color:#263d38 !important; font-size:10pt; }
 }
 
 body.doctor-page.light-theme {

@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070707">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://dwcstudy-ad27f-default-rtdb.firebaseio.com https://*.firebaseio.com https://identitytoolkit.googleapis.com; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
   <title>Target Education | DarkWin</title>
   <link rel="icon" type="image/svg+xml" href="titlebar.svg">
   <style>
@@ -19,7 +20,10 @@
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { min-width: 320px; margin: 0; color: var(--ink); background: var(--paper); }
+    body { position:relative; min-width:320px; margin:0; overflow-x:hidden; color:var(--ink); background:var(--paper); isolation:isolate; }
+    body::before { position:fixed; z-index:-1; inset:0; pointer-events:none; content:""; opacity:.12; background-image:linear-gradient(rgba(212,175,55,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,55,.035) 1px,transparent 1px); background-size:80px 80px; mask-image:linear-gradient(to bottom,#000,transparent 82%); }
+    body::after { position:fixed; z-index:-1; inset:0; pointer-events:none; content:""; opacity:.08; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E"); }
+    #page-background { position:fixed; z-index:-2; inset:0; width:100%; height:100%; height:100vh; height:100dvh; object-fit:cover; pointer-events:none; }
     a { color: inherit; text-decoration: none; }
     .wrap { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
     .topbar { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid var(--line); background: rgba(255,255,252,.92); backdrop-filter: blur(16px); }
@@ -29,15 +33,17 @@
     .brand-mark svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
     .brand strong { display: block; font: 600 17px Georgia, serif; }
     .brand small { display: block; margin-top: 2px; color: var(--muted); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
-    .back-button { display: inline-flex; min-height: 42px; align-items: center; gap: 8px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; color: #604b13; background: #fff; font-size: 11px; font-weight: 800; }
-    .back-button svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .nav-actions { display:flex; align-items:center; gap:10px; }
+    .theme-switch { display:inline-flex; gap:3px; padding:4px; border:1px solid rgba(212,175,55,.25); border-radius:999px; background:rgba(15,15,15,.9); }
+    .theme-switch button { min-width:68px; padding:7px 14px; border:0; border-radius:999px; color:#fff; background:transparent; font-size:11px; font-weight:700; letter-spacing:.08em; cursor:pointer; transition:color .2s ease,background .2s ease,box-shadow .2s ease; }
+    .theme-switch button[aria-pressed="true"] { color:#171107; background:linear-gradient(105deg,#a8822c,#f5d78e 48%,#c39a38); box-shadow:0 3px 12px rgba(212,175,55,.24); }
     .hero { position: relative; overflow: hidden; padding: 82px 0 70px; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 78% 20%,rgba(212,175,55,.18),transparent 32%), linear-gradient(145deg,#fff 0%,#f8f5ec 100%); }
     .hero::after { position: absolute; right: -180px; bottom: -310px; width: 610px; height: 610px; border: 1px solid rgba(132,98,20,.12); border-radius: 50%; box-shadow: 0 0 0 55px rgba(212,175,55,.018),0 0 0 112px rgba(132,98,20,.012); content: ""; }
     .hero-content { position: relative; z-index: 1; max-width: 760px; }
     .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #8a6817; font-size: 10px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
     .eyebrow::before { width: 24px; height: 1px; background: currentColor; content: ""; }
-    h1 { margin: 18px 0 14px; font: 500 clamp(46px,7vw,78px)/1 Georgia,serif; letter-spacing: -.055em; }
-    h1 span { color: #9a7418; }
+    h1 { margin:18px 0 14px; font:500 clamp(54px,7.1vw,88px)/.99 Georgia,serif; letter-spacing:-.055em; animation:education-rise .85s .23s both; }
+    h1 span { display:block; color:transparent; background:linear-gradient(105deg,#a27a20 3%,#f5d78e 34%,#d4af37 58%,#fff0b5 76%,#a47c23 100%); background-size:200% 100%; background-clip:text; -webkit-background-clip:text; animation:education-gold-sheen 9s ease-in-out infinite; }
     .hero p { max-width: 620px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.75; }
     .class-section { padding: 74px 0 90px; }
     .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 28px; }
@@ -55,11 +61,37 @@
     .class-card:hover .class-link svg { transform: translateX(4px); }
     footer { padding: 22px 0; border-top: 1px solid var(--line); background: #fff; }
     .footer-row { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 10px; }
+    @keyframes education-rise { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes education-gold-sheen { 0%,100% { background-position:0 50%; } 50% { background-position:100% 50%; } }
+    body.dark-theme { color-scheme:dark; --paper:#070707; --ink:#f4f0e5; --muted:#aaa69c; --line:rgba(212,175,55,.19); background:var(--paper); }
+    body.dark-theme::before { opacity:.14; }
+    body.dark-theme::after { opacity:.12; }
+    body.dark-theme .topbar { border-bottom-color:rgba(212,175,55,.2); background:rgba(6,6,6,.94); }
+    body.dark-theme .brand-mark { color:#f5d78e; background:linear-gradient(145deg,#171717,#211a0d); }
+    body.dark-theme .hero { border-bottom-color:rgba(212,175,55,.14); background:radial-gradient(ellipse at 78% 20%,rgba(212,175,55,.12),transparent 32%),linear-gradient(145deg,#090909 0%,#101010 58%,#070707 100%); }
+    body.dark-theme .eyebrow { color:#f5d78e; }
+    body.dark-theme .section-heading h2,
+    body.dark-theme .class-card h3 { color:#f4f0e5; }
+    body.dark-theme .class-card { border-color:rgba(212,175,55,.18); background:linear-gradient(145deg,rgba(20,20,20,.94),rgba(10,10,10,.94)); box-shadow:0 18px 48px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.025); }
+    body.dark-theme .class-card:hover { border-color:rgba(245,215,142,.38); box-shadow:0 20px 55px rgba(0,0,0,.38),0 0 24px rgba(212,175,55,.08); }
+    body.dark-theme .class-number { border-color:rgba(212,175,55,.28); color:#f5d78e; background:linear-gradient(145deg,rgba(212,175,55,.16),rgba(15,15,15,.92)); }
+    body.dark-theme .class-link { color:#f5d78e; }
+    body.dark-theme footer { border-top-color:rgba(212,175,55,.18); background:rgba(8,8,8,.82); }
+    body.light-theme { color-scheme:light; --paper:#f5f3ed; --ink:#27241e; --muted:#625d52; --line:rgba(132,98,20,.24); background:var(--paper); }
+    body.light-theme #page-background { opacity:.24; filter:brightness(1.08) saturate(.62); }
+    body.light-theme .topbar { background:rgba(255,255,255,.94); }
+    body.light-theme .theme-switch { border-color:rgba(132,98,20,.25); background:rgba(255,255,255,.9); }
+    body.light-theme .theme-switch button { color:#302917; }
+    body.light-theme .theme-switch button[aria-pressed="true"] { color:#171107; }
+    body.light-theme .hero { background:radial-gradient(ellipse at 78% 20%,rgba(212,175,55,.18),transparent 32%),linear-gradient(145deg,#fff 0%,#f8f5ec 100%); }
+    body.light-theme .class-card { background:linear-gradient(145deg,#fff,#fdfbf5); }
     @media (max-width:900px) { .class-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
     @media (max-width:650px) {
       .wrap { width: min(1180px,calc(100% - 34px)); }
       .nav { min-height: 64px; }
       .brand small { display: none; }
+      .nav-actions { gap:6px; }
+      .theme-switch button { min-width:48px; padding:7px 8px; font-size:9px; }
       .hero { padding: 58px 0 50px; }
       .hero p { font-size: 13px; }
       .class-section { padding: 54px 0 64px; }
@@ -72,13 +104,19 @@
   </style>
 </head>
 <body>
+  <video id="page-background" src="darkwinbg.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
   <header class="topbar">
     <div class="wrap nav">
       <a class="brand" href="index.html" aria-label="DarkWin home">
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10l9-5 9 5-9 5-9-5Z"/><path d="M7 12v5c2.8 2 7.2 2 10 0v-5"/></svg></span>
         <span><strong>Target Education</strong><small>Classes 6 to 12</small></span>
       </a>
-      <a class="back-button" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Back</a>
+      <div class="nav-actions">
+        <div class="theme-switch" role="group" aria-label="Color theme">
+          <button type="button" data-theme-option="light" aria-pressed="false">LIGHT</button>
+          <button type="button" data-theme-option="dark" aria-pressed="true">DARK</button>
+        </div>
+      </div>
     </div>
   </header>
   <main>
@@ -98,13 +136,14 @@
           <p>Progress with clear subjects, focused concepts, and consistent practice for every level.</p>
         </div>
         <div class="class-grid">
-          <a class="class-card" href="#class-6"><span class="class-number">6</span><h3>Class 6th</h3><p>Build strong fundamentals.</p><span class="class-link">Open class <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-          <a class="class-card" href="#class-7"><span class="class-number">7</span><h3>Class 7th</h3><p>Strengthen concepts and skills.</p><span class="class-link">Open class <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-          <a class="class-card" href="#class-8"><span class="class-number">8</span><h3>Class 8th</h3><p>Explore advanced foundations.</p><span class="class-link">Open class <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-          <a class="class-card" href="#class-9"><span class="class-number">9</span><h3>Class 9th</h3><p>Prepare for board-level learning.</p><span class="class-link">Open class <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-          <a class="class-card" href="class10notes.html"><span class="class-number">10</span><h3>Class 10th</h3><p>Master subjects for board exams.</p><span class="class-link">Open class <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-          <a class="class-card" href="#class-11"><span class="class-number">11</span><h3>Class 11th</h3><p>Develop a competitive foundation.</p><span class="class-link">Open class <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-          <a class="class-card" href="#class-12"><span class="class-number">12</span><h3>Class 12th</h3><p>Target boards and entrance exams.</p><span class="class-link">Open class <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a class="class-card" href="educationnetwork.html"><span class="class-number">◎</span><h3>Education Network</h3><p>Publish knowledge and build a global learning tree.</p><span class="class-link">Open network <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a class="class-card" href="class6.html"><span class="class-number">6</span><h3>Class 6th</h3><p>Build strong fundamentals.</p><span class="class-link">Open class <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a class="class-card" href="class7.html"><span class="class-number">7</span><h3>Class 7th</h3><p>Strengthen concepts and skills.</p><span class="class-link">Open class <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a class="class-card" href="class8.html"><span class="class-number">8</span><h3>Class 8th</h3><p>Explore advanced foundations.</p><span class="class-link">Open class <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a class="class-card" href="class9.html"><span class="class-number">9</span><h3>Class 9th</h3><p>Prepare for board-level learning.</p><span class="class-link">Open class <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a class="class-card" href="class10.html"><span class="class-number">10</span><h3>Class 10th</h3><p>Master subjects for board exams.</p><span class="class-link">Open class <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a class="class-card" href="class11.html"><span class="class-number">11</span><h3>Class 11th</h3><p>Develop a competitive foundation.</p><span class="class-link">Open class <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a class="class-card" href="class12.html"><span class="class-number">12</span><h3>Class 12th</h3><p>Target boards and entrance exams.</p><span class="class-link">Open class <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
         </div>
       </div>
     </section>
@@ -112,5 +151,7 @@
   <footer>
     <div class="wrap footer-row"><span>DarkWin Target Education</span><span>Classes 6th–12th</span></div>
   </footer>
+  <script src="science-theme.js" defer></script>
+  <script src="firebase-feedback.js" defer></script>
 </body>
 </html>

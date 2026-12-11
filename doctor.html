@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070707">
   <meta name="description" content="Science and NEET preparation knowledge for Physics, Chemistry, and Biology.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'sha256-jKliucQodoRghz9nxzwOJVO1J23Rp+wzTziD4IRSACI='; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'sha256-R5kqkmsae4f5ZDJuZIgPSKr8IgTd1R4P2wHiqJugidU='; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://dwcstudy-ad27f-default-rtdb.firebaseio.com https://*.firebaseio.com https://identitytoolkit.googleapis.com; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
   <title>Dr. Sudhanshu Kumar | Science &amp; NEET Preparation</title>
   <link rel="icon" type="image/svg+xml" href="titlebar.svg">
   <style>
@@ -54,6 +54,9 @@
     .nav-links a { position: relative; padding: 9px 13px; border-radius: 999px; color: #575348; font-size: 11px; font-weight: 700; transition: color .25s var(--ease), background .25s var(--ease); }
     .nav-links a:hover { color: var(--gold-deep); background: rgba(167,124,19,.07); }
     .nav-links a:last-child { margin-left: 5px; border: 1px solid rgba(167,124,19,.18); color: var(--gold-deep); background: var(--white); }
+    .theme-switch { display:inline-flex; gap:3px; padding:4px; border:1px solid rgba(132,98,20,.25); border-radius:999px; background:rgba(255,255,255,.9); }
+    .theme-switch button { min-width:68px; padding:7px 14px; border:0; border-radius:999px; color:#302917; background:transparent; font-size:11px; font-weight:700; letter-spacing:.08em; cursor:pointer; transition:color .2s ease,background .2s ease,box-shadow .2s ease; }
+    .theme-switch button[aria-pressed="true"] { color:#171107; background:linear-gradient(105deg,#a8822c,#f5d78e 48%,#c39a38); box-shadow:0 3px 12px rgba(212,175,55,.24); }
 
     .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 9px; padding: 0 20px; border: 1px solid var(--gold-deep); border-radius: 999px; color: #fff; background: linear-gradient(135deg,#826018,var(--gold-deep)); box-shadow: 0 12px 28px rgba(121,89,15,.17); font-size: 11px; font-weight: 800; letter-spacing: .045em; transition: transform .25s var(--ease), box-shadow .25s var(--ease), filter .25s var(--ease); }
     .button:hover { transform: translateY(-3px); filter: brightness(1.08); box-shadow: 0 17px 34px rgba(121,89,15,.22); }
@@ -69,8 +72,8 @@
     .eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 6px 11px 6px 8px; border: 1px solid rgba(34,111,104,.15); border-radius: 999px; color: var(--teal); background: rgba(255,255,255,.65); font-size: 9px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; backdrop-filter: blur(8px); }
     .eyebrow::before { width: 19px; height: 1px; background: currentColor; content: ""; }
     h1,h2,h3,p { margin-top: 0; }
-    .hero h1 { max-width: 720px; margin: 20px 0 18px; font: 500 clamp(48px,6.5vw,82px)/.98 Georgia,"Times New Roman",serif; letter-spacing: -.065em; }
-    .hero h1 span { display: block; margin-top: 8px; color: var(--gold-deep); }
+    .hero h1 { max-width:690px; margin:23px 0 22px; font:500 clamp(54px,7.1vw,88px)/.99 Georgia,"Times New Roman",serif; letter-spacing:-.055em; animation:rise .85s .23s both; }
+    .hero h1 span { display:block; margin-top:0; color:transparent; background:linear-gradient(105deg,#a27a20 3%,#f5d78e 34%,#d4af37 58%,#fff0b5 76%,#a47c23 100%); background-size:200% 100%; background-clip:text; -webkit-background-clip:text; animation:gold-sheen 9s ease-in-out infinite; }
     .hero-copy > p { max-width: 590px; margin-bottom: 26px; color: var(--muted); font-size: 15px; line-height: 1.75; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; }
     .profile-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; padding: 0; list-style: none; }
@@ -97,7 +100,49 @@
     @keyframes halo { to { transform:rotate(360deg); } }
     @keyframes breathe { 0%,100% { box-shadow:0 0 0 10px rgba(34,111,104,.035),0 0 0 24px rgba(167,124,19,.025),0 24px 80px rgba(34,111,104,.12); } 50% { box-shadow:0 0 0 13px rgba(34,111,104,.045),0 0 0 30px rgba(167,124,19,.035),0 28px 100px rgba(34,111,104,.17); } }
     @keyframes rise-in { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes rise { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
     @keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-7px); } }
+    @keyframes gold-sheen { 0%,100% { background-position:0% 50%; } 50% { background-position:100% 50%; } }
+
+    body.dark-theme {
+      color-scheme:dark;
+      --paper:#070707;
+      --white:#101010;
+      --ink:#f4f0e5;
+      --muted:#aaa69c;
+      --gold:#d4af37;
+      --gold-deep:#f5d78e;
+      --gold-soft:#211a0d;
+      --teal:#55aaa0;
+      --line:rgba(212,175,55,.19);
+      --shadow:0 24px 70px rgba(0,0,0,.38);
+      background:var(--paper);
+    }
+    body.dark-theme::before { background-image:linear-gradient(rgba(212,175,55,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,55,.035) 1px,transparent 1px); }
+    body.dark-theme .topbar { border-bottom-color:rgba(212,175,55,.2); background:rgba(6,6,6,.94); }
+    body.dark-theme .brand-mark { color:var(--gold-deep); background:linear-gradient(145deg,#151515,var(--gold-soft)); }
+    body.dark-theme .brand-copy small,
+    body.dark-theme .nav-links a { color:#c8c0aa; }
+    body.dark-theme .nav-links a:hover,
+    body.dark-theme .nav-links a:last-child { color:var(--gold-deep); background:rgba(212,175,55,.08); }
+    body.dark-theme .theme-switch { border-color:rgba(212,175,55,.25); background:rgba(15,15,15,.9); }
+    body.dark-theme .theme-switch button { color:#fff; }
+    body.dark-theme .theme-switch button[aria-pressed="true"] { color:#171107; }
+    body.dark-theme .hero { background:radial-gradient(ellipse at 78% 18%,rgba(212,175,55,.12),transparent 34%),linear-gradient(155deg,#090909 0%,#101010 58%,#070707 100%); }
+    body.dark-theme .hero::before { border-color:rgba(212,175,55,.12); box-shadow:0 0 0 55px rgba(212,175,55,.018),0 0 0 115px rgba(212,175,55,.012); }
+    body.dark-theme .eyebrow { border-color:rgba(212,175,55,.22); color:var(--champagne,#f5d78e); background:rgba(212,175,55,.035); }
+    body.dark-theme .profile-facts li { color:#c8c0aa; background:rgba(16,16,16,.72); }
+    body.dark-theme .doctor-logo-stage { border-color:rgba(212,175,55,.34); background:radial-gradient(circle,#151515 43%,rgba(33,42,40,.84) 68%,rgba(255,255,255,.04) 71%,transparent 74%); box-shadow:0 0 0 10px rgba(212,175,55,.035),0 0 0 24px rgba(212,175,55,.025),0 24px 90px rgba(0,0,0,.55); }
+    body.dark-theme .floating-label { color:#e5dcc0; background:rgba(16,16,16,.88); }
+    body.dark-theme .trust-strip { background:rgba(16,16,16,.82); }
+    body.dark-theme .trust-icon { color:var(--gold-deep); background:linear-gradient(145deg,#171717,var(--gold-soft)); }
+    body.dark-theme .science-section { background:linear-gradient(180deg,#0b0b0b 0%,#080808 100%); }
+    body.dark-theme .science-network circle { fill:#101010; }
+    body.dark-theme .subject-card { color:var(--ink); background:linear-gradient(145deg,#151515 20%,#101010); box-shadow:0 14px 42px rgba(0,0,0,.25); }
+    body.dark-theme .subject-card.featured { border-color:rgba(85,170,160,.32); background:linear-gradient(145deg,#10201e 0%,#111 78%); }
+    body.dark-theme .subject-icon { color:var(--gold-deep); background:linear-gradient(145deg,#171717,var(--gold-soft)); }
+    body.dark-theme .subject-card.featured .subject-icon { color:var(--teal); background:linear-gradient(145deg,#172927,#10201e); }
+    body.dark-theme .subject-badge { color:#9ed2cb; background:rgba(34,111,104,.18); }
 
     .trust-strip { display:grid; grid-template-columns:repeat(3,1fr); margin-top:46px; overflow:hidden; border:1px solid var(--line); border-radius:20px; background:rgba(255,255,255,.78); box-shadow:0 16px 45px rgba(58,48,25,.055); backdrop-filter:blur(12px); }
     .trust-item { display:flex; align-items:center; gap:13px; padding:19px 22px; }
@@ -137,15 +182,42 @@
     .subject-link svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; transition:transform .25s var(--ease); }
     .subject-card:hover .subject-link svg { transform:translateX(5px); }
     .section { padding:88px 0; scroll-margin-top:88px; }
+    .learning-console { position:relative; padding:82px 0; border-top:1px solid rgba(167,124,19,.12); border-bottom:1px solid rgba(167,124,19,.12); background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(245,239,223,.78)); }
+    .learning-console-grid { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); align-items:center; gap:28px; }
+    .learning-console-copy h2 { margin:12px 0 10px; font:600 clamp(34px,5vw,52px)/1.04 Georgia,serif; letter-spacing:-.045em; }
+    .learning-console-copy p { max-width:540px; color:var(--muted); }
+    .adaptive-panel { position:relative; overflow:hidden; padding:22px; border:1px solid rgba(167,124,19,.18); border-radius:22px; background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(248,244,232,.94)); box-shadow:var(--shadow); }
+    .adaptive-panel::before { position:absolute; top:0; left:-30%; width:160%; height:2px; content:""; background:linear-gradient(90deg,transparent,#f5d78e,#d4af37,transparent); animation:doctor-line-glow 4s ease-in-out infinite; }
+    .adaptive-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+    .adaptive-head strong { font:600 18px Georgia,serif; }
+    .adaptive-status { display:inline-flex; align-items:center; gap:7px; color:var(--teal); font-size:8px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; }
+    .adaptive-status i { width:7px; height:7px; border-radius:50%; background:#55aaa0; box-shadow:0 0 12px rgba(85,170,160,.72); animation:status-pulse 2s ease-in-out infinite; }
+    .adaptive-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+    .adaptive-option { min-height:82px; padding:13px 10px; border:1px solid rgba(167,124,19,.14); border-radius:14px; color:var(--ink); background:rgba(255,255,255,.72); text-align:left; cursor:pointer; transition:.25s var(--ease); }
+    .adaptive-option strong,.adaptive-option span { display:block; }
+    .adaptive-option strong { margin-bottom:5px; font:600 13px Georgia,serif; }
+    .adaptive-option span { color:var(--muted); font-size:8px; line-height:1.45; }
+    .adaptive-option.active { border-color:rgba(167,124,19,.44); background:linear-gradient(145deg,#fff8df,#fff); box-shadow:0 8px 22px rgba(167,124,19,.1); transform:translateY(-3px); }
+    .adaptive-progress { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-top:13px; }
+    .adaptive-progress span { height:4px; overflow:hidden; border-radius:999px; background:rgba(167,124,19,.12); }
+    .adaptive-progress i { display:block; width:0; height:100%; border-radius:999px; background:linear-gradient(90deg,#a77c13,#f5d78e,#d4af37); box-shadow:0 0 8px rgba(212,175,55,.3); transition:width .7s var(--ease); }
+    body.dark-theme .learning-console { border-color:rgba(212,175,55,.14); background:linear-gradient(135deg,rgba(14,14,14,.92),rgba(8,8,8,.92)); }
+    body.dark-theme .adaptive-panel { border-color:rgba(212,175,55,.18); background:linear-gradient(145deg,rgba(20,20,20,.96),rgba(9,9,9,.96)); }
+    body.dark-theme .adaptive-option { border-color:rgba(212,175,55,.15); color:#f4f0e5; background:rgba(255,255,255,.025); }
+    body.dark-theme .adaptive-option.active { border-color:rgba(245,215,142,.42); background:linear-gradient(145deg,rgba(212,175,55,.12),rgba(16,16,16,.94)); }
+    @keyframes doctor-line-glow { 0%,100% { transform:translateX(-18%); } 50% { transform:translateX(18%); } }
+    @keyframes status-pulse { 0%,100% { opacity:.55; transform:scale(.85); } 50% { opacity:1; transform:scale(1.12); } }
 
     @media (max-width:920px) {
       .hero-grid { grid-template-columns:minmax(0,1fr) minmax(280px,.76fr); gap:32px; }
       .hero-art { min-height:400px; }
       .doctor-logo-stage { width:min(300px,65vw); }
+      .hero h1 { font-size:clamp(52px,13vw,78px); }
     }
     @media (max-width:700px) {
       .wrap { width:min(var(--content),calc(100% - 34px)); }
       .nav-row { min-height:66px; gap:12px; }
+      .theme-switch button { min-width:52px; padding:7px 9px; }
       .nav-disclosure summary { display:grid; width:42px; height:42px; place-items:center; border:1px solid var(--line); border-radius:13px; background:#fff; }
       .nav-disclosure summary svg { width:19px; height:19px; fill:none; stroke:var(--ink); stroke-width:1.7; stroke-linecap:round; }
       .nav-disclosure[open] .nav-links { position:absolute; top:calc(100% + 10px); right:0; display:grid; min-width:210px; gap:3px; padding:8px; border:1px solid var(--line); border-radius:15px; background:rgba(255,255,255,.97); box-shadow:var(--shadow); backdrop-filter:blur(14px); }
@@ -153,7 +225,7 @@
       .nav-links a:last-child { margin:3px 0 0; border:0; }
       .hero { padding:50px 0 42px; }
       .hero-grid { grid-template-columns:1fr; gap:28px; }
-      .hero h1 { font-size:clamp(44px,13vw,66px); }
+      .hero h1 { font-size:clamp(52px,13vw,78px); }
       .hero-copy > p { font-size:13px; }
       .hero-art { min-height:380px; }
       .orbital { width:min(100%,360px); }
@@ -173,11 +245,14 @@
       .brand-mark { width:39px; height:39px; }
       .brand-copy strong { font-size:14px; }
       .brand-copy small { font-size:8px; }
+      .hero h1 { font-size:50px; }
       .hero-actions .button { width:100%; }
       .profile-facts { gap:6px; }
       .profile-facts li { font-size:8px; }
       .science-heading h2 { font-size:38px; }
       .subject-card { padding:22px; }
+      .learning-console-grid { grid-template-columns:1fr; }
+      .adaptive-options { grid-template-columns:1fr; }
     }
     @media (prefers-reduced-motion:reduce) {
       *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
@@ -217,7 +292,7 @@
         <div class="hero-grid">
           <div class="hero-copy">
             <span class="eyebrow">Science knowledge with clear direction</span>
-            <h1 id="hero-title">Dr. <span>Sudhanshu Kumar</span></h1>
+            <h1 id="hero-title">Dr. <span class="gold-text">Sudhanshu Kumar</span></h1>
             <p class="eyebrow">Science content · Physics · Chemistry · Biology</p>
             <p>A structured learning platform for Physics, Chemistry, and Biology, designed to build strong concepts for NEET and medical entrance preparation.</p>
             <div class="hero-actions">
@@ -245,6 +320,28 @@
           <div class="trust-item"><span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span><strong>Clear concepts</strong><small>Understand each principle deeply</small></span></div>
           <div class="trust-item"><span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-4 3 2 5-6"/></svg></span><span><strong>Smart practice</strong><small>Build speed and accurate reasoning</small></span></div>
           <div class="trust-item"><span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><strong>Regular revision</strong><small>Retain knowledge over time</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="learning-console" id="study-guide" aria-labelledby="study-guide-title">
+      <div class="wrap learning-console-grid">
+        <div class="learning-console-copy">
+          <span class="eyebrow">Adaptive study engine</span>
+          <h2 id="study-guide-title">Choose your next learning direction.</h2>
+          <p>The guide learns from your selected subject and scroll activity, then highlights a focused route for your next revision session.</p>
+        </div>
+        <div class="adaptive-panel">
+          <div class="adaptive-head">
+            <strong id="adaptiveRecommendation">Recommended: Biology</strong>
+            <span class="adaptive-status"><i></i> Adaptive engine live</span>
+          </div>
+          <div class="adaptive-options" id="adaptiveOptions">
+            <button type="button" class="adaptive-option" data-subject="Physics" data-target="physics.html"><strong>Physics</strong><span>Motion, forces and modern concepts</span></button>
+            <button type="button" class="adaptive-option" data-subject="Chemistry" data-target="chemistry.html"><strong>Chemistry</strong><span>Structure, reactions and equations</span></button>
+            <button type="button" class="adaptive-option active" data-subject="Biology" data-target="biology.html"><strong>Biology</strong><span>Living systems and NEET pathways</span></button>
+          </div>
+          <div class="adaptive-progress" aria-label="Study direction strength"><span><i id="adaptiveBar1"></i></span><span><i id="adaptiveBar2"></i></span><span><i id="adaptiveBar3"></i></span></div>
         </div>
       </div>
     </section>
@@ -299,5 +396,7 @@
     </section>
   </main>
   <script src="science-theme.js" defer></script>
+  <script src="firebase-feedback.js" defer></script>
+  <script src="doctor-enhanced.js" defer></script>
 </body>
 </html>

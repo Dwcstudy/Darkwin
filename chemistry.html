@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070707">
   <meta name="description" content="Structured Chemistry notes for NEET and medical entrance preparation.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://dwcstudy-ad27f-default-rtdb.firebaseio.com https://*.firebaseio.com https://identitytoolkit.googleapis.com; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
   <title>Chemistry Notes | Dr. Sudhanshu Kumar</title>
   <link rel="icon" type="image/svg+xml" href="titlebar.svg">
   <link rel="stylesheet" href="science.css">
@@ -32,8 +32,8 @@
     <section class="notes-hero">
       <div class="wrap notes-hero-grid">
         <div>
-          <span class="eyebrow">Chemistry · Notes Library</span>
-          <h1>Chemistry <span>Notes</span></h1>
+          <span class="eyebrow"><i aria-hidden="true">🧪</i> Chemistry · Advanced Notes Library</span>
+          <h1><i aria-hidden="true">🧪</i> Chemistry <span>Notes</span></h1>
           <p>Clear explanations, important equations, and concise revision points for Chemistry study.</p>
           <nav class="notes-jump" aria-label="Chemistry notes chapters">
             <a href="#atomic">Atomic Structure</a>
@@ -41,6 +41,9 @@
             <a href="#physical">Physical Chemistry</a>
             <a href="#organic">Organic Chemistry</a>
           </nav>
+          <button class="download-notes-button" type="button" data-download-notes="Chemistry Advanced Notes">
+            <i aria-hidden="true">⬇️</i><span>Download A4 Notes PDF</span>
+          </button>
         </div>
         <div class="notes-orb" aria-hidden="true">
           <svg viewBox="0 0 100 100"><path d="M39 15h22M43 15v25L22 76a8 8 0 0 0 7 12h42a8 8 0 0 0 7-12L57 40V15"/><path d="M32 68h36M38 57h24"/><circle cx="40" cy="51" r="2" fill="currentColor"/><circle cx="60" cy="76" r="2" fill="currentColor"/></svg>
@@ -49,6 +52,10 @@
     </section>
     <section class="notes-section">
       <div class="wrap notes-layout">
+        <div class="a4-print-header">
+          <strong>Dr. Sudhanshu Kumar</strong>
+          <span>Chemistry · Advanced Notes · NEET Preparation</span>
+        </div>
         <aside class="notes-sidebar" aria-label="Notes index">
           <strong>Chapter index</strong>
           <a href="#atomic"><span>01</span> Atomic Structure</a>
@@ -90,5 +97,7 @@
     </section>
   </main>
   <script src="science-theme.js" defer></script>
+  <script src="notes-download.js" defer></script>
+  <script src="firebase-feedback.js" defer></script>
 </body>
 </html>

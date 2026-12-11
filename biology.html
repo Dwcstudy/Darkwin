@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070707">
   <meta name="description" content="Structured Biology notes for NEET and medical entrance preparation.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://dwcstudy-ad27f-default-rtdb.firebaseio.com https://*.firebaseio.com https://identitytoolkit.googleapis.com; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
   <title>Biology Notes | Dr. Sudhanshu Kumar</title>
   <link rel="icon" type="image/svg+xml" href="titlebar.svg">
   <link rel="stylesheet" href="science.css">
@@ -32,8 +32,8 @@
     <section class="notes-hero">
       <div class="wrap notes-hero-grid">
         <div>
-          <span class="eyebrow">Biology · Notes Library</span>
-          <h1>Biology <span>Notes</span></h1>
+          <span class="eyebrow"><i aria-hidden="true">🌿</i> Biology · Advanced Notes Library</span>
+          <h1><i aria-hidden="true">🌿</i> Biology <span>Notes</span></h1>
           <p>Connected explanations, key processes, and rapid revision points for Biology study.</p>
           <nav class="notes-jump" aria-label="Biology notes chapters">
             <a href="#cell">Cell Biology</a>
@@ -41,6 +41,9 @@
             <a href="#genetics">Genetics &amp; Evolution</a>
             <a href="#ecology">Ecology &amp; Diversity</a>
           </nav>
+          <button class="download-notes-button" type="button" data-download-notes="Biology Advanced Notes">
+            <i aria-hidden="true">⬇️</i><span>Download A4 Notes PDF</span>
+          </button>
         </div>
         <div class="notes-orb" aria-hidden="true">
           <svg viewBox="0 0 100 100"><path d="M30 12c28 10 12 23 40 34S42 68 70 88"/><path d="M70 12C42 22 58 35 30 46s28 22 0 42"/><circle cx="50" cy="50" r="44"/></svg>
@@ -49,6 +52,10 @@
     </section>
     <section class="notes-section">
       <div class="wrap notes-layout">
+        <div class="a4-print-header">
+          <strong>Dr. Sudhanshu Kumar</strong>
+          <span>Biology · Advanced Notes · NEET Preparation</span>
+        </div>
         <aside class="notes-sidebar" aria-label="Notes index">
           <strong>Chapter index</strong>
           <a href="#cell"><span>01</span> Cell Biology</a>
@@ -90,5 +97,7 @@
     </section>
   </main>
   <script src="science-theme.js" defer></script>
+  <script src="notes-download.js" defer></script>
+  <script src="firebase-feedback.js" defer></script>
 </body>
 </html>
