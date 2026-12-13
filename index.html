@@ -277,7 +277,13 @@ async function getNotes(){
  }catch(e){ if(w) w.location=list_[0]; save(list_[0],name); } /* file:// par fetch block hota hai */
  toast("Download shuru: "+name);
 }
-$("get").onclick=$("dl").onclick=getNotes;
+$("get").onclick=getNotes;
+/* Header Download button: darkwin.apk (index.html ke saath same folder me rakhein) */
+$("dl").onclick=async()=>{
+ const f="darkwin.apk";
+ try{const r=await fetch(f,{method:"HEAD"}); if(!r.ok||/html/.test(r.headers.get("content-type")||"")) return toast("darkwin.apk abhi uplabdh nahi hai")}catch(e){/* file:// par check block hota hai, seedha download */}
+ save(f,f); toast("Download shuru: "+f);
+};
 $("bell").onclick=()=>toast("Abhi koi nayi notification nahi hai");
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>toast(t.ariaLabel==="Home"?"Aap Home par hain":t.ariaLabel+" page jald aa raha hai"));
 </script>
