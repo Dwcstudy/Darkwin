@@ -94,6 +94,79 @@ body{background:#f5f5f8}
 #toast{bottom:max(20px,env(safe-area-inset-bottom));font-size:14px;padding:10px 18px;text-align:center}
 }
 @media (max-width:359px){#stage .feat{grid-template-columns:1fr}#stage .brand{font-size:20px}#stage #dl{font-size:12px}}
+
+/* ===== Pro polish layer (design same, finish better) ===== */
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+::selection{background:#ffdc8588;color:#0b0b0e}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes breathe{0%,100%{box-shadow:0 10px 22px #33334a30,0 0 0 0 #ffbe4400}50%{box-shadow:0 10px 24px #33334a38,0 0 28px 3px #ffbe4466}}
+@keyframes shine{0%{left:-30%}55%,100%{left:130%}}
+@keyframes ping{0%,100%{scale:1}50%{scale:1.12}}
+#stage{animation:fade .6s ease both}
+button{transition:box-shadow .25s,background .25s,translate .2s,scale .15s,filter .2s}
+button:active{scale:.97}
+#get:not(:hover){animation:breathe 3.4s ease-in-out infinite}
+.row{transition:box-shadow .25s,outline-color .2s}
+@media (hover:hover){.row:not(.open):hover{box-shadow:0 0 0 2px #c99a3b55,0 10px 24px #c99a3b22}}
+.row.err{animation:shake .4s}
+@keyframes shake{20%{translate:-5px 0}40%{translate:5px 0}60%{translate:-3px 0}80%{translate:3px 0}}
+.menu{animation:drop .18s ease both;scrollbar-width:thin;scrollbar-color:#c99a3b #fff6e0;backdrop-filter:blur(10px)}
+.menu::-webkit-scrollbar{width:7px}
+.menu::-webkit-scrollbar-track{background:#fff6e0}
+.menu::-webkit-scrollbar-thumb{background:linear-gradient(#ffdc85,#b8862b);border-radius:9px}
+.menu button{transition:background .15s,padding .15s}
+.menu button:hover{padding-left:2cqw}
+.menu button.on{font-weight:700;color:#0b0b0e}
+.menu button.on::after{content:"✓";float:right;color:#b8862b;font-weight:800}
+.menu input:focus{border-bottom-color:#c99a3b}
+#toast{background:#111111ee;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 14px 34px #0004,0 0 0 1px #ffdc8533;translate:-50% 14px;transition:opacity .3s,translate .3s;font-weight:600;letter-spacing:.2px}
+#toast.show{translate:-50% 0}
+
+/* Android / mobile / tablet polish */
+@media (max-width:820px),(max-aspect-ratio:1/1),(max-height:520px){
+#stage .brand{letter-spacing:.3px;animation:rise .5s both}
+#stage .hero{animation:rise .55s .08s both}
+#stage .seltitle{animation:rise .55s .14s both;box-shadow:0 8px 20px #33334a30,inset 0 1px 0 #ffffff22;letter-spacing:.3px}
+#stage .row:nth-of-type(1),#stage #cls{animation:rise .55s .18s both}
+#stage #sub{animation:rise .55s .24s both}
+#stage #chp{animation:rise .55s .30s both}
+#stage #get{animation:rise .55s .36s both,breathe 3.4s 1s ease-in-out infinite}
+#stage .feat{animation:rise .55s .42s both}
+#stage #bell,#stage #dl,#stage button.tab{animation:rise .5s both}
+#stage #bell::after{animation:ping 2s ease-in-out infinite;box-shadow:0 0 0 2px #fff}
+#stage #bell,#stage #dl{box-shadow:0 6px 16px #33334a38,inset 0 1px 0 #ffffff26}
+#stage button.tab{box-shadow:0 5px 12px #33334a2a,inset 0 1px 0 #ffffff22;letter-spacing:.2px}
+#stage button.tab[aria-label="Home"]{background:linear-gradient(#ffe29a,#b8862b);color:#0b0b0e;border-color:#a87618}
+#stage button.tab:active,#stage #get:active,#stage #dl:active,#stage #bell:active{scale:.96}
+#stage .hero h1{text-wrap:balance;letter-spacing:-.2px}
+#stage .hero .txt{max-width:46ch;margin-inline:auto;color:#2a2b33}
+#stage .row{background:linear-gradient(#fff,#fbfbfd);transition:border-color .2s,box-shadow .25s,background .2s}
+#stage .row:active{box-shadow:0 3px 8px #33334a1a}
+#stage .row:has(.pick span.set){border-color:#c99a3b;box-shadow:0 6px 16px #c99a3b2b}
+#stage .row.open{box-shadow:0 10px 26px #c99a3b33}
+#stage .pick span.set{font-weight:600;color:#0b0b0e;background:none}
+#stage .row::before{letter-spacing:.2px}
+#stage .row::after{color:#b8862b;transition:rotate .2s}
+#stage .menu{box-shadow:0 18px 34px #0003;border-color:#c99a3b}
+#stage .menu button{transition:background .15s}
+#stage .menu button:hover{padding-left:16px}
+#stage .menu button:active{background:#fdf3da}
+#stage .menu button.on{background:#fff8e6}
+#stage #get{border-color:#c99a3b;box-shadow:inset 0 1px 0 #ffffff26,0 8px 18px #33334a38;letter-spacing:.3px}
+#stage #get::after{left:-30%;width:22%;background:#ffffff45;animation:shine 3.6s 1.2s ease-in-out infinite}
+#stage .fi{background:linear-gradient(#fff,#fafafd);border-radius:14px;box-shadow:0 6px 14px #33334a14;transition:translate .2s,box-shadow .2s}
+#stage .fi:active{translate:0 1px;box-shadow:0 2px 6px #33334a14}
+#stage .fi i{background:radial-gradient(circle at 30% 25%,#34343a,#050506);box-shadow:0 0 0 3px #ffdc8533,0 4px 10px #0003}
+#stage .fi b{letter-spacing:.1px}
+#stage{padding-bottom:max(28px,env(safe-area-inset-bottom))}
+}
+/* Fix: selected value ab box ke andar poora dikhe (crop nahi) */
+.pick span{top:57%;height:calc(8.395dvh*.33);line-height:calc(8.395dvh*.33);font-size:clamp(10px,min(1.26cqw,calc(8.395dvh*.2)),17px);padding-right:.6cqw;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.pick span.set{display:block;font-weight:600;color:#0b0b0e}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
