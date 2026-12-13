@@ -283,7 +283,7 @@ async function getNotes(){
 $("get").onclick=getNotes;
 /* Header Download button: darkwin.apk (index.html ke saath same folder me rakhein) */
 $("dl").onclick=async()=>{
- const f="darkwin.apk";
+ const f="Darkwin.apk";
  try{const r=await fetch(f,{method:"HEAD"}); if(!r.ok||/html/.test(r.headers.get("content-type")||"")) return toast("darkwin.apk abhi uplabdh nahi hai")}catch(e){/* file:// par check block hota hai, seedha download */}
  save(f,f); toast("Download shuru: "+f);
 };
