@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -93,6 +93,7 @@ body{background:#f5f5f8}
 #stage .menu{left:-2px;width:calc(100% + 4px);max-height:min(42vh,280px);border-radius:0 0 14px 14px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #stage .menu button{padding:12px 16px;min-height:44px;font-size:16px;line-height:1.35;white-space:normal;border-bottom:1px solid #f3f3f6}
 #stage .menu input{padding:12px 16px!important;font-size:16px}
+#stage{height:100dvh!important}
 #stage #get{position:relative!important;left:auto!important;top:auto!important;width:100%!important;height:58px!important;grid-column:1/-1;order:8;background:linear-gradient(#34343a,#050506);border:3px solid #c99a3b;color:#fff;font-size:clamp(17px,4.8vw,21px);font-weight:700;box-shadow:0 8px 18px #33334a38}
 #stage #get::before{content:"⬇ Get Premium Notes"}
 #toast{bottom:max(20px,env(safe-area-inset-bottom));font-size:14px;padding:10px 18px;text-align:center}
@@ -239,19 +240,19 @@ html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
 .t-av{background:#22c55e;color:#03140a}.t-soon{background:#ffb800;color:#1a1100}.t-na{background:#454653;color:#d4d5de}.t-free{background:linear-gradient(#ff6a6a,#c4142b);color:#fff}
 .ctabs,.stabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .ctabs::-webkit-scrollbar,.stabs::-webkit-scrollbar{display:none}
-#lib .ctabs button,#lib .stabs button{position:static;flex:none;font-family:'Rajdhani','Open Sans',sans-serif;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#d9dae3;background:#ffffff0d;border:1px solid #ffffff26;border-radius:0;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);padding:9px 18px;font-size:15px;min-height:40px;display:flex;align-items:center;gap:7px}
+#lib .ctabs button,#lib .stabs button{position:static;flex:none;font-family:'Rajdhani','Open Sans',sans-serif;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#34343a;background:#fff;border:1px solid #dedfe6;border-radius:999px;clip-path:none;padding:9px 18px;font-size:15px;min-height:40px;display:flex;align-items:center;gap:7px;box-shadow:0 4px 12px #0002}
 #lib .stabs button{font-size:13px;padding:7px 14px;min-height:34px;text-transform:none;letter-spacing:.3px;font-family:inherit}
-#lib .ctabs button.on,#lib .stabs button.on{background:linear-gradient(160deg,#ffd45e,#ff9d00);color:#0b0b0e;border-color:#ffe29a}
+#lib .ctabs button.on,#lib .stabs button.on{background:#fff;color:#0b0b0e;border:2px solid #c99a3b;box-shadow:0 5px 14px #c99a3b33}
 .dot{width:8px;height:8px;border-radius:50%;background:#454653;flex:none}.dot.available{background:#22c55e;box-shadow:0 0 8px #22c55e}.dot.soon{background:#ffb800}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:6px}
-#lib .card{position:relative;display:grid;grid-template-columns:44px 1fr;align-items:center;gap:12px;width:100%;min-height:78px;padding:12px 14px;text-align:left;color:#fff;background:linear-gradient(160deg,#1b1c26,#0d0e14);border:1px solid #ffc24a66;border-radius:0;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);animation:pop .3s ease both}
-#lib .card.available{border-color:#ffc24a;box-shadow:inset 0 0 22px #ffb8001c}
-@media (hover:hover){#lib .card.available:hover{background:linear-gradient(160deg,#272833,#12131a);translate:0 -2px;box-shadow:inset 0 0 26px #ffb80033}}
-#lib .card.soon{opacity:.8;border-style:dashed;border-color:#ffffff33}
-#lib .card.na{opacity:.5;filter:grayscale(1);border-color:#ffffff1f}
-.card .no{width:44px;height:44px;display:grid;place-items:center;font-family:'Rajdhani','Open Sans',sans-serif;font-weight:700;font-size:20px;color:#ffd45e;background:#07080c;border:1px solid #ffc24a77;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
-.card.available .no{background:linear-gradient(160deg,#ffd45e,#ff9d00);color:#0b0b0e}
-.card .ct{display:block;font-size:14px;font-weight:700;line-height:1.3;color:#f2f3f8;margin-bottom:7px}
+#lib .card{position:relative;display:grid;grid-template-columns:44px 1fr;align-items:center;gap:12px;width:100%;min-height:78px;padding:12px 14px;text-align:left;color:#18191f;background:#fff;border:1px solid #dedfe6;border-radius:999px;clip-path:none;box-shadow:0 5px 14px #0002;animation:pop .3s ease both}
+#lib .card.available{border-color:#c99a3b;box-shadow:0 6px 16px #c99a3b2b}
+@media (hover:hover){#lib .card.available:hover{background:#fff;translate:0 -2px;box-shadow:0 8px 18px #c99a3b38}}
+#lib .card.soon{opacity:.8;border-style:dashed;border-color:#cfd1d8}
+#lib .card.na{opacity:.5;filter:grayscale(1);border-color:#dedfe6}
+.card .no{width:44px;height:44px;display:grid;place-items:center;font-family:'Rajdhani','Open Sans',sans-serif;font-weight:700;font-size:20px;color:#34343a;background:#f1f1f5;border:1px solid #dedfe6;border-radius:50%;clip-path:none}
+.card.available .no{background:linear-gradient(160deg,#ffd45e,#ff9d00);color:#0b0b0e;border-color:#c99a3b}
+.card .ct{display:block;font-size:14px;font-weight:700;line-height:1.3;color:#18191f;margin-bottom:7px}
 .card .tg{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 .card .ic{margin-left:auto;font-size:14px;opacity:.9}
 #below .feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
@@ -262,7 +263,7 @@ html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
 @media (min-width:821px) and (min-aspect-ratio:1/1) and (min-height:521px){
  #stage{position:relative;inset:auto;width:100%;height:100dvh;z-index:3;pointer-events:none}
  #stage button,#stage .row{pointer-events:auto}
- #below{margin-top:-14dvh}
+ #below{position:relative;z-index:2;margin-top:0}
 }
 @media (max-width:820px),(max-aspect-ratio:1/1),(max-height:520px){
  #stage{min-height:0}
@@ -316,6 +317,287 @@ html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
  #intro.rot .box{width:100vh;height:100vw;inset:auto;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg)}
 }
 body.intro-on{overflow:hidden}
+</style>
+<style id="glassmorphism-overrides">
+/* Glassmorphism finish: only visual surfaces, layout unchanged */
+:root{--glass-white:rgba(255,255,255,.72);--glass-line:rgba(255,255,255,.55);--glass-shadow:0 18px 45px rgba(27,28,40,.16)}
+#below{filter:drop-shadow(0 12px 28px rgba(18,20,30,.10))}
+#lib{background:linear-gradient(145deg,rgba(255,255,255,.58),rgba(255,255,255,.28));border:1px solid rgba(255,255,255,.66);border-radius:26px;clip-path:none!important;color:#17181d;backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);box-shadow:var(--glass-shadow),inset 0 1px 0 rgba(255,255,255,.75)}
+#lib h2{background:none;-webkit-text-fill-color:#17181d;color:#17181d;text-shadow:0 1px 0 rgba(255,255,255,.75)}
+#lib .lib-head{margin-bottom:16px}
+.legend .tag{border:1px solid rgba(255,255,255,.55);border-radius:999px;clip-path:none!important;box-shadow:0 5px 14px rgba(20,20,30,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.legend .tag,.card .tg .tag{
+ position:relative;
+ overflow:hidden;
+ min-height:25px;
+ padding:7px 12px;
+ border-radius:999px;
+ border:1px solid rgba(170,100,255,.82);
+ clip-path:none!important;
+ box-shadow:0 5px 16px rgba(139,72,238,.22),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -7px 12px rgba(255,255,255,.10);
+ backdrop-filter:blur(14px) saturate(155%);
+ -webkit-backdrop-filter:blur(14px) saturate(155%);
+}
+.legend .tag::before,.card .tg .tag::before{
+ content:"";
+ position:absolute;
+ left:-20%;
+ top:-30%;
+ width:62%;
+ height:90%;
+ border-radius:999px;
+ background:linear-gradient(120deg,rgba(255,255,255,.72),rgba(255,255,255,.04));
+ transform:rotate(-12deg);
+ pointer-events:none;
+}
+.legend .tag.t-free,.card .tag.t-free{
+ color:#052b1a;
+ background:linear-gradient(145deg,rgba(93,255,181,.82),rgba(22,180,112,.62))!important;
+ border-color:rgba(155,255,210,.95)!important;
+ text-shadow:0 1px 0 rgba(255,255,255,.58);
+ box-shadow:0 7px 18px rgba(26,184,112,.28),0 0 12px rgba(116,255,190,.24),inset 0 1px 0 rgba(255,255,255,.92);
+}
+.legend .tag.t-av,.card .tag.t-av{
+ color:#07331e;
+ background:linear-gradient(145deg,rgba(91,235,160,.82),rgba(27,156,94,.64))!important;
+ border-color:rgba(143,255,198,.92)!important;
+ text-shadow:0 1px 0 rgba(255,255,255,.56);
+ box-shadow:0 7px 18px rgba(34,197,94,.24),0 0 12px rgba(91,235,160,.22),inset 0 1px 0 rgba(255,255,255,.90);
+}
+.legend .tag.t-soon,.card .tag.t-soon{
+ color:#4a3400;
+ background:linear-gradient(145deg,rgba(255,224,102,.88),rgba(239,169,25,.68))!important;
+ border-color:rgba(255,238,156,.96)!important;
+ text-shadow:0 1px 0 rgba(255,255,255,.62);
+ box-shadow:0 7px 18px rgba(255,184,0,.26),0 0 12px rgba(255,220,96,.24),inset 0 1px 0 rgba(255,255,255,.92);
+}
+.legend .tag.t-na,.card .tag.t-na{
+ color:#fff;
+ background:linear-gradient(145deg,rgba(255,104,119,.82),rgba(190,43,66,.68))!important;
+ border-color:rgba(255,177,185,.94)!important;
+ text-shadow:0 1px 2px rgba(116,0,24,.28);
+ box-shadow:0 7px 18px rgba(211,55,78,.24),0 0 12px rgba(255,103,120,.22),inset 0 1px 0 rgba(255,255,255,.78);
+}
+.ctabs,.stabs{padding:4px 2px 10px}
+#lib .ctabs button,#lib .stabs button{background:rgba(255,255,255,.52)!important;border:1px solid rgba(170,100,255,.82)!important;border-radius:999px!important;clip-path:none!important;color:#25262d!important;box-shadow:0 8px 20px rgba(139,72,238,.18),0 0 10px rgba(170,100,255,.12),inset 0 1px 0 rgba(255,255,255,.78)!important;backdrop-filter:blur(14px) saturate(135%);-webkit-backdrop-filter:blur(14px) saturate(135%)}
+#lib .ctabs button.on,#lib .stabs button.on{background:rgba(255,255,255,.82)!important;border:2px solid rgba(170,100,255,.92)!important;color:#111216!important;box-shadow:0 9px 22px rgba(139,72,238,.28),0 0 14px rgba(170,100,255,.20),inset 0 1px 0 #fff!important}
+#lib .card{background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.42))!important;border:1px solid rgba(170,100,255,.68)!important;border-radius:999px!important;clip-path:none!important;color:#18191f!important;box-shadow:0 10px 24px rgba(139,72,238,.14),0 0 10px rgba(170,100,255,.10),inset 0 1px 0 rgba(255,255,255,.82)!important;backdrop-filter:blur(16px) saturate(145%);-webkit-backdrop-filter:blur(16px) saturate(145%)}
+#lib .card.available{background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(91,235,160,.24))!important;border-color:rgba(170,100,255,.72)!important;box-shadow:0 10px 24px rgba(34,197,94,.16),0 0 12px rgba(170,100,255,.16),inset 0 1px 0 rgba(255,255,255,.88)!important}
+@media (hover:hover){#lib .card.available:hover{background:linear-gradient(145deg,rgba(255,255,255,.86),rgba(91,235,160,.32))!important;box-shadow:0 14px 30px rgba(34,197,94,.22),0 0 16px rgba(170,100,255,.20),inset 0 1px 0 #fff!important}}
+#lib .card.soon{background:linear-gradient(145deg,rgba(255,255,255,.76),rgba(255,218,92,.28))!important;border-color:rgba(170,100,255,.68)!important;box-shadow:0 10px 24px rgba(255,184,0,.16),0 0 12px rgba(170,100,255,.14)!important}
+#lib .card.na{background:linear-gradient(145deg,rgba(255,255,255,.70),rgba(255,103,120,.22))!important;border-color:rgba(170,100,255,.68)!important;box-shadow:0 10px 24px rgba(211,55,78,.16),0 0 12px rgba(170,100,255,.14)!important}
+.card .no{background:rgba(255,255,255,.55)!important;border:1px solid rgba(255,255,255,.72)!important;box-shadow:inset 0 1px 0 #fff,0 5px 12px rgba(30,31,44,.10)}
+.card.available .no{background:linear-gradient(145deg,#ffe39b,#d4a52f)!important;border-color:rgba(201,154,59,.70)!important}
+.card .ct{color:#18191f!important}
+.card .ic{color:#34343a}
+#below .fi{background:linear-gradient(145deg,rgba(255,255,255,.58),rgba(255,255,255,.28))!important;border:1px solid rgba(255,255,255,.66)!important;border-radius:18px;clip-path:none!important;color:#17181d;box-shadow:0 10px 24px rgba(27,28,40,.12),inset 0 1px 0 rgba(255,255,255,.78);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%)}
+#below .fi small{color:#555763}
+@media (max-width:820px),(max-aspect-ratio:1/1),(max-height:520px){
+ #lib{border-radius:22px}
+ #lib .card{min-height:82px;border-radius:999px!important}
+ #below .fi{border-radius:16px}
+ #stage .row{background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.24);border-radius:18px!important;clip-path:none!important;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 12px 30px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.16)}
+ #stage .row.open{border-radius:18px 18px 0 0!important}
+ #stage .menu{background:rgba(12,13,20,.84)!important;border:1px solid rgba(255,255,255,.24)!important;backdrop-filter:blur(20px) saturate(145%);-webkit-backdrop-filter:blur(20px) saturate(145%)}
+}
+</style>
+<style id="premium-get-button">
+@keyframes liquidBlueFlow{
+ 0%{transform:translate3d(-8%,4%,0) rotate(-2deg) skewX(-4deg)}
+ 50%{transform:translate3d(3%,-2%,0) rotate(2deg) skewX(4deg)}
+ 100%{transform:translate3d(-8%,4%,0) rotate(-2deg) skewX(-4deg)}
+}
+@keyframes liquidBlueShine{
+ 0%{left:-48%;opacity:.10}
+ 48%{opacity:.75}
+ 100%{left:118%;opacity:.10}
+}
+@keyframes liquidBlueGlow{
+ 0%,100%{box-shadow:0 12px 30px rgba(25,112,220,.28),0 0 14px rgba(54,170,255,.22),inset 0 2px 2px rgba(255,255,255,.86),inset 0 -12px 24px rgba(13,70,164,.18)}
+ 50%{box-shadow:0 16px 38px rgba(25,112,220,.38),0 0 24px rgba(54,170,255,.34),inset 0 2px 3px rgba(255,255,255,.94),inset 0 -12px 24px rgba(13,70,164,.22)}
+}
+@keyframes blueRipple{0%{transform:scale(.12);opacity:.82}100%{transform:scale(5);opacity:0}}
+#stage #get{
+ position:relative!important;
+ isolation:isolate;
+ overflow:hidden;
+ display:flex!important;
+ align-items:center;
+ justify-content:center;
+ border-radius:999px!important;
+ clip-path:none!important;
+ border:3px solid #56baff!important;
+ background:linear-gradient(145deg,rgba(89,190,255,.28),rgba(13,82,183,.32),rgba(8,48,135,.38))!important;
+ color:#fff!important;
+ text-shadow:0 3px 10px rgba(4,52,125,.72),0 1px 0 rgba(255,255,255,.30);
+ box-shadow:0 12px 30px rgba(25,112,220,.28),0 0 14px rgba(54,170,255,.22),inset 0 2px 2px rgba(255,255,255,.86),inset 0 -12px 24px rgba(13,70,164,.18)!important;
+ backdrop-filter:blur(15px) saturate(185%);
+ -webkit-backdrop-filter:blur(15px) saturate(185%);
+ animation:liquidBlueGlow 3.4s ease-in-out infinite!important;
+ transition:transform .24s cubic-bezier(.2,.75,.25,1),box-shadow .24s ease,border-color .24s ease,filter .24s ease!important;
+}
+#stage #get::before{
+ content:"";
+ position:absolute;
+ z-index:0;
+ left:-14%;
+ bottom:-12%;
+ width:128%;
+ height:72%;
+ border-radius:48% 52% 18% 18% / 28% 30% 18% 18%;
+ border-top:2px solid rgba(220,248,255,.86);
+ background:
+  radial-gradient(circle at 24% 14%,rgba(255,255,255,.58) 0 4%,transparent 18%),
+  radial-gradient(circle at 74% 22%,rgba(130,220,255,.36) 0 5%,transparent 20%),
+  linear-gradient(180deg,rgba(118,204,255,.92),rgba(45,144,238,.82) 48%,rgba(20,88,190,.94));
+ box-shadow:inset 0 12px 20px rgba(255,255,255,.22),0 -6px 20px rgba(70,174,255,.48);
+ transform-origin:center top;
+ animation:liquidBlueFlow 3s ease-in-out infinite;
+ pointer-events:none;
+}
+#stage #get::after{
+ content:"";
+ position:absolute;
+ z-index:2;
+ left:-48%;
+ top:8%;
+ bottom:8%;
+ width:34%;
+ border-radius:999px;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.76),transparent);
+ filter:blur(3px);
+ transform:skewX(-18deg);
+ pointer-events:none;
+ animation:liquidBlueShine 4s ease-in-out infinite;
+}
+#stage #get .premium-glass-shine{display:none}
+.gp-icon,.gp-copy,.gp-action{display:none!important}
+#stage #get .premium-get-label{
+ position:absolute;
+ z-index:3;
+ inset:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-family:'Rajdhani','Open Sans',sans-serif;
+ font-size:clamp(17px,2.15cqw,30px);
+ font-weight:900;
+ font-style:italic;
+ letter-spacing:.055em;
+ white-space:nowrap;
+}
+.liquid-click-ripple{position:absolute;z-index:4;width:28px;height:28px;border-radius:50%;border:1px solid rgba(225,248,255,.92);background:rgba(191,232,255,.48);pointer-events:none;animation:blueRipple .62s ease-out forwards}
+@media (hover:hover){
+ #stage #get:hover{
+  transform:translateY(-3px) scale(1.012)!important;
+  border-color:#9ee4ff!important;
+  filter:brightness(1.07)!important;
+  box-shadow:0 18px 42px rgba(25,112,220,.38),0 0 30px rgba(54,170,255,.38),inset 0 2px 3px rgba(255,255,255,.94)!important;
+ }
+ #stage #get:hover::before{animation-duration:1.6s}
+}
+#stage #get:active{transform:translateY(1px) scale(.965)!important;filter:brightness(.98)!important}
+@media (max-width:820px),(max-aspect-ratio:1/1),(max-height:520px){
+ #stage .seltitle{display:block!important;grid-column:1/-1;order:4!important}
+ #stage #cls{order:5!important}#stage #sub{order:6!important}#stage #chp{order:7!important}
+ #stage #get{position:relative!important;left:auto!important;top:auto!important;width:100%!important;height:58px!important;grid-column:1/-1;order:8!important;margin:2px 0 0!important}
+ #stage #get::before{content:""!important}
+ #stage #get .premium-get-label{font-size:clamp(16px,5vw,22px)}
+ #below{position:relative!important;z-index:2!important;margin-top:0!important}
+}
+@media (prefers-reduced-motion:reduce){#stage #get,#stage #get::before,#stage #get::after,#stage #get *{animation:none!important}}
+</style>
+<style id="desktop-download-tag">
+#stage #dl .dl-tag{display:none}
+@media (min-width:821px) and (min-aspect-ratio:1/1){
+ #stage #dl{
+  display:flex!important;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  border-radius:999px!important;
+  clip-path:none!important;
+  border:2px solid rgba(112,199,255,.78)!important;
+  background:linear-gradient(145deg,rgba(96,192,255,.72),rgba(24,111,215,.84) 54%,rgba(12,67,155,.92))!important;
+  box-shadow:0 8px 20px rgba(24,112,215,.28),0 0 14px rgba(74,178,255,.24),inset 0 1px 0 rgba(255,255,255,.82)!important;
+  backdrop-filter:blur(12px) saturate(160%);
+  -webkit-backdrop-filter:blur(12px) saturate(160%);
+ }
+ #stage #dl::before{content:none!important}
+ #stage #dl .dl-tag{
+  position:relative;
+  z-index:2;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.55em;
+  width:100%;
+  height:100%;
+  color:#fff;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  text-shadow:0 2px 6px rgba(4,52,125,.58);
+ }
+ #stage #dl .dl-tag i{
+  display:grid;
+  place-items:center;
+  width:1.8em;
+  height:1.8em;
+  flex:none;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.68);
+  background:linear-gradient(145deg,rgba(255,255,255,.48),rgba(150,218,255,.18));
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.72),0 3px 8px rgba(5,61,145,.28);
+  font-size:.95em;
+  font-style:normal;
+  line-height:1;
+ }
+ #stage #dl .dl-tag b{font-size:.92em}
+ #stage #dl:hover{
+  border-color:rgba(182,232,255,.98)!important;
+  filter:brightness(1.08);
+  transform:translateY(-1px);
+ }
+}
+</style>
+<style id="selection-action-layout">
+#stage #get::before{content:""!important}
+#stage #get .premium-get-label{letter-spacing:.055em;text-transform:uppercase}
+#stage #get{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;z-index:20!important}
+@media (min-width:821px) and (min-aspect-ratio:1/1){
+ #stage{position:relative!important;inset:auto!important;height:100dvh!important;overflow:visible!important}
+ #stage #get{
+  position:absolute!important;
+   left:33.134%!important;
+  top:69.819%!important;
+  width:33.792%!important;
+  height:8.608%!important;
+  z-index:6!important;
+ }
+ #stage #cls{z-index:5}
+ #stage #sub{z-index:5}
+ #stage #chp{z-index:5}
+ #below{position:relative!important;z-index:2!important;margin-top:24px!important;clear:both!important}
+}
+@media (max-width:820px),(max-aspect-ratio:1/1),(max-height:520px){
+ #stage .seltitle{display:block!important;grid-column:1/-1;order:4!important}
+ #stage #cls{order:5!important}
+ #stage #sub{order:6!important}
+ #stage #chp{order:7!important}
+ #stage #get{
+  position:relative!important;
+  left:auto!important;
+  top:auto!important;
+  width:100%!important;
+  height:58px!important;
+  grid-column:1/-1;
+  order:8!important;
+  margin:2px 0 0!important;
+  z-index:6!important;
+ }
+ #stage #get::before{content:""!important}
+ #below{position:relative!important;z-index:2!important;margin-top:0!important}
+}
 </style>
 </head>
 <body>
@@ -387,7 +669,9 @@ body.intro-on{overflow:hidden}
 <filter id="sh" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dy="8" stdDeviation="9" flood-color="#33334a" flood-opacity=".2"/></filter>
 </defs></svg>
 <svg id="bg" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="0" y="0" width="1672" height="941" rx="0" fill="#f5f5f8" /><path d="M0 0H260C230 170 110 290 0 300Z" fill="url(#hex)" /><path d="M1672 620C1530 700 1400 850 1280 941H1672Z" fill="url(#hex)" /><path d="M1672 40H1500C1550 130 1610 210 1672 230Z" fill="url(#hex)" /><g fill="url(#wh)" filter="url(#sh)"><path d="M0 315C170 300 170 150 420 112H620C330 160 280 370 0 385Z"/><path d="M0 560C130 520 110 410 260 330C190 480 130 660 0 700Z"/><path d="M1672 230C1520 230 1420 100 1220 112H900C1100 165 1240 100 1400 180S1560 290 1672 270Z"/><path d="M1672 520C1560 540 1530 650 1430 740V600C1540 560 1570 470 1672 450Z"/></g><path d="M0 345C190 330 230 160 520 112" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M1400 120C1500 160 1550 250 1672 255" fill="none" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/><path d="M0 858C90 850 130 940 260 941H0Z" fill="url(#bk)" /><path d="M0 850C100 845 140 935 285 941" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/><path d="M1672 790C1600 810 1540 930 1370 941H1672Z" fill="url(#bk)" /><path d="M1672 778C1590 800 1540 925 1340 941" fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round"/><path d="M0 915C80 900 120 941 180 941" fill="none" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/><ellipse cx="70" cy="875" rx="90" ry="8" fill="url(#gl)" transform="rotate(30 70 875)"/><ellipse cx="1580" cy="880" rx="120" ry="10" fill="url(#gl)" transform="rotate(-40 1580 880)"/></svg>
-<main id="stage"><svg viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true"><path d="M75 62L122 14Q132 6 160 6H1605Q1630 8 1640 30L1660 62L1625 100Q1615 108 1590 108H190Q140 120 118 100Z" fill="url(#wh)" filter="url(#sh)"/><path d="M545 106C610 60 575 10 650 10H1290C1235 30 1270 106 1180 106Z" fill="#fcfcfe" filter="url(#sh)"/><rect x="1280" y="14" width="336" height="86" rx="42" fill="url(#wh)" filter="url(#sh)"/><path d="M120 29H151L166 65L182 44L167 42L158 29H231L221 49L209 53L185 97H174L166 77L158 97H146ZM139 39L156 76L164 64L150 39Z" fill="#111215" fill-rule="evenodd"/><path d="M132 41H214" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="258" y="28" width="2" height="64" rx="0" fill="#888993" /><text x="290" y="76" font-size="42" font-weight="800" textLength="212" lengthAdjust="spacingAndGlyphs" fill="#16161c" >DarkWin</text><rect x="604" y="31" width="143" height="53" rx="26" fill="#fff" filter="url(#sh)"/><path d="M620 84H730" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/><ellipse cx="668" cy="98" rx="80" ry="7" fill="url(#gl)" transform="rotate(0 668 98)"/><g transform="translate(630 43) scale(1)" fill="#141519" ><path d="M0 14L14 0l14 14h-4v13h-7V18h-6v9H4V14z"/></g><text x="667" y="65" font-size="21" font-weight="700" textLength="54" lengthAdjust="spacingAndGlyphs" fill="#111216" >Home</text><g transform="translate(786 43) scale(1)" fill="#141519" ><path d="M7 1h12M9 1v9L2 24q-2 4 3 3h16q5 1 3-3L17 10V1" fill="none" stroke="#141519" stroke-width="3"/><path d="M6 19h14l4 7H2z"/></g><text x="822" y="65" font-size="21" font-weight="700" textLength="71" lengthAdjust="spacingAndGlyphs" fill="#111216" >Science</text><g transform="translate(955 43) scale(1)" fill="#141519" ><path d="M3 2v8a7 7 0 0014 0V2M10 17v3a7 7 0 0014 0v-4" fill="none" stroke="#141519" stroke-width="3"/><circle cx="24" cy="13" r="4"/></g><text x="990" y="65" font-size="21" font-weight="700" textLength="63" lengthAdjust="spacingAndGlyphs" fill="#111216" >Doctor</text><g transform="translate(1116 43) scale(1)" fill="#141519" ><circle cx="14" cy="14" r="14"/><path d="M14 12v10M14 6v3" stroke="#fff" stroke-width="4"/></g><text x="1156" y="65" font-size="21" font-weight="700" textLength="57" lengthAdjust="spacingAndGlyphs" fill="#111216" >About</text><rect x="754" y="40" width="2" height="34" rx="0" fill="#999aa3" /><rect x="924" y="40" width="2" height="34" rx="0" fill="#999aa3" /><rect x="1084" y="40" width="2" height="34" rx="0" fill="#999aa3" /><rect x="1377" y="34" width="2" height="45" rx="0" fill="#999aa3" /><g transform="translate(1319 40) scale(1)" fill="#141519" ><path d="M16 1q3 0 3 3c6 2 8 6 8 12 0 6 2 8 4 10v2H1v-2c2-2 4-4 4-10 0-6 2-10 8-12q0-3 3-3zm-4 29h8q-4 7-8 0z"/></g><circle cx="1354" cy="43" r="10" fill="#d91e28"/><text x="1350" y="48" font-size="14" font-weight="700" textLength="8" lengthAdjust="spacingAndGlyphs" fill="#fff" >1</text><rect x="1403" y="29" width="203" height="53" rx="26" fill="url(#bk)" stroke="url(#gold)" stroke-width="4"/><g transform="translate(1431 40) scale(0.95)" fill="#fff" ><path d="M13 2h6v12h6l-9 10-9-10h6zM2 21h7l4 5h6l4-5h7v10H2z"/></g><text x="1471" y="63" font-size="22" font-weight="600" textLength="108" lengthAdjust="spacingAndGlyphs" fill="#fff" >Download</text><ellipse cx="1505" cy="83" rx="80" ry="7" fill="url(#gl)" transform="rotate(0 1505 83)"/><g transform="translate(0 100)"><text x="201" y="240" font-size="104" font-weight="800" textLength="268" lengthAdjust="spacingAndGlyphs" fill="#0b0b0e" >Dark</text><text x="470" y="240" font-size="104" font-weight="800" textLength="248" lengthAdjust="spacingAndGlyphs" fill="url(#gt)" >Win</text><text x="252" y="280" font-size="24" font-weight="600" textLength="414" lengthAdjust="spacingAndGlyphs" fill="#17181d" style="letter-spacing:2px">Study Smart • Score High</text><rect x="105" y="273" width="125" height="2" rx="0" fill="#666" /><rect x="690" y="273" width="122" height="2" rx="0" fill="#666" /></g><ellipse cx="1190" cy="300" rx="260" ry="150" fill="url(#gl)" transform="rotate(0 1190 300)"/><ellipse cx="1170" cy="335" rx="285" ry="68" fill="none" stroke="url(#gold)" stroke-width="4" opacity="1" transform="rotate(-6 1170 335)"/><ellipse cx="1170" cy="335" rx="250" ry="90" fill="none" stroke="url(#gold)" stroke-width="4" opacity="0.5" transform="rotate(-6 1170 335)"/><path d="M945 378Q1060 385 1185 412Q1290 375 1400 385L1402 392Q1290 388 1185 425Q1070 392 945 387Z" fill="url(#bk)" stroke="url(#gold)" stroke-width="4"/><path d="M960 376Q1060 285 1185 398.0Q1275 280 1385 372Q1280 345 1185 403.0Q1080 350 960 376Z" fill="#fffdf6" stroke="#c9ad6c" stroke-width="1.5"/><path d="M967 369Q1067 278 1185 393.8Q1268 273 1378 365Q1280 338 1185 400.2Q1080 343 967 369Z" fill="#fffdf6" stroke="#c9ad6c" stroke-width="1.5"/><path d="M974 362Q1074 271 1185 389.6Q1261 266 1371 358Q1280 331 1185 397.4Q1080 336 974 362Z" fill="#fffdf6" stroke="#c9ad6c" stroke-width="1.5"/><path d="M981 355Q1081 264 1185 385.4Q1254 259 1364 351Q1280 324 1185 394.6Q1080 329 981 355Z" fill="#fffdf6" stroke="#c9ad6c" stroke-width="1.5"/><path d="M988 348Q1088 257 1185 381.2Q1247 252 1357 344Q1280 317 1185 391.8Q1080 322 988 348Z" fill="#fffdf6" stroke="#c9ad6c" stroke-width="1.5"/><ellipse cx="1185" cy="330" rx="70" ry="90" fill="url(#gl)" transform="rotate(0 1185 330)"/><path d="M1143 190V245Q1220 290 1302 245V190Z" fill="url(#bk)" stroke="url(#gold)" stroke-width="3"/><path d="M1078 165L1232 125L1385 188L1225 223Z" fill="url(#bk)" stroke="url(#gold)" stroke-width="3" filter="url(#sh)"/><path d="M1232 170Q1340 170 1345 235" fill="none" stroke="#e5ac2c" stroke-width="5" stroke-linecap="round"/><path d="M1338 232h15l7 62q-14 8-28 0z" fill="url(#gt)" /><g transform="translate(974 188) rotate(-8)"><rect x="0" y="0" width="55" height="76" rx="6" fill="#fff" filter="url(#sh)"/><rect x="9" y="12" width="18.333333333333332" height="4" rx="2" fill="#333" /><rect x="9" y="23" width="33" height="4" rx="2" fill="#333" /><rect x="9" y="34" width="33" height="4" rx="2" fill="#333" /><rect x="9" y="45" width="33" height="4" rx="2" fill="#333" /><rect x="9" y="56" width="33" height="4" rx="2" fill="#333" /></g><g transform="translate(914 281) rotate(-14)"><rect x="0" y="0" width="52" height="62" rx="6" fill="#fff" filter="url(#sh)"/><rect x="9" y="12" width="17.333333333333332" height="4" rx="2" fill="#333" /><rect x="9" y="23" width="30" height="4" rx="2" fill="#333" /><rect x="9" y="34" width="30" height="4" rx="2" fill="#333" /><rect x="9" y="45" width="30" height="4" rx="2" fill="#333" /></g><g transform="translate(1440 229) rotate(14)"><rect x="0" y="0" width="48" height="57" rx="6" fill="#fff" filter="url(#sh)"/><rect x="9" y="12" width="16.0" height="4" rx="2" fill="#333" /><rect x="9" y="23" width="26" height="4" rx="2" fill="#333" /><rect x="9" y="34" width="26" height="4" rx="2" fill="#333" /></g><g transform="translate(1384 283) rotate(12)"><rect x="0" y="0" width="42" height="52" rx="6" fill="#fff" filter="url(#sh)"/><rect x="9" y="12" width="14.0" height="4" rx="2" fill="#333" /><rect x="9" y="23" width="20" height="4" rx="2" fill="#333" /><rect x="9" y="34" width="20" height="4" rx="2" fill="#333" /></g><g transform="rotate(-12 1545 365)"><rect x="1455" y="322" width="180" height="84" rx="14" fill="url(#bk)" stroke="url(#gold)" stroke-width="4" filter="url(#sh)"/><g transform="translate(1470 343) scale(1.15)" fill="#ffc928" ><path d="M16 0L2 24h10L8 44l20-28H17L24 0z"/></g><text x="1516" y="355" font-size="25" font-weight="700" textLength="88" lengthAdjust="spacingAndGlyphs" fill="#fff" >Instant</text><text x="1512" y="386" font-size="25" font-weight="700" textLength="111" lengthAdjust="spacingAndGlyphs" fill="#fff" >Download</text></g><rect x="143" y="509" width="1388" height="242" rx="30" fill="#fefefeee" stroke="url(#gold)" stroke-width="3" filter="url(#sh)"/><path d="M630 513L655 490H1018L1043 513L1018 538H655Z" fill="url(#bk)" stroke="url(#gold)" stroke-width="3"/><g transform="translate(681 499) scale(1)" fill="#141519" ><path d="M8 0h20l8 10-18 20L0 10zM0 10h36M8 0l4 10 6-10 6 10 4-10M12 10l6 20 6-20" fill="none" stroke="#ffd34d" stroke-width="3"/></g><text x="737" y="523" font-size="28" font-weight="700" textLength="249" lengthAdjust="spacingAndGlyphs" fill="#fff" >Select Your Details</text><ellipse cx="836" cy="540" rx="200" ry="7" fill="url(#gl)" transform="rotate(0 836 540)"/><rect x="175" y="553" width="426" height="79" rx="18" fill="#fff" stroke="#e4e4ea" stroke-width="2" filter="url(#sh)"/><g transform="translate(199 573) scale(0.95)" fill="#141519" ><path d="M26 0L52 11 26 22 0 11zM11 19v12q15 12 30 0V19l-15 7zM47 14v18h3V13z"/></g><text x="272" y="587" font-size="21" font-weight="700" textLength="50" lengthAdjust="spacingAndGlyphs" fill="#111216" >Class</text><text x="271" y="615" font-size="21" font-weight="400" textLength="108" lengthAdjust="spacingAndGlyphs" fill="#2b2c33" >Select Class</text><path d="M557 589l9 9 9-9" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><rect x="622" y="553" width="426" height="79" rx="18" fill="#fff" stroke="#e4e4ea" stroke-width="2" filter="url(#sh)"/><g transform="translate(646 573) scale(1.05)" fill="#141519" ><path d="M1 4Q11 0 17 7V31Q11 25 1 27ZM35 4Q25 0 19 7V31Q25 25 35 27Z"/></g><text x="719" y="587" font-size="21" font-weight="700" textLength="69" lengthAdjust="spacingAndGlyphs" fill="#111216" >Subject</text><text x="718" y="615" font-size="21" font-weight="400" textLength="122" lengthAdjust="spacingAndGlyphs" fill="#2b2c33" >Select Subject</text><path d="M1004 589l9 9 9-9" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><rect x="1071" y="553" width="426" height="79" rx="18" fill="#fff" stroke="#e4e4ea" stroke-width="2" filter="url(#sh)"/><g transform="translate(1095 573) scale(1.05)" fill="#141519" ><path d="M21 0l21 10-21 10L0 10zM5 18l16 8 16-8 5 3-21 10L0 21zM5 29l16 8 16-8 5 3-21 10L0 32z"/></g><text x="1168" y="587" font-size="21" font-weight="700" textLength="77" lengthAdjust="spacingAndGlyphs" fill="#111216" >Chapter</text><text x="1167" y="615" font-size="21" font-weight="400" textLength="124" lengthAdjust="spacingAndGlyphs" fill="#2b2c33" >Select Chapter</text><path d="M1453 589l9 9 9-9" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><path d="M433 682l13 14-13 14" fill="none" stroke="#e5ac2c" stroke-width="5" stroke-linecap="round"/><path d="M1240 682l-13 14 13 14" fill="none" stroke="#e5ac2c" stroke-width="5" stroke-linecap="round"/><path d="M452 682l13 14-13 14" fill="none" stroke="#e5ac2c" stroke-width="5" stroke-linecap="round"/><path d="M1221 682l-13 14 13 14" fill="none" stroke="#e5ac2c" stroke-width="5" stroke-linecap="round"/><path d="M471 682l13 14-13 14" fill="none" stroke="#e5ac2c" stroke-width="5" stroke-linecap="round"/><path d="M1202 682l-13 14 13 14" fill="none" stroke="#e5ac2c" stroke-width="5" stroke-linecap="round"/><rect x="554" y="657" width="565" height="81" rx="40" fill="url(#bk)" stroke="url(#gold)" stroke-width="6" filter="url(#sh)"/><g transform="translate(658 676) scale(1.3)" fill="#fff" ><path d="M13 2h6v12h6l-9 10-9-10h6zM2 21h7l4 5h6l4-5h7v10H2z"/></g><text x="729" y="707" font-size="32" font-weight="700" textLength="289" lengthAdjust="spacingAndGlyphs" fill="#fff" >Get Premium Notes</text><ellipse cx="822" cy="736" rx="200" ry="11" fill="url(#gl)" transform="rotate(0 822 736)"/></svg><button class="tab" aria-label="Home" style="left:36.124%;top:3.294%;width:8.553%;height:5.632%"></button><button class="tab" aria-label="Science" style="left:46.172%;top:3.294%;width:8.254%;height:5.632%"></button><button class="tab" aria-label="Doctor" style="left:56.220%;top:3.294%;width:7.656%;height:5.632%"></button><button class="tab" aria-label="About" style="left:65.789%;top:3.294%;width:7.656%;height:5.632%"></button><button id="bell" aria-label="Notifications" style="left:78.230%;top:3.401%;width:3.589%;height:5.739%"></button><button id="dl" aria-label="Download" style="left:83.911%;top:3.082%;width:12.141%;height:5.632%"></button><button id="get" aria-label="Get Premium Notes" style="left:33.134%;top:69.819%;width:33.792%;height:8.608%"></button><div class="row" id="cls" style="left:10.467%;top:58.767%;width:25.478%;height:8.395%"></div><div class="row" id="sub" style="left:37.201%;top:58.767%;width:25.478%;height:8.395%"></div><div class="row" id="chp" style="left:64.055%;top:58.767%;width:25.478%;height:8.395%"></div><div class="m brand" aria-hidden="true">Dark<span>Win</span></div><div class="m hero"><p class="sub">Study Smart • Score High</p></div><h2 class="m seltitle">Select Your Details</h2></main>
+<main id="stage"><svg viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true"><path d="M75 62L122 14Q132 6 160 6H1605Q1630 8 1640 30L1660 62L1625 100Q1615 108 1590 108H190Q140 120 118 100Z" fill="url(#wh)" filter="url(#sh)"/><path d="M545 106C610 60 575 10 650 10H1290C1235 30 1270 106 1180 106Z" fill="#fcfcfe" filter="url(#sh)"/><rect x="1280" y="14" width="336" height="86" rx="42" fill="url(#wh)" filter="url(#sh)"/><path d="M120 29H151L166 65L182 44L167 42L158 29H231L221 49L209 53L185 97H174L166 77L158 97H146ZM139 39L156 76L164 64L150 39Z" fill="#111215" fill-rule="evenodd"/><path d="M132 41H214" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="258" y="28" width="2" height="64" rx="0" fill="#888993" /><text x="290" y="76" font-size="42" font-weight="800" textLength="212" lengthAdjust="spacingAndGlyphs" fill="#16161c" >DarkWin</text><rect x="604" y="31" width="143" height="53" rx="26" fill="#fff" filter="url(#sh)"/><path d="M620 84H730" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/><ellipse cx="668" cy="98" rx="80" ry="7" fill="url(#gl)" transform="rotate(0 668 98)"/><g transform="translate(630 43) scale(1)" fill="#141519" ><path d="M0 14L14 0l14 14h-4v13h-7V18h-6v9H4V14z"/></g><text x="667" y="65" font-size="21" font-weight="700" textLength="54" lengthAdjust="spacingAndGlyphs" fill="#111216" >Home</text><g transform="translate(786 43) scale(1)" fill="#141519" ><path d="M7 1h12M9 1v9L2 24q-2 4 3 3h16q5 1 3-3L17 10V1" fill="none" stroke="#141519" stroke-width="3"/><path d="M6 19h14l4 7H2z"/></g><text x="822" y="65" font-size="21" font-weight="700" textLength="71" lengthAdjust="spacingAndGlyphs" fill="#111216" >Science</text><g transform="translate(955 43) scale(1)" fill="#141519" ><path d="M3 2v8a7 7 0 0014 0V2M10 17v3a7 7 0 0014 0v-4" fill="none" stroke="#141519" stroke-width="3"/><circle cx="24" cy="13" r="4"/></g><text x="990" y="65" font-size="21" font-weight="700" textLength="63" lengthAdjust="spacingAndGlyphs" fill="#111216" >Doctor</text><g transform="translate(1116 43) scale(1)" fill="#141519" ><circle cx="14" cy="14" r="14"/><path d="M14 12v10M14 6v3" stroke="#fff" stroke-width="4"/></g><text x="1156" y="65" font-size="21" font-weight="700" textLength="57" lengthAdjust="spacingAndGlyphs" fill="#111216" >About</text><rect x="754" y="40" width="2" height="34" rx="0" fill="#999aa3" /><rect x="924" y="40" width="2" height="34" rx="0" fill="#999aa3" /><rect x="1084" y="40" width="2" height="34" rx="0" fill="#999aa3" /><rect x="1377" y="34" width="2" height="45" rx="0" fill="#999aa3" /><g transform="translate(1319 40) scale(1)" fill="#141519" ><path d="M16 1q3 0 3 3c6 2 8 6 8 12 0 6 2 8 4 10v2H1v-2c2-2 4-4 4-10 0-6 2-10 8-12q0-3 3-3zm-4 29h8q-4 7-8 0z"/></g><circle cx="1354" cy="43" r="10" fill="#d91e28"/><text x="1350" y="48" font-size="14" font-weight="700" textLength="8" lengthAdjust="spacingAndGlyphs" fill="#fff" >1</text><rect x="1403" y="29" width="203" height="53" rx="26" fill="url(#bk)" stroke="url(#gold)" stroke-width="4"/><g transform="translate(1431 40) scale(0.95)" fill="#fff" ><path d="M13 2h6v12h6l-9 10-9-10h6zM2 21h7l4 5h6l4-5h7v10H2z"/></g><text x="1471" y="63" font-size="22" font-weight="600" textLength="108" lengthAdjust="spacingAndGlyphs" fill="#fff" >Download</text><ellipse cx="1505" cy="83" rx="80" ry="7" fill="url(#gl)" transform="rotate(0 1505 83)"/><g transform="translate(0 100)"><text x="201" y="240" font-size="104" font-weight="800" textLength="268" lengthAdjust="spacingAndGlyphs" fill="#0b0b0e" >Dark</text><text x="470" y="240" font-size="104" font-weight="800" textLength="248" lengthAdjust="spacingAndGlyphs" fill="url(#gt)" >Win</text><text x="252" y="280" font-size="24" font-weight="600" textLength="414" lengthAdjust="spacingAndGlyphs" fill="#17181d" style="letter-spacing:2px">Study Smart • Score High</text><rect x="105" y="273" width="125" height="2" rx="0" fill="#666" /><rect x="690" y="273" width="122" height="2" rx="0" fill="#666" /></g><ellipse cx="1190" cy="300" rx="260" ry="150" fill="url(#gl)" transform="rotate(0 1190 300)"/><ellipse cx="1170" cy="335" rx="285" ry="68" fill="none" stroke="url(#gold)" stroke-width="4" opacity="1" transform="rotate(-6 1170 335)"/><ellipse cx="1170" cy="335" rx="250" ry="90" fill="none" stroke="url(#gold)" stroke-width="4" opacity="0.5" transform="rotate(-6 1170 335)"/><path d="M945 378Q1060 385 1185 412Q1290 375 1400 385L1402 392Q1290 388 1185 425Q1070 392 945 387Z" fill="url(#bk)" stroke="url(#gold)" stroke-width="4"/><path d="M960 376Q1060 285 1185 398.0Q1275 280 1385 372Q1280 345 1185 403.0Q1080 350 960 376Z" fill="#fffdf6" stroke="#c9ad6c" stroke-width="1.5"/><path d="M967 369Q1067 278 1185 393.8Q1268 273 1378 365Q1280 338 1185 400.2Q1080 343 967 369Z" fill="#fffdf6" stroke="#c9ad6c" stroke-width="1.5"/><path d="M974 362Q1074 271 1185 389.6Q1261 266 1371 358Q1280 331 1185 397.4Q1080 336 974 362Z" fill="#fffdf6" stroke="#c9ad6c" stroke-width="1.5"/><path d="M981 355Q1081 264 1185 385.4Q1254 259 1364 351Q1280 324 1185 394.6Q1080 329 981 355Z" fill="#fffdf6" stroke="#c9ad6c" stroke-width="1.5"/><path d="M988 348Q1088 257 1185 381.2Q1247 252 1357 344Q1280 317 1185 391.8Q1080 322 988 348Z" fill="#fffdf6" stroke="#c9ad6c" stroke-width="1.5"/><ellipse cx="1185" cy="330" rx="70" ry="90" fill="url(#gl)" transform="rotate(0 1185 330)"/><path d="M1143 190V245Q1220 290 1302 245V190Z" fill="url(#bk)" stroke="url(#gold)" stroke-width="3"/><path d="M1078 165L1232 125L1385 188L1225 223Z" fill="url(#bk)" stroke="url(#gold)" stroke-width="3" filter="url(#sh)"/><path d="M1232 170Q1340 170 1345 235" fill="none" stroke="#e5ac2c" stroke-width="5" stroke-linecap="round"/><path d="M1338 232h15l7 62q-14 8-28 0z" fill="url(#gt)" /><g transform="translate(974 188) rotate(-8)"><rect x="0" y="0" width="55" height="76" rx="6" fill="#fff" filter="url(#sh)"/><rect x="9" y="12" width="18.333333333333332" height="4" rx="2" fill="#333" /><rect x="9" y="23" width="33" height="4" rx="2" fill="#333" /><rect x="9" y="34" width="33" height="4" rx="2" fill="#333" /><rect x="9" y="45" width="33" height="4" rx="2" fill="#333" /><rect x="9" y="56" width="33" height="4" rx="2" fill="#333" /></g><g transform="translate(914 281) rotate(-14)"><rect x="0" y="0" width="52" height="62" rx="6" fill="#fff" filter="url(#sh)"/><rect x="9" y="12" width="17.333333333333332" height="4" rx="2" fill="#333" /><rect x="9" y="23" width="30" height="4" rx="2" fill="#333" /><rect x="9" y="34" width="30" height="4" rx="2" fill="#333" /><rect x="9" y="45" width="30" height="4" rx="2" fill="#333" /></g><g transform="translate(1440 229) rotate(14)"><rect x="0" y="0" width="48" height="57" rx="6" fill="#fff" filter="url(#sh)"/><rect x="9" y="12" width="16.0" height="4" rx="2" fill="#333" /><rect x="9" y="23" width="26" height="4" rx="2" fill="#333" /><rect x="9" y="34" width="26" height="4" rx="2" fill="#333" /></g><g transform="translate(1384 283) rotate(12)"><rect x="0" y="0" width="42" height="52" rx="6" fill="#fff" filter="url(#sh)"/><rect x="9" y="12" width="14.0" height="4" rx="2" fill="#333" /><rect x="9" y="23" width="20" height="4" rx="2" fill="#333" /><rect x="9" y="34" width="20" height="4" rx="2" fill="#333" /></g><g transform="rotate(-12 1545 365)"><rect x="1455" y="322" width="180" height="84" rx="14" fill="url(#bk)" stroke="url(#gold)" stroke-width="4" filter="url(#sh)"/><g transform="translate(1470 343) scale(1.15)" fill="#ffc928" ><path d="M16 0L2 24h10L8 44l20-28H17L24 0z"/></g><text x="1516" y="355" font-size="25" font-weight="700" textLength="88" lengthAdjust="spacingAndGlyphs" fill="#fff" >Instant</text><text x="1512" y="386" font-size="25" font-weight="700" textLength="111" lengthAdjust="spacingAndGlyphs" fill="#fff" >Download</text></g><rect x="143" y="509" width="1388" height="242" rx="30" fill="#fefefeee" stroke="url(#gold)" stroke-width="3" filter="url(#sh)"/><path d="M630 513L655 490H1018L1043 513L1018 538H655Z" fill="url(#bk)" stroke="url(#gold)" stroke-width="3"/><g transform="translate(681 499) scale(1)" fill="#141519" ><path d="M8 0h20l8 10-18 20L0 10zM0 10h36M8 0l4 10 6-10 6 10 4-10M12 10l6 20 6-20" fill="none" stroke="#ffd34d" stroke-width="3"/></g><text x="737" y="523" font-size="28" font-weight="700" textLength="249" lengthAdjust="spacingAndGlyphs" fill="#fff" >Select Your Details</text><ellipse cx="836" cy="540" rx="200" ry="7" fill="url(#gl)" transform="rotate(0 836 540)"/><rect x="175" y="553" width="426" height="79" rx="18" fill="#fff" stroke="#e4e4ea" stroke-width="2" filter="url(#sh)"/><g transform="translate(199 573) scale(0.95)" fill="#141519" ><path d="M26 0L52 11 26 22 0 11zM11 19v12q15 12 30 0V19l-15 7zM47 14v18h3V13z"/></g><text x="272" y="587" font-size="21" font-weight="700" textLength="50" lengthAdjust="spacingAndGlyphs" fill="#111216" >Class</text><text x="271" y="615" font-size="21" font-weight="400" textLength="108" lengthAdjust="spacingAndGlyphs" fill="#2b2c33" >Select Class</text><path d="M557 589l9 9 9-9" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><rect x="622" y="553" width="426" height="79" rx="18" fill="#fff" stroke="#e4e4ea" stroke-width="2" filter="url(#sh)"/><g transform="translate(646 573) scale(1.05)" fill="#141519" ><path d="M1 4Q11 0 17 7V31Q11 25 1 27ZM35 4Q25 0 19 7V31Q25 25 35 27Z"/></g><text x="719" y="587" font-size="21" font-weight="700" textLength="69" lengthAdjust="spacingAndGlyphs" fill="#111216" >Subject</text><text x="718" y="615" font-size="21" font-weight="400" textLength="122" lengthAdjust="spacingAndGlyphs" fill="#2b2c33" >Select Subject</text><path d="M1004 589l9 9 9-9" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><rect x="1071" y="553" width="426" height="79" rx="18" fill="#fff" stroke="#e4e4ea" stroke-width="2" filter="url(#sh)"/><g transform="translate(1095 573) scale(1.05)" fill="#141519" ><path d="M21 0l21 10-21 10L0 10zM5 18l16 8 16-8 5 3-21 10L0 21zM5 29l16 8 16-8 5 3-21 10L0 32z"/></g><text x="1168" y="587" font-size="21" font-weight="700" textLength="77" lengthAdjust="spacingAndGlyphs" fill="#111216" >Chapter</text><text x="1167" y="615" font-size="21" font-weight="400" textLength="124" lengthAdjust="spacingAndGlyphs" fill="#2b2c33" >Select Chapter</text><path d="M1453 589l9 9 9-9" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><path d="M433 682l13 14-13 14" fill="none" stroke="#e5ac2c" stroke-width="5" stroke-linecap="round"/><path d="M1240 682l-13 14 13 14" fill="none" stroke="#e5ac2c" stroke-width="5" stroke-linecap="round"/><path d="M452 682l13 14-13 14" fill="none" stroke="#e5ac2c" stroke-width="5" stroke-linecap="round"/><path d="M1221 682l-13 14 13 14" fill="none" stroke="#e5ac2c" stroke-width="5" stroke-linecap="round"/><path d="M471 682l13 14-13 14" fill="none" stroke="#e5ac2c" stroke-width="5" stroke-linecap="round"/><path d="M1202 682l-13 14 13 14" fill="none" stroke="#e5ac2c" stroke-width="5" stroke-linecap="round"/></svg><button class="tab" aria-label="Home" style="left:36.124%;top:3.294%;width:8.553%;height:5.632%"></button><button class="tab" aria-label="Science" style="left:46.172%;top:3.294%;width:8.254%;height:5.632%"></button><button class="tab" aria-label="Doctor" style="left:56.220%;top:3.294%;width:7.656%;height:5.632%"></button><button class="tab" aria-label="About" style="left:65.789%;top:3.294%;width:7.656%;height:5.632%"></button><button id="bell" aria-label="Notifications" style="left:78.230%;top:3.401%;width:3.589%;height:5.739%"></button><button id="dl" aria-label="Download" style="left:83.911%;top:3.082%;width:12.141%;height:5.632%"><span class="dl-tag"><i>⬇</i><b>Download</b></span></button><button id="get" aria-label="GET PREMIUM NOTES" style="left:33.134%;top:69.819%;width:33.792%;height:8.608%">
+ <span class="premium-get-label">GET PREMIUM NOTES</span>
+</button><div class="row" id="cls" style="left:10.467%;top:58.767%;width:25.478%;height:8.395%"></div><div class="row" id="sub" style="left:37.201%;top:58.767%;width:25.478%;height:8.395%"></div><div class="row" id="chp" style="left:64.055%;top:58.767%;width:25.478%;height:8.395%"></div><div class="m brand" aria-hidden="true">Dark<span>Win</span></div><div class="m hero"><p class="sub">Study Smart • Score High</p></div><h2 class="m seltitle">Select Your Details</h2></main>
 <div id="below">
 <section id="lib" aria-label="Notes Library">
  <div class="lib-head"><h2>Notes Library</h2><div class="legend"><span class="tag t-av">Available</span><span class="tag t-soon">Coming Soon</span><span class="tag t-na">Not Available</span><span class="tag t-free">Free</span></div></div>
@@ -412,39 +696,13 @@ body.intro-on{overflow:hidden}
 <div id="toast" role="status"></div>
 <script>
 const D={
-"6":{Maths:"Patterns in Mathematics|Lines and Angles|Number Play|Data Handling and Presentation|Prime Time|Perimeter and Area|Fractions|Playing with Constructions|Symmetry|The Other Side of Zero",
-Science:"भोजन कहाँ से आता है?|भोजन में क्या-क्या है?|तन्तु से वस्त्र तक|विभिन्न प्रकार के पदार्थ|पृथक्करण|पदार्थों में परिवर्तन|पेड़-पौधों की दुनिया|फूलों से जान-पहचान|जन्तुओं में गति|सजीव और निर्जीव|सजीवों में अनुकूलन|दूरी, मापन एवं गति|प्रकाश|बल्ब जलाओ जगमग-जगमग|चुम्बक|जल|वायु|ठोस कचरा प्रबंधन",
-"Social Science":"Locating Places on the Earth|Oceans and Continents|Landforms and Life|Timeline and Sources of History|India, That Is Bharat|The Beginnings of Indian Civilisation|India’s Cultural Roots|Unity in Diversity, or ‘Many in the One’|Family and Community|Grassroots Democracy 1: Governance|Grassroots Democracy 2: Rural Local Government|Grassroots Democracy 3: Urban Local Government|The Value of Work|Economic Activities Around Us"},
-"7":{Maths:"Large Numbers Around Us|Arithmetic Expressions|A Peek Beyond the Point|Expressions using Letter-Numbers|Parallel and Intersecting Lines|Number Play|A Tale of Three Intersecting Lines|Working with Fractions|Part 2: Geometric Twins|Part 2: Operations with Integers|Part 2: Finding Common Ground|Part 2: Another Peek Beyond the Point|Part 2: Connecting the Dots|Part 2: Constructions and Tilings|Part 2: Finding the Unknown",
-Science:"The Ever-Evolving World of Science|Exploring Substances: Acidic, Basic and Neutral|Electricity: Circuits and their Components|The World of Metals and Non-metals|Changes Around Us: Physical and Chemical|Adolescence: A Stage of Growth and Change|Heat Transfer in Nature|Measurement of Time and Motion|Life Processes in Animals|Life Processes in Plants|Light: Shadows and Reflections|Earth, Moon and the Sun",
-"Social Science":"Geographical Diversity of India|Understanding the Weather|Climates of India|New Beginnings: Cities and States|The Rise of Empires|The Age of Reorganisation|The Gupta Era: An Age of Tireless Creativity|How the Land Becomes Sacred|From the Rulers to the Ruled: Types of Governments|The Constitution of India: An Introduction|From Barter to Money|Understanding Markets|Part 2: The Story of Indian Farming|Part 2: India and Her Neighbours|Part 2: Empires and Kingdoms: 6th to 10th Centuries|Part 2: Turning Tides: 11th and 12th Centuries|Part 2: India, a Home to Many|Part 2: The State, the Government and You|Part 2: Infrastructure|Part 2: Banks and the Magic of Finance",
-English:"The Day the River Spoke|Try Again|Three Days to See|Animals, Birds and Dr. Dolittle|A Funny Man|Say the Right Thing|My Brother’s Great Invention|Paper Boats|North, South, East, West|The Tunnel|Travel|Conquering the Summit|A Homage to Our Brave Soldiers|My Dear Soldiers|Rani Abbakka",
-"हिंदी":"माँ, कह एक कहानी|तीन बुद्धिमान|फूल और काँटा|पानी रे पानी|नहीं होना बीमार|गिरिधर कविराय की कुंडलिया|वर्षा-बहार|बिरजू महाराज से साक्षात्कार|चिड़िया|मीरा के पद"},
-"8":{Maths:"A Square and A Cube|Power Play|A Story of Numbers|Quadrilaterals|Number Play|We Distribute, Yet Things Multiply|Proportional Reasoning-1|Part 2: Fractions in Disguise|Part 2: The Baudhayana-Pythagoras Theorem|Part 2: Proportional Reasoning-2|Part 2: Exploring Some Geometric Themes|Part 2: Tales by Dots and Lines|Part 2: Algebra Play|Part 2: Area",
-Science:"Exploring the Investigative World of Science|The Invisible Living World|Health: The Ultimate Treasure|Electricity: Magnetic and Heating Effects|Exploring Forces|Pressure, Winds, Storms and Cyclones|Particulate Nature of Matter|Elements, Compounds and Mixtures|Solutes, Solvents and Solutions|Light: Mirrors and Lenses|Keeping Time with the Skies|How Nature Works in Harmony|Our Home: Earth",
-"Social Science":"Natural Resources and Their Use|Reshaping India’s Political Map|The Rise of the Marathas|The Colonial Era in India|Universal Franchise and India’s Electoral System|The Parliamentary System|Factors of Production|Part 2: World Geography: Some Glimpses|Part 2: India’s Long Road to Independence|Part 2: A Journey Through Indian Architecture|Part 2: The Role of the Judiciary|Part 2: Citizenship: Rights and Duties|Part 2: Dynamics of Population|Part 2: India’s Urban Landscape|Part 2: Cultural Currents: 13th to 17th Centuries",
-English:"The Wit that Won Hearts|A Concrete Example|Wisdom Paves the Way|A Tale of Valour: Major Somnath Sharma|Somebody’s Mother|Verghese Kurien: I Too Had a Dream|The Case of the Fifth Word|The Magic Brush of Dreams|Spectacular Wonders|The Cherry Tree|Harvest Hymn|Waiting for the Rain|Feathered Friend|Magnifying Glass|Bibha Chowdhuri",
-"हिंदी":"स्वदेश|दो गौरैया|एक आशीर्वाद|हरिद्वार|कबीर के दोहे|एक टोकरी भर मिट्टी|मत बाँधो|नए मेहमान|आदमी का अनुपात|तरुण के स्वप्न"},
-"9":{Maths:"Orienting Yourself: The Use of Coordinates|Introduction to Linear Polynomials|The World of Numbers|Exploring Algebraic Identities|I’m Up and Down, and Round and Round|Measuring Space: Perimeter and Area|The Mathematics of Maybe: Probability|Sequences and Progressions|Propositions and their Converses|Understanding Data|The World of Algorithms|Quadrilaterals|Two Variables, One Line|Surface Area and Volume",
-Science:"Entering the World of Secondary Science|Cell: The Building Block of Life|Tissues in Action|Describing Motion Around Us|Exploring Mixtures and their Separation|How Forces Affect Motion|Work, Energy and Simple Machines|Journey Inside the Atom|Atomic Foundations of Matter|Sound Waves: Characteristics and Applications|Reproduction: How Life Continues|Patterns in Life: Diversity and Classification|Earth as a System",
-"Social Science":"Understanding Social Science|Shaping of the Earth’s Surface|Atmosphere and Climate|Early Humans and Beginning of Civilisation|State and Society up to 1000 CE|Democracy|Elections|The Problem of Choice|The Price Puzzle: What Drives the Market|Oceans and Life|Life on Earth|Resistance and Resilience (1000–1700 CE)|India and the World-I|Authority|From Ideas to Startups|Smart Ways to Manage Your Finances",
-English:"How I Taught My Grandmother to Read|The Pot Maker|Winds of Change|Vitamin-M|The World of Limitless Possibilities|Twin Melodies|Carrier of Words|Follow That Dream",
-"हिंदी":"दो बैलों की कथा|क्या लिखूँ?|संवादहीन|मेरी आवाज़ ही पहचान है|आखिरी चट्टान तक|रीढ़ की हड्डी|मैं और मेरा देश|रैदास के पद|राम-लक्ष्मण-परशुराम संवाद|भारति, जय, विजयकरे!|झाँसी की रानी|घर की याद"},
-"10":{Maths:"Real Numbers|Polynomials|Pair of Linear Equations in Two Variables|Quadratic Equations|Arithmetic Progressions|Triangles|Coordinate Geometry|Introduction to Trigonometry|Some Applications of Trigonometry|Circles|Areas Related to Circles|Surface Areas and Volumes|Statistics|Probability",
-Science:"Chemical Reactions and Equations|Acids, Bases and Salts|Metals and Non-metals|Carbon and its Compounds|Life Processes|Control and Coordination|How do Organisms Reproduce?|Heredity|Light: Reflection and Refraction|The Human Eye and the Colourful World|Electricity|Magnetic Effects of Electric Current|Our Environment",
-History:"The Rise of Nationalism in Europe|Nationalism in India|The Making of a Global World|The Age of Industrialisation|Print Culture and the Modern World",
-Geography:"Resources and Development|Forest and Wildlife Resources|Water Resources|Agriculture|Minerals and Energy Resources|Manufacturing Industries|Lifelines of National Economy",
-"Political Science":"Power-sharing|Federalism|Gender, Religion and Caste|Political Parties|Outcomes of Democracy",
-Economics:"Development|Sectors of the Indian Economy|Money and Credit|Globalisation and the Indian Economy|Consumer Rights"},
-"11":{Physics:"Units and Measurements|Motion in a Straight Line|Motion in a Plane|Laws of Motion|Work, Energy and Power|System of Particles and Rotational Motion|Gravitation|Mechanical Properties of Solids|Mechanical Properties of Fluids|Thermal Properties of Matter|Thermodynamics|Kinetic Theory|Oscillations|Waves",
-Chemistry:"Some Basic Concepts of Chemistry|Structure of Atom|Classification of Elements and Periodicity|Chemical Bonding and Molecular Structure|Thermodynamics|Equilibrium|Redox Reactions|Organic Chemistry: Basic Principles and Techniques|Hydrocarbons",
-Maths:"Sets|Relations and Functions|Trigonometric Functions|Complex Numbers and Quadratic Equations|Linear Inequalities|Permutations and Combinations|Binomial Theorem|Sequences and Series|Straight Lines|Conic Sections|Introduction to Three Dimensional Geometry|Limits and Derivatives|Statistics|Probability",
-Biology:"The Living World|Biological Classification|Plant Kingdom|Animal Kingdom|Morphology of Flowering Plants|Anatomy of Flowering Plants|Structural Organisation in Animals|Cell: The Unit of Life|Biomolecules|Cell Cycle and Cell Division|Photosynthesis in Higher Plants|Respiration in Plants|Plant Growth and Development|Breathing and Exchange of Gases|Body Fluids and Circulation|Excretory Products and their Elimination|Locomotion and Movement|Neural Control and Coordination|Chemical Coordination and Integration"},
-"12":{Physics:"Electric Charges and Fields|Electrostatic Potential and Capacitance|Current Electricity|Moving Charges and Magnetism|Magnetism and Matter|Electromagnetic Induction|Alternating Current|Electromagnetic Waves|Ray Optics and Optical Instruments|Wave Optics|Dual Nature of Radiation and Matter|Atoms|Nuclei|Semiconductor Electronics",
-Chemistry:"Solutions|Electrochemistry|Chemical Kinetics|The d- and f-Block Elements|Coordination Compounds|Haloalkanes and Haloarenes|Alcohols, Phenols and Ethers|Aldehydes, Ketones and Carboxylic Acids|Amines|Biomolecules",
-Maths:"Relations and Functions|Inverse Trigonometric Functions|Matrices|Determinants|Continuity and Differentiability|Application of Derivatives|Integrals|Application of Integrals|Differential Equations|Vector Algebra|Three Dimensional Geometry|Linear Programming|Probability",
-Biology:"Sexual Reproduction in Flowering Plants|Human Reproduction|Reproductive Health|Principles of Inheritance and Variation|Molecular Basis of Inheritance|Evolution|Human Health and Disease|Microbes in Human Welfare|Biotechnology: Principles and Processes|Biotechnology and its Applications|Organisms and Populations|Ecosystem|Biodiversity and Conservation"}};
-
+"6":{Maths:"Patterns in Mathematics|Lines and Angles|Number Play|Data Handling and Presentation|Prime Time|Perimeter and Area|Fractions|Playing with Constructions|Symmetry|The Other Side of Zero",Science:"भोजन कहाँ से आता है?|भोजन में क्या-क्या है?|तन्तु से वस्त्र तक|विभिन्न प्रकार के पदार्थ|पृथक्करण|पदार्थों में परिवर्तन|पेड़-पौधों की दुनिया|फूलों से जान-पहचान|जन्तुओं में गति|सजीव और निर्जीव|सजीवों में अनुकूलन|दूरी, मापन एवं गति|प्रकाश|बल्ब जलाओ जगमग-जगमग|चुम्बक|जल|वायु|ठोस कचरा प्रबंधन","Social Science":"Locating Places on the Earth|Oceans and Continents|Landforms and Life|Timeline and Sources of History|India, That Is Bharat|The Beginnings of Indian Civilisation|India’s Cultural Roots|Unity in Diversity, or ‘Many in the One’|Family and Community|Grassroots Democracy 1: Governance|Grassroots Democracy 2: Rural Local Government|Grassroots Democracy 3: Urban Local Government|The Value of Work|Economic Activities Around Us"},
+"7":{Maths:"Large Numbers Around Us|Arithmetic Expressions|A Peek Beyond the Point|Expressions using Letter-Numbers|Parallel and Intersecting Lines|Number Play|A Tale of Three Intersecting Lines|Working with Fractions|Part 2: Geometric Twins|Part 2: Operations with Integers|Part 2: Finding Common Ground|Part 2: Another Peek Beyond the Point|Part 2: Connecting the Dots|Part 2: Constructions and Tilings|Part 2: Finding the Unknown",Science:"The Ever-Evolving World of Science|Exploring Substances: Acidic, Basic and Neutral|Electricity: Circuits and their Components|The World of Metals and Non-metals|Changes Around Us: Physical and Chemical|Adolescence: A Stage of Growth and Change|Heat Transfer in Nature|Measurement of Time and Motion|Life Processes in Animals|Life Processes in Plants|Light: Shadows and Reflections|Earth, Moon and the Sun","Social Science":"Geographical Diversity of India|Understanding the Weather|Climates of India|New Beginnings: Cities and States|The Rise of Empires|The Age of Reorganisation|The Gupta Era: An Age of Tireless Creativity|How the Land Becomes Sacred|From the Rulers to the Ruled: Types of Governments|The Constitution of India: An Introduction|From Barter to Money|Understanding Markets|Part 2: The Story of Indian Farming|Part 2: India and Her Neighbours|Part 2: Empires and Kingdoms: 6th to 10th Centuries|Part 2: Turning Tides: 11th and 12th Centuries|Part 2: India, a Home to Many|Part 2: The State, the Government and You|Part 2: Infrastructure|Part 2: Banks and the Magic of Finance"},
+"8":{Maths:"A Square and A Cube|Power Play|A Story of Numbers|Quadrilaterals|Number Play|We Distribute, Yet Things Multiply|Proportional Reasoning-1|Part 2: Fractions in Disguise|Part 2: The Baudhayana-Pythagoras Theorem|Part 2: Proportional Reasoning-2|Part 2: Exploring Some Geometric Themes|Part 2: Tales by Dots and Lines|Part 2: Algebra Play|Part 2: Area",Science:"Exploring the Investigative World of Science|The Invisible Living World|Health: The Ultimate Treasure|Electricity: Magnetic and Heating Effects|Exploring Forces|Pressure, Winds, Storms and Cyclones|Particulate Nature of Matter|Elements, Compounds and Mixtures|Solutes, Solvents and Solutions|Light: Mirrors and Lenses|Keeping Time with the Skies|How Nature Works in Harmony|Our Home: Earth","Social Science":"Natural Resources and Their Use|Reshaping India’s Political Map|The Rise of the Marathas|The Colonial Era in India|Universal Franchise and India’s Electoral System|The Parliamentary System|Factors of Production|Part 2: World Geography: Some Glimpses|Part 2: India’s Long Road to Independence|Part 2: A Journey Through Indian Architecture|Part 2: The Role of the Judiciary|Part 2: Citizenship: Rights and Duties|Part 2: Dynamics of Population|Part 2: India’s Urban Landscape|Part 2: Cultural Currents: 13th to 17th Centuries"},
+"9":{Maths:"Orienting Yourself: The Use of Coordinates|Introduction to Linear Polynomials|The World of Numbers|Exploring Algebraic Identities|I’m Up and Down, and Round and Round|Measuring Space: Perimeter and Area|The Mathematics of Maybe: Probability|Sequences and Progressions|Propositions and their Converses|Understanding Data|The World of Algorithms|Quadrilaterals|Two Variables, One Line|Surface Area and Volume",Science:"Entering the World of Secondary Science|Cell: The Building Block of Life|Tissues in Action|Describing Motion Around Us|Exploring Mixtures and their Separation|How Forces Affect Motion|Work, Energy and Simple Machines|Journey Inside the Atom|Atomic Foundations of Matter|Sound Waves: Characteristics and Applications|Reproduction: How Life Continues|Patterns in Life: Diversity and Classification|Earth as a System","Social Science":"Understanding Social Science|Shaping of the Earth’s Surface|Atmosphere and Climate|Early Humans and Beginning of Civilisation|State and Society up to 1000 CE|Democracy|Elections|The Problem of Choice|The Price Puzzle: What Drives the Market|Oceans and Life|Life on Earth|Resistance and Resilience (1000–1700 CE)|India and the World-I|Authority|From Ideas to Startups|Smart Ways to Manage Your Finances"},
+"10":{Maths:"Real Numbers|Polynomials|Pair of Linear Equations in Two Variables|Quadratic Equations|Arithmetic Progressions|Triangles|Coordinate Geometry|Introduction to Trigonometry|Some Applications of Trigonometry|Circles|Areas Related to Circles|Surface Areas and Volumes|Statistics|Probability",Science:"Chemical Reactions and Equations|Acids, Bases and Salts|Metals and Non-metals|Carbon and its Compounds|Life Processes|Control and Coordination|How do Organisms Reproduce?|Heredity|Light: Reflection and Refraction|The Human Eye and the Colourful World|Electricity|Magnetic Effects of Electric Current|Our Environment",History:"The Rise of Nationalism in Europe|Nationalism in India|The Making of a Global World|The Age of Industrialisation|Print Culture and the Modern World",Geography:"Resources and Development|Forest and Wildlife Resources|Water Resources|Agriculture|Minerals and Energy Resources|Manufacturing Industries|Lifelines of National Economy","Political Science":"Power-sharing|Federalism|Gender, Religion and Caste|Political Parties|Outcomes of Democracy",Economics:"Development|Sectors of the Indian Economy|Money and Credit|Globalisation and the Indian Economy|Consumer Rights"},
+"11":{Physics:"Units and Measurements|Motion in a Straight Line|Motion in a Plane|Laws of Motion|Work, Energy and Power|System of Particles and Rotational Motion|Gravitation|Mechanical Properties of Solids|Mechanical Properties of Fluids|Thermal Properties of Matter|Thermodynamics|Kinetic Theory|Oscillations|Waves",Chemistry:"Some Basic Concepts of Chemistry|Structure of Atom|Classification of Elements and Periodicity|Chemical Bonding and Molecular Structure|Thermodynamics|Equilibrium|Redox Reactions|Organic Chemistry: Basic Principles and Techniques|Hydrocarbons",Maths:"Sets|Relations and Functions|Trigonometric Functions|Complex Numbers and Quadratic Equations|Linear Inequalities|Permutations and Combinations|Binomial Theorem|Sequences and Series|Straight Lines|Conic Sections|Introduction to Three Dimensional Geometry|Limits and Derivatives|Statistics|Probability",Biology:"The Living World|Biological Classification|Plant Kingdom|Animal Kingdom|Morphology of Flowering Plants|Anatomy of Flowering Plants|Structural Organisation in Animals|Cell: The Unit of Life|Biomolecules|Cell Cycle and Cell Division|Photosynthesis in Higher Plants|Respiration in Plants|Plant Growth and Development|Breathing and Exchange of Gases|Body Fluids and Circulation|Excretory Products and their Elimination|Locomotion and Movement|Neural Control and Coordination|Chemical Coordination and Integration"},
+"12":{Physics:"Electric Charges and Fields|Electrostatic Potential and Capacitance|Current Electricity|Moving Charges and Magnetism|Magnetism and Matter|Electromagnetic Induction|Alternating Current|Electromagnetic Waves|Ray Optics and Optical Instruments|Wave Optics|Dual Nature of Radiation and Matter|Atoms|Nuclei|Semiconductor Electronics",Chemistry:"Solutions|Electrochemistry|Chemical Kinetics|The d- and f-Block Elements|Coordination Compounds|Haloalkanes and Haloarenes|Alcohols, Phenols and Ethers|Aldehydes, Ketones and Carboxylic Acids|Amines|Biomolecules",Maths:"Relations and Functions|Inverse Trigonometric Functions|Matrices|Determinants|Continuity and Differentiability|Application of Derivatives|Integrals|Application of Integrals|Differential Equations|Vector Algebra|Three Dimensional Geometry|Linear Programming|Probability",Biology:"Sexual Reproduction in Flowering Plants|Human Reproduction|Reproductive Health|Principles of Inheritance and Variation|Molecular Basis of Inheritance|Evolution|Human Health and Disease|Microbes in Human Welfare|Biotechnology: Principles and Processes|Biotechnology and its Applications|Organisms and Populations|Ecosystem|Biodiversity and Conservation"}};
 /* Optional: kisi chapter ki PDF alag path par ho to yahan likhein: "Class|Subject|Chapter": "path" */
 const PDFS={ /* "10|Science|Life Processes":"pdfs/life-processes.pdf" */ };
 const $=id=>document.getElementById(id), ids=["cls","sub","chp"], names=["Class","Subject","Chapter"], v={cls:"",sub:"",chp:""};
@@ -719,7 +977,17 @@ function renderLib(){
   return c}));
 }
 renderLib();
-$("get").onclick=openViewer;
+$("get").onclick=e=>{
+ const button=e.currentTarget;
+ const rect=button.getBoundingClientRect();
+ const ripple=document.createElement("span");
+ ripple.className="liquid-click-ripple";
+ ripple.style.left=(e.clientX-rect.left-14)+"px";
+ ripple.style.top=(e.clientY-rect.top-14)+"px";
+ button.append(ripple);
+ setTimeout(()=>ripple.remove(),650);
+ openViewer();
+};
 /* Header Download button: darkwin.apk (index.html ke saath same folder me rakhein) */
 $("dl").onclick=async()=>{
  const f="darkwin.apk";
