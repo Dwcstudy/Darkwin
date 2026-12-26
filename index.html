@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=1440, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -52,7 +52,7 @@ button:focus-visible,.row:focus-within{outline:3px solid #c99a3b}
 .pick span{text-align:left}.menu button{text-align:left;padding-left:1.4cqw}.menu input{padding-left:1.4cqw!important}
 
 /* ===== Mobile / Android / Tablet / any small or portrait screen ===== */
-@media (max-width:820px),(max-aspect-ratio:1/1),(max-height:520px){
+@media not all{
 html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
 body{background:#f5f5f8}
 #stage>svg{display:none}
@@ -131,7 +131,7 @@ button:active{scale:.97}
 #toast.show{translate:-50% 0}
 
 /* Android / mobile / tablet polish */
-@media (max-width:820px),(max-aspect-ratio:1/1),(max-height:520px){
+@media not all{
 #stage .brand{letter-spacing:.3px;animation:rise .5s both}
 #stage .hero{animation:rise .55s .08s both}
 #stage .seltitle{animation:rise .55s .14s both;box-shadow:0 8px 20px #33334a30,inset 0 1px 0 #ffffff22;letter-spacing:.3px}
@@ -164,7 +164,7 @@ button:active{scale:.97}
 #stage{padding-bottom:max(28px,env(safe-area-inset-bottom))}
 }
 /* Fix: selected value ab box ke andar poora dikhe (crop nahi) */
-.pick span{top:57%;height:calc(8.395dvh*.33);line-height:calc(8.395dvh*.33);font-size:clamp(10px,min(1.26cqw,calc(8.395dvh*.2)),17px);padding-right:.6cqw;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.pick span{top:57%;height:calc(4.725cqw*.33);line-height:calc(4.725cqw*.33);font-size:clamp(10px,min(1.26cqw,calc(4.725cqw*.2)),17px);padding-right:.6cqw;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
 .pick span.set{display:block;font-weight:600;color:#0b0b0e}
 
 /* ===== GAMER LAYER: Free-Fire style neon / angular / glow ===== */
@@ -175,13 +175,13 @@ button:active{scale:.97}
 @keyframes pop{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
 @keyframes scan{0%{top:-4px}100%{top:100%}}
 #stage::after{content:"";position:fixed;left:0;right:0;top:-4px;height:3px;background:linear-gradient(90deg,transparent,#ffc24a66,transparent);pointer-events:none;animation:scan 5s linear infinite;z-index:1}
-@media (min-width:821px) and (min-aspect-ratio:1/1){
+@media all{
  #bg{animation:fade .8s both}
  .row{animation:neon 3.2s ease-in-out infinite}
  .row:nth-of-type(2){animation-delay:.4s}.row:nth-of-type(3){animation-delay:.8s}
  #get{clip-path:none}
 }
-@media (max-width:820px),(max-aspect-ratio:1/1),(max-height:520px){
+@media not all{
  html,body{background:#07080c}
  body{background:#07080c}
  #stage{background:
@@ -260,12 +260,12 @@ html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
 #below .fi i{flex:none;width:42px;height:42px;border-radius:50%;background:#050506;border:2px solid #ffc24a;display:grid;place-items:center;font-style:normal;font-size:18px;box-shadow:0 0 12px #ffb30055}
 #below .fi b{display:block;font-family:'Rajdhani','Open Sans',sans-serif;font-size:16px;letter-spacing:.8px;text-transform:uppercase}
 #below .fi small{display:block;font-size:12px;color:#b7b9c6;line-height:1.3}
-@media (min-width:821px) and (min-aspect-ratio:1/1) and (min-height:521px){
+@media all{
  #stage{position:relative;inset:auto;width:100%;height:100dvh;z-index:3;pointer-events:none}
  #stage button,#stage .row{pointer-events:auto}
  #below{position:relative;z-index:2;margin-top:0}
 }
-@media (max-width:820px),(max-aspect-ratio:1/1),(max-height:520px){
+@media not all{
  #stage{min-height:0}
  #below{width:100%;padding:6px max(14px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
  #stage .hero{padding-top:16px}
@@ -392,7 +392,7 @@ body.intro-on{overflow:hidden}
 .card .ic{color:#34343a}
 #below .fi{background:linear-gradient(145deg,rgba(255,255,255,.58),rgba(255,255,255,.28))!important;border:1px solid rgba(255,255,255,.66)!important;border-radius:18px;clip-path:none!important;color:#17181d;box-shadow:0 10px 24px rgba(27,28,40,.12),inset 0 1px 0 rgba(255,255,255,.78);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%)}
 #below .fi small{color:#555763}
-@media (max-width:820px),(max-aspect-ratio:1/1),(max-height:520px){
+@media not all{
  #lib{border-radius:22px}
  #lib .card{min-height:82px;border-radius:999px!important}
  #below .fi{border-radius:16px}
@@ -497,7 +497,7 @@ body.intro-on{overflow:hidden}
  #stage #get:hover::before{animation-duration:1.6s}
 }
 #stage #get:active{transform:translateY(1px) scale(.965)!important;filter:brightness(.98)!important}
-@media (max-width:820px),(max-aspect-ratio:1/1),(max-height:520px){
+@media not all{
  #stage .seltitle{display:block!important;grid-column:1/-1;order:4!important}
  #stage #cls{order:5!important}#stage #sub{order:6!important}#stage #chp{order:7!important}
  #stage #get{position:relative!important;left:auto!important;top:auto!important;width:100%!important;height:58px!important;grid-column:1/-1;order:8!important;margin:2px 0 0!important}
@@ -509,7 +509,7 @@ body.intro-on{overflow:hidden}
 </style>
 <style id="desktop-download-tag">
 #stage #dl .dl-tag{display:none}
-@media (min-width:821px) and (min-aspect-ratio:1/1){
+@media all{
  #stage #dl{
   display:flex!important;
   align-items:center;
@@ -564,7 +564,7 @@ body.intro-on{overflow:hidden}
 #stage #get::before{content:""!important}
 #stage #get .premium-get-label{letter-spacing:.055em;text-transform:uppercase}
 #stage #get{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;z-index:20!important}
-@media (min-width:821px) and (min-aspect-ratio:1/1){
+@media all{
  #stage{position:relative!important;inset:auto!important;height:100dvh!important;overflow:visible!important}
  #stage #get{
   position:absolute!important;
@@ -579,7 +579,7 @@ body.intro-on{overflow:hidden}
  #stage #chp{z-index:5}
  #below{position:relative!important;z-index:2!important;margin-top:24px!important;clear:both!important}
 }
-@media (max-width:820px),(max-aspect-ratio:1/1),(max-height:520px){
+@media not all{
  #stage .seltitle{display:block!important;grid-column:1/-1;order:4!important}
  #stage #cls{order:5!important}
  #stage #sub{order:6!important}
@@ -598,6 +598,61 @@ body.intro-on{overflow:hidden}
  #stage #get::before{content:""!important}
  #below{position:relative!important;z-index:2!important;margin-top:0!important}
 }
+</style>
+<style id="v2">
+html,body{overflow-x:hidden;-webkit-text-size-adjust:none;text-size-adjust:none}
+#stage{height:auto!important;min-height:0!important;aspect-ratio:1672/941}
+.stabs{flex-wrap:wrap;overflow:visible}
+#vtext{font-size:30px}
+@media (pointer:coarse) and (orientation:portrait){#vbar,#toast{zoom:2.4}}
+#artSci{display:none}
+body.sci #artSci{display:inline}body.sci #artMain{display:none}
+body.sci:not(.doc) .navhl{transform:translateX(165px)}
+body.sci #gold stop:nth-child(1){stop-color:#0b7a86}body.sci #gold stop:nth-child(2){stop-color:#7ee8da}body.sci #gold stop:nth-child(3){stop-color:#0f766e}
+body.sci #gt stop:nth-child(1){stop-color:#0f766e}body.sci #gt stop:nth-child(2){stop-color:#14b8a6}body.sci #gt stop:nth-child(3){stop-color:#0b5f73}
+body.sci #bk stop:nth-child(1){stop-color:#155e6b}body.sci #bk stop:nth-child(2){stop-color:#082f3a}
+body.sci #hex path{stroke:#a7ddd6}
+body.sci,body.sci #bg>rect{background:#eefaf8;fill:#eefaf8}
+body.sci #lib,body.sci #below .fi{background:#ffffffcc!important;border-color:#0f9d91!important}
+body.sci #lib .ctabs button,body.sci #lib .stabs button,body.sci #lib .card{border-color:#0f9d91!important}
+body.sci .card.available .no{background:#0f9d91!important;color:#fff}
+</style>
+<style id="pages-css">
+#page{display:none;background:#ffffffd9;border:1px solid #c99a3b;border-radius:26px;padding:26px 30px;box-shadow:0 18px 45px #1b1c2829;color:#17181d}
+#page h2{font-family:'Rajdhani','Open Sans',sans-serif;font-size:30px;margin-bottom:16px}
+#page .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#page .box,#page button{position:static;display:block;text-align:left;background:#fff;border:1px solid #aa64ffaa;border-radius:18px;padding:16px 20px;line-height:1.5}
+#page .box b,#page button b{display:block;font-size:17px;margin-bottom:4px}
+#page small{display:block;color:#555763;font-size:13px}
+#page button.new{border-color:#c99a3b;background:#fdf3da}
+body.info #page{display:block}
+body.info #lib,body.info #below .feat,body.info #boxArt,body.info #stage .row,body.info #stage #get{display:none!important}
+body.info #stage{margin-bottom:-346px}
+body.info #below{z-index:4}
+body.doc .navhl{transform:translateX(329px)}
+body.abt .navhl{transform:translateX(489px)}
+body.ntf .navhl{display:none}
+body.doc #gold stop:nth-child(1){stop-color:#1d4ed8}body.doc #gold stop:nth-child(2){stop-color:#93c5fd}body.doc #gold stop:nth-child(3){stop-color:#1e40af}
+body.doc #gt stop:nth-child(1){stop-color:#1e40af}body.doc #gt stop:nth-child(2){stop-color:#3b82f6}body.doc #gt stop:nth-child(3){stop-color:#1e3a8a}
+body.doc #hex path{stroke:#bfd4fb}
+body.doc,body.doc #bg>rect{background:#f0f5ff;fill:#f0f5ff}
+</style>
+<style id="load-css">
+#vspinner[data-p]{position:relative;width:150px;height:150px;border:0;animation:none;margin:0 auto 18px;display:grid;place-items:center;background:conic-gradient(#56baff,#aa64ff,#ffc24a calc(var(--p)*1%),#ffffff1c 0);box-shadow:0 0 34px #56baff66}
+#vspinner[data-p]::before{content:"";position:absolute;inset:12px;border-radius:50%;background:#0f1017}
+#vspinner[data-p]::after{content:attr(data-p);position:relative;font:700 36px 'Rajdhani','Open Sans',sans-serif;color:#fff}
+#vtext .dots i{display:inline-block;font-style:normal;animation:dot 1s ease-in-out infinite}
+#vtext .dots i:nth-child(2){animation-delay:.15s}#vtext .dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.25;transform:none}30%{opacity:1;transform:translateY(-7px)}}
+#vtext .vbar{display:block;width:min(360px,80%);height:10px;margin:14px auto 8px;border-radius:9px;background:#ffffff1c;overflow:hidden}
+#vtext .vbar b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#56baff,#aa64ff,#ffc24a)}
+#vtext small{display:block;font-size:14px;color:#b7b9c6;text-transform:none;min-height:20px}
+@media (pointer:coarse) and (orientation:portrait){#vmsg{zoom:2}}
+</style>
+<style id="same-look">
+/* Har screen par ek hi 1440px wala design; screen ke hisab se sirf chhota/bada hota hai */
+#stage{width:1440px!important;margin-left:auto!important;margin-right:auto!important}
+#below{width:1195px!important;margin-left:auto!important;margin-right:auto!important}
 </style>
 </head>
 <body>
@@ -669,16 +724,25 @@ body.intro-on{overflow:hidden}
 <filter id="sh" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dy="8" stdDeviation="9" flood-color="#33334a" flood-opacity=".2"/></filter>
 </defs></svg>
 <svg id="bg" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="0" y="0" width="1672" height="941" rx="0" fill="#f5f5f8" /><path d="M0 0H260C230 170 110 290 0 300Z" fill="url(#hex)" /><path d="M1672 620C1530 700 1400 850 1280 941H1672Z" fill="url(#hex)" /><path d="M1672 40H1500C1550 130 1610 210 1672 230Z" fill="url(#hex)" /><g fill="url(#wh)" filter="url(#sh)"><path d="M0 315C170 300 170 150 420 112H620C330 160 280 370 0 385Z"/><path d="M0 560C130 520 110 410 260 330C190 480 130 660 0 700Z"/><path d="M1672 230C1520 230 1420 100 1220 112H900C1100 165 1240 100 1400 180S1560 290 1672 270Z"/><path d="M1672 520C1560 540 1530 650 1430 740V600C1540 560 1570 470 1672 450Z"/></g><path d="M0 345C190 330 230 160 520 112" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M1400 120C1500 160 1550 250 1672 255" fill="none" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/><path d="M0 858C90 850 130 940 260 941H0Z" fill="url(#bk)" /><path d="M0 850C100 845 140 935 285 941" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/><path d="M1672 790C1600 810 1540 930 1370 941H1672Z" fill="url(#bk)" /><path d="M1672 778C1590 800 1540 925 1340 941" fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round"/><path d="M0 915C80 900 120 941 180 941" fill="none" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/><ellipse cx="70" cy="875" rx="90" ry="8" fill="url(#gl)" transform="rotate(30 70 875)"/><ellipse cx="1580" cy="880" rx="120" ry="10" fill="url(#gl)" transform="rotate(-40 1580 880)"/></svg>
-<main id="stage"><svg viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true"><path d="M75 62L122 14Q132 6 160 6H1605Q1630 8 1640 30L1660 62L1625 100Q1615 108 1590 108H190Q140 120 118 100Z" fill="url(#wh)" filter="url(#sh)"/><path d="M545 106C610 60 575 10 650 10H1290C1235 30 1270 106 1180 106Z" fill="#fcfcfe" filter="url(#sh)"/><rect x="1280" y="14" width="336" height="86" rx="42" fill="url(#wh)" filter="url(#sh)"/><path d="M120 29H151L166 65L182 44L167 42L158 29H231L221 49L209 53L185 97H174L166 77L158 97H146ZM139 39L156 76L164 64L150 39Z" fill="#111215" fill-rule="evenodd"/><path d="M132 41H214" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="258" y="28" width="2" height="64" rx="0" fill="#888993" /><text x="290" y="76" font-size="42" font-weight="800" textLength="212" lengthAdjust="spacingAndGlyphs" fill="#16161c" >DarkWin</text><rect x="604" y="31" width="143" height="53" rx="26" fill="#fff" filter="url(#sh)"/><path d="M620 84H730" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/><ellipse cx="668" cy="98" rx="80" ry="7" fill="url(#gl)" transform="rotate(0 668 98)"/><g transform="translate(630 43) scale(1)" fill="#141519" ><path d="M0 14L14 0l14 14h-4v13h-7V18h-6v9H4V14z"/></g><text x="667" y="65" font-size="21" font-weight="700" textLength="54" lengthAdjust="spacingAndGlyphs" fill="#111216" >Home</text><g transform="translate(786 43) scale(1)" fill="#141519" ><path d="M7 1h12M9 1v9L2 24q-2 4 3 3h16q5 1 3-3L17 10V1" fill="none" stroke="#141519" stroke-width="3"/><path d="M6 19h14l4 7H2z"/></g><text x="822" y="65" font-size="21" font-weight="700" textLength="71" lengthAdjust="spacingAndGlyphs" fill="#111216" >Science</text><g transform="translate(955 43) scale(1)" fill="#141519" ><path d="M3 2v8a7 7 0 0014 0V2M10 17v3a7 7 0 0014 0v-4" fill="none" stroke="#141519" stroke-width="3"/><circle cx="24" cy="13" r="4"/></g><text x="990" y="65" font-size="21" font-weight="700" textLength="63" lengthAdjust="spacingAndGlyphs" fill="#111216" >Doctor</text><g transform="translate(1116 43) scale(1)" fill="#141519" ><circle cx="14" cy="14" r="14"/><path d="M14 12v10M14 6v3" stroke="#fff" stroke-width="4"/></g><text x="1156" y="65" font-size="21" font-weight="700" textLength="57" lengthAdjust="spacingAndGlyphs" fill="#111216" >About</text><rect x="754" y="40" width="2" height="34" rx="0" fill="#999aa3" /><rect x="924" y="40" width="2" height="34" rx="0" fill="#999aa3" /><rect x="1084" y="40" width="2" height="34" rx="0" fill="#999aa3" /><rect x="1377" y="34" width="2" height="45" rx="0" fill="#999aa3" /><g transform="translate(1319 40) scale(1)" fill="#141519" ><path d="M16 1q3 0 3 3c6 2 8 6 8 12 0 6 2 8 4 10v2H1v-2c2-2 4-4 4-10 0-6 2-10 8-12q0-3 3-3zm-4 29h8q-4 7-8 0z"/></g><circle cx="1354" cy="43" r="10" fill="#d91e28"/><text x="1350" y="48" font-size="14" font-weight="700" textLength="8" lengthAdjust="spacingAndGlyphs" fill="#fff" >1</text><rect x="1403" y="29" width="203" height="53" rx="26" fill="url(#bk)" stroke="url(#gold)" stroke-width="4"/><g transform="translate(1431 40) scale(0.95)" fill="#fff" ><path d="M13 2h6v12h6l-9 10-9-10h6zM2 21h7l4 5h6l4-5h7v10H2z"/></g><text x="1471" y="63" font-size="22" font-weight="600" textLength="108" lengthAdjust="spacingAndGlyphs" fill="#fff" >Download</text><ellipse cx="1505" cy="83" rx="80" ry="7" fill="url(#gl)" transform="rotate(0 1505 83)"/><g transform="translate(0 100)"><text x="201" y="240" font-size="104" font-weight="800" textLength="268" lengthAdjust="spacingAndGlyphs" fill="#0b0b0e" >Dark</text><text x="470" y="240" font-size="104" font-weight="800" textLength="248" lengthAdjust="spacingAndGlyphs" fill="url(#gt)" >Win</text><text x="252" y="280" font-size="24" font-weight="600" textLength="414" lengthAdjust="spacingAndGlyphs" fill="#17181d" style="letter-spacing:2px">Study Smart • Score High</text><rect x="105" y="273" width="125" height="2" rx="0" fill="#666" /><rect x="690" y="273" width="122" height="2" rx="0" fill="#666" /></g><ellipse cx="1190" cy="300" rx="260" ry="150" fill="url(#gl)" transform="rotate(0 1190 300)"/><ellipse cx="1170" cy="335" rx="285" ry="68" fill="none" stroke="url(#gold)" stroke-width="4" opacity="1" transform="rotate(-6 1170 335)"/><ellipse cx="1170" cy="335" rx="250" ry="90" fill="none" stroke="url(#gold)" stroke-width="4" opacity="0.5" transform="rotate(-6 1170 335)"/><path d="M945 378Q1060 385 1185 412Q1290 375 1400 385L1402 392Q1290 388 1185 425Q1070 392 945 387Z" fill="url(#bk)" stroke="url(#gold)" stroke-width="4"/><path d="M960 376Q1060 285 1185 398.0Q1275 280 1385 372Q1280 345 1185 403.0Q1080 350 960 376Z" fill="#fffdf6" stroke="#c9ad6c" stroke-width="1.5"/><path d="M967 369Q1067 278 1185 393.8Q1268 273 1378 365Q1280 338 1185 400.2Q1080 343 967 369Z" fill="#fffdf6" stroke="#c9ad6c" stroke-width="1.5"/><path d="M974 362Q1074 271 1185 389.6Q1261 266 1371 358Q1280 331 1185 397.4Q1080 336 974 362Z" fill="#fffdf6" stroke="#c9ad6c" stroke-width="1.5"/><path d="M981 355Q1081 264 1185 385.4Q1254 259 1364 351Q1280 324 1185 394.6Q1080 329 981 355Z" fill="#fffdf6" stroke="#c9ad6c" stroke-width="1.5"/><path d="M988 348Q1088 257 1185 381.2Q1247 252 1357 344Q1280 317 1185 391.8Q1080 322 988 348Z" fill="#fffdf6" stroke="#c9ad6c" stroke-width="1.5"/><ellipse cx="1185" cy="330" rx="70" ry="90" fill="url(#gl)" transform="rotate(0 1185 330)"/><path d="M1143 190V245Q1220 290 1302 245V190Z" fill="url(#bk)" stroke="url(#gold)" stroke-width="3"/><path d="M1078 165L1232 125L1385 188L1225 223Z" fill="url(#bk)" stroke="url(#gold)" stroke-width="3" filter="url(#sh)"/><path d="M1232 170Q1340 170 1345 235" fill="none" stroke="#e5ac2c" stroke-width="5" stroke-linecap="round"/><path d="M1338 232h15l7 62q-14 8-28 0z" fill="url(#gt)" /><g transform="translate(974 188) rotate(-8)"><rect x="0" y="0" width="55" height="76" rx="6" fill="#fff" filter="url(#sh)"/><rect x="9" y="12" width="18.333333333333332" height="4" rx="2" fill="#333" /><rect x="9" y="23" width="33" height="4" rx="2" fill="#333" /><rect x="9" y="34" width="33" height="4" rx="2" fill="#333" /><rect x="9" y="45" width="33" height="4" rx="2" fill="#333" /><rect x="9" y="56" width="33" height="4" rx="2" fill="#333" /></g><g transform="translate(914 281) rotate(-14)"><rect x="0" y="0" width="52" height="62" rx="6" fill="#fff" filter="url(#sh)"/><rect x="9" y="12" width="17.333333333333332" height="4" rx="2" fill="#333" /><rect x="9" y="23" width="30" height="4" rx="2" fill="#333" /><rect x="9" y="34" width="30" height="4" rx="2" fill="#333" /><rect x="9" y="45" width="30" height="4" rx="2" fill="#333" /></g><g transform="translate(1440 229) rotate(14)"><rect x="0" y="0" width="48" height="57" rx="6" fill="#fff" filter="url(#sh)"/><rect x="9" y="12" width="16.0" height="4" rx="2" fill="#333" /><rect x="9" y="23" width="26" height="4" rx="2" fill="#333" /><rect x="9" y="34" width="26" height="4" rx="2" fill="#333" /></g><g transform="translate(1384 283) rotate(12)"><rect x="0" y="0" width="42" height="52" rx="6" fill="#fff" filter="url(#sh)"/><rect x="9" y="12" width="14.0" height="4" rx="2" fill="#333" /><rect x="9" y="23" width="20" height="4" rx="2" fill="#333" /><rect x="9" y="34" width="20" height="4" rx="2" fill="#333" /></g><g transform="rotate(-12 1545 365)"><rect x="1455" y="322" width="180" height="84" rx="14" fill="url(#bk)" stroke="url(#gold)" stroke-width="4" filter="url(#sh)"/><g transform="translate(1470 343) scale(1.15)" fill="#ffc928" ><path d="M16 0L2 24h10L8 44l20-28H17L24 0z"/></g><text x="1516" y="355" font-size="25" font-weight="700" textLength="88" lengthAdjust="spacingAndGlyphs" fill="#fff" >Instant</text><text x="1512" y="386" font-size="25" font-weight="700" textLength="111" lengthAdjust="spacingAndGlyphs" fill="#fff" >Download</text></g><rect x="143" y="509" width="1388" height="242" rx="30" fill="#fefefeee" stroke="url(#gold)" stroke-width="3" filter="url(#sh)"/><path d="M630 513L655 490H1018L1043 513L1018 538H655Z" fill="url(#bk)" stroke="url(#gold)" stroke-width="3"/><g transform="translate(681 499) scale(1)" fill="#141519" ><path d="M8 0h20l8 10-18 20L0 10zM0 10h36M8 0l4 10 6-10 6 10 4-10M12 10l6 20 6-20" fill="none" stroke="#ffd34d" stroke-width="3"/></g><text x="737" y="523" font-size="28" font-weight="700" textLength="249" lengthAdjust="spacingAndGlyphs" fill="#fff" >Select Your Details</text><ellipse cx="836" cy="540" rx="200" ry="7" fill="url(#gl)" transform="rotate(0 836 540)"/><rect x="175" y="553" width="426" height="79" rx="18" fill="#fff" stroke="#e4e4ea" stroke-width="2" filter="url(#sh)"/><g transform="translate(199 573) scale(0.95)" fill="#141519" ><path d="M26 0L52 11 26 22 0 11zM11 19v12q15 12 30 0V19l-15 7zM47 14v18h3V13z"/></g><text x="272" y="587" font-size="21" font-weight="700" textLength="50" lengthAdjust="spacingAndGlyphs" fill="#111216" >Class</text><text x="271" y="615" font-size="21" font-weight="400" textLength="108" lengthAdjust="spacingAndGlyphs" fill="#2b2c33" >Select Class</text><path d="M557 589l9 9 9-9" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><rect x="622" y="553" width="426" height="79" rx="18" fill="#fff" stroke="#e4e4ea" stroke-width="2" filter="url(#sh)"/><g transform="translate(646 573) scale(1.05)" fill="#141519" ><path d="M1 4Q11 0 17 7V31Q11 25 1 27ZM35 4Q25 0 19 7V31Q25 25 35 27Z"/></g><text x="719" y="587" font-size="21" font-weight="700" textLength="69" lengthAdjust="spacingAndGlyphs" fill="#111216" >Subject</text><text x="718" y="615" font-size="21" font-weight="400" textLength="122" lengthAdjust="spacingAndGlyphs" fill="#2b2c33" >Select Subject</text><path d="M1004 589l9 9 9-9" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><rect x="1071" y="553" width="426" height="79" rx="18" fill="#fff" stroke="#e4e4ea" stroke-width="2" filter="url(#sh)"/><g transform="translate(1095 573) scale(1.05)" fill="#141519" ><path d="M21 0l21 10-21 10L0 10zM5 18l16 8 16-8 5 3-21 10L0 21zM5 29l16 8 16-8 5 3-21 10L0 32z"/></g><text x="1168" y="587" font-size="21" font-weight="700" textLength="77" lengthAdjust="spacingAndGlyphs" fill="#111216" >Chapter</text><text x="1167" y="615" font-size="21" font-weight="400" textLength="124" lengthAdjust="spacingAndGlyphs" fill="#2b2c33" >Select Chapter</text><path d="M1453 589l9 9 9-9" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><path d="M433 682l13 14-13 14" fill="none" stroke="#e5ac2c" stroke-width="5" stroke-linecap="round"/><path d="M1240 682l-13 14 13 14" fill="none" stroke="#e5ac2c" stroke-width="5" stroke-linecap="round"/><path d="M452 682l13 14-13 14" fill="none" stroke="#e5ac2c" stroke-width="5" stroke-linecap="round"/><path d="M1221 682l-13 14 13 14" fill="none" stroke="#e5ac2c" stroke-width="5" stroke-linecap="round"/><path d="M471 682l13 14-13 14" fill="none" stroke="#e5ac2c" stroke-width="5" stroke-linecap="round"/><path d="M1202 682l-13 14 13 14" fill="none" stroke="#e5ac2c" stroke-width="5" stroke-linecap="round"/></svg><button class="tab" aria-label="Home" style="left:36.124%;top:3.294%;width:8.553%;height:5.632%"></button><button class="tab" aria-label="Science" style="left:46.172%;top:3.294%;width:8.254%;height:5.632%"></button><button class="tab" aria-label="Doctor" style="left:56.220%;top:3.294%;width:7.656%;height:5.632%"></button><button class="tab" aria-label="About" style="left:65.789%;top:3.294%;width:7.656%;height:5.632%"></button><button id="bell" aria-label="Notifications" style="left:78.230%;top:3.401%;width:3.589%;height:5.739%"></button><button id="dl" aria-label="Download" style="left:83.911%;top:3.082%;width:12.141%;height:5.632%"><span class="dl-tag"><i>⬇</i><b>Download</b></span></button><button id="get" aria-label="GET PREMIUM NOTES" style="left:33.134%;top:69.819%;width:33.792%;height:8.608%">
+<main id="stage"><svg viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true"><path d="M75 62L122 14Q132 6 160 6H1605Q1630 8 1640 30L1660 62L1625 100Q1615 108 1590 108H190Q140 120 118 100Z" fill="url(#wh)" filter="url(#sh)"/><path d="M545 106C610 60 575 10 650 10H1290C1235 30 1270 106 1180 106Z" fill="#fcfcfe" filter="url(#sh)"/><rect x="1280" y="14" width="336" height="86" rx="42" fill="url(#wh)" filter="url(#sh)"/><path d="M120 29H151L166 65L182 44L167 42L158 29H231L221 49L209 53L185 97H174L166 77L158 97H146ZM139 39L156 76L164 64L150 39Z" fill="#111215" fill-rule="evenodd"/><path d="M132 41H214" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="258" y="28" width="2" height="64" rx="0" fill="#888993" /><text x="290" y="76" font-size="42" font-weight="800" textLength="212" lengthAdjust="spacingAndGlyphs" fill="#16161c" >DarkWin</text><rect class="navhl" x="604" y="31" width="143" height="53" rx="26" fill="#fff" filter="url(#sh)"/><path class="navhl" d="M620 84H730" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/><ellipse class="navhl" cx="668" cy="98" rx="80" ry="7" fill="url(#gl)" transform="rotate(0 668 98)"/><g transform="translate(630 43) scale(1)" fill="#141519" ><path d="M0 14L14 0l14 14h-4v13h-7V18h-6v9H4V14z"/></g><text x="667" y="65" font-size="21" font-weight="700" textLength="54" lengthAdjust="spacingAndGlyphs" fill="#111216" >Home</text><g transform="translate(786 43) scale(1)" fill="#141519" ><path d="M7 1h12M9 1v9L2 24q-2 4 3 3h16q5 1 3-3L17 10V1" fill="none" stroke="#141519" stroke-width="3"/><path d="M6 19h14l4 7H2z"/></g><text x="822" y="65" font-size="21" font-weight="700" textLength="71" lengthAdjust="spacingAndGlyphs" fill="#111216" >Science</text><g transform="translate(955 43) scale(1)" fill="#141519" ><path d="M3 2v8a7 7 0 0014 0V2M10 17v3a7 7 0 0014 0v-4" fill="none" stroke="#141519" stroke-width="3"/><circle cx="24" cy="13" r="4"/></g><text x="990" y="65" font-size="21" font-weight="700" textLength="63" lengthAdjust="spacingAndGlyphs" fill="#111216" >Doctor</text><g transform="translate(1116 43) scale(1)" fill="#141519" ><circle cx="14" cy="14" r="14"/><path d="M14 12v10M14 6v3" stroke="#fff" stroke-width="4"/></g><text x="1156" y="65" font-size="21" font-weight="700" textLength="57" lengthAdjust="spacingAndGlyphs" fill="#111216" >About</text><rect x="754" y="40" width="2" height="34" rx="0" fill="#999aa3" /><rect x="924" y="40" width="2" height="34" rx="0" fill="#999aa3" /><rect x="1084" y="40" width="2" height="34" rx="0" fill="#999aa3" /><rect x="1377" y="34" width="2" height="45" rx="0" fill="#999aa3" /><g transform="translate(1319 40) scale(1)" fill="#141519" ><path d="M16 1q3 0 3 3c6 2 8 6 8 12 0 6 2 8 4 10v2H1v-2c2-2 4-4 4-10 0-6 2-10 8-12q0-3 3-3zm-4 29h8q-4 7-8 0z"/></g><circle id="ndot" cx="1354" cy="43" r="10" fill="#d91e28"/><text id="nnum" x="1354" text-anchor="middle" y="48" font-size="12" font-weight="700" fill="#fff" ></text><rect x="1403" y="29" width="203" height="53" rx="26" fill="url(#bk)" stroke="url(#gold)" stroke-width="4"/><g transform="translate(1431 40) scale(0.95)" fill="#fff" ><path d="M13 2h6v12h6l-9 10-9-10h6zM2 21h7l4 5h6l4-5h7v10H2z"/></g><text x="1471" y="63" font-size="22" font-weight="600" textLength="108" lengthAdjust="spacingAndGlyphs" fill="#fff" >Download</text><ellipse cx="1505" cy="83" rx="80" ry="7" fill="url(#gl)" transform="rotate(0 1505 83)"/><g transform="translate(0 100)"><text x="201" y="240" font-size="104" font-weight="800" textLength="268" lengthAdjust="spacingAndGlyphs" fill="#0b0b0e" >Dark</text><text x="470" y="240" font-size="104" font-weight="800" textLength="248" lengthAdjust="spacingAndGlyphs" fill="url(#gt)" >Win</text><text x="252" y="280" font-size="24" font-weight="600" textLength="414" lengthAdjust="spacingAndGlyphs" fill="#17181d" id="heroSub" style="letter-spacing:2px">Study Smart • Score High</text><rect x="105" y="273" width="125" height="2" rx="0" fill="#666" /><rect x="690" y="273" width="122" height="2" rx="0" fill="#666" /></g><g id="artMain"><ellipse cx="1190" cy="300" rx="260" ry="150" fill="url(#gl)" transform="rotate(0 1190 300)"/><ellipse cx="1170" cy="335" rx="285" ry="68" fill="none" stroke="url(#gold)" stroke-width="4" opacity="1" transform="rotate(-6 1170 335)"/><ellipse cx="1170" cy="335" rx="250" ry="90" fill="none" stroke="url(#gold)" stroke-width="4" opacity="0.5" transform="rotate(-6 1170 335)"/><path d="M945 378Q1060 385 1185 412Q1290 375 1400 385L1402 392Q1290 388 1185 425Q1070 392 945 387Z" fill="url(#bk)" stroke="url(#gold)" stroke-width="4"/><path d="M960 376Q1060 285 1185 398.0Q1275 280 1385 372Q1280 345 1185 403.0Q1080 350 960 376Z" fill="#fffdf6" stroke="#c9ad6c" stroke-width="1.5"/><path d="M967 369Q1067 278 1185 393.8Q1268 273 1378 365Q1280 338 1185 400.2Q1080 343 967 369Z" fill="#fffdf6" stroke="#c9ad6c" stroke-width="1.5"/><path d="M974 362Q1074 271 1185 389.6Q1261 266 1371 358Q1280 331 1185 397.4Q1080 336 974 362Z" fill="#fffdf6" stroke="#c9ad6c" stroke-width="1.5"/><path d="M981 355Q1081 264 1185 385.4Q1254 259 1364 351Q1280 324 1185 394.6Q1080 329 981 355Z" fill="#fffdf6" stroke="#c9ad6c" stroke-width="1.5"/><path d="M988 348Q1088 257 1185 381.2Q1247 252 1357 344Q1280 317 1185 391.8Q1080 322 988 348Z" fill="#fffdf6" stroke="#c9ad6c" stroke-width="1.5"/><ellipse cx="1185" cy="330" rx="70" ry="90" fill="url(#gl)" transform="rotate(0 1185 330)"/><path d="M1143 190V245Q1220 290 1302 245V190Z" fill="url(#bk)" stroke="url(#gold)" stroke-width="3"/><path d="M1078 165L1232 125L1385 188L1225 223Z" fill="url(#bk)" stroke="url(#gold)" stroke-width="3" filter="url(#sh)"/><path d="M1232 170Q1340 170 1345 235" fill="none" stroke="#e5ac2c" stroke-width="5" stroke-linecap="round"/><path d="M1338 232h15l7 62q-14 8-28 0z" fill="url(#gt)" /><g transform="translate(974 188) rotate(-8)"><rect x="0" y="0" width="55" height="76" rx="6" fill="#fff" filter="url(#sh)"/><rect x="9" y="12" width="18.333333333333332" height="4" rx="2" fill="#333" /><rect x="9" y="23" width="33" height="4" rx="2" fill="#333" /><rect x="9" y="34" width="33" height="4" rx="2" fill="#333" /><rect x="9" y="45" width="33" height="4" rx="2" fill="#333" /><rect x="9" y="56" width="33" height="4" rx="2" fill="#333" /></g><g transform="translate(914 281) rotate(-14)"><rect x="0" y="0" width="52" height="62" rx="6" fill="#fff" filter="url(#sh)"/><rect x="9" y="12" width="17.333333333333332" height="4" rx="2" fill="#333" /><rect x="9" y="23" width="30" height="4" rx="2" fill="#333" /><rect x="9" y="34" width="30" height="4" rx="2" fill="#333" /><rect x="9" y="45" width="30" height="4" rx="2" fill="#333" /></g><g transform="translate(1440 229) rotate(14)"><rect x="0" y="0" width="48" height="57" rx="6" fill="#fff" filter="url(#sh)"/><rect x="9" y="12" width="16.0" height="4" rx="2" fill="#333" /><rect x="9" y="23" width="26" height="4" rx="2" fill="#333" /><rect x="9" y="34" width="26" height="4" rx="2" fill="#333" /></g><g transform="translate(1384 283) rotate(12)"><rect x="0" y="0" width="42" height="52" rx="6" fill="#fff" filter="url(#sh)"/><rect x="9" y="12" width="14.0" height="4" rx="2" fill="#333" /><rect x="9" y="23" width="20" height="4" rx="2" fill="#333" /><rect x="9" y="34" width="20" height="4" rx="2" fill="#333" /></g><g transform="rotate(-12 1545 365)"><rect x="1455" y="322" width="180" height="84" rx="14" fill="url(#bk)" stroke="url(#gold)" stroke-width="4" filter="url(#sh)"/><g transform="translate(1470 343) scale(1.15)" fill="#ffc928" ><path d="M16 0L2 24h10L8 44l20-28H17L24 0z"/></g><text x="1516" y="355" font-size="25" font-weight="700" textLength="88" lengthAdjust="spacingAndGlyphs" fill="#fff" >Instant</text><text x="1512" y="386" font-size="25" font-weight="700" textLength="111" lengthAdjust="spacingAndGlyphs" fill="#fff" >Download</text></g></g><g id="artSci" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="1190" cy="305" r="175" fill="#d9f6f2"/>
+<rect x="1158" y="190" width="64" height="200" rx="14" fill="#0f9d91"/><rect x="1090" y="258" width="200" height="64" rx="14" fill="#0f9d91"/>
+<path d="M985 180v70a55 55 0 00110 0v-70M1040 305v35c0 90 190 100 190 20" stroke="#153f4a" stroke-width="13"/>
+<circle cx="1240" cy="345" r="28" fill="#fff" stroke="#153f4a" stroke-width="11"/>
+<g transform="translate(1415 260)" stroke="#0b7a86" stroke-width="5"><ellipse rx="85" ry="32"/><ellipse rx="85" ry="32" transform="rotate(60)"/><ellipse rx="85" ry="32" transform="rotate(120)"/><circle r="14" fill="#e0525f" stroke="none"/></g>
+<path d="M1520 150c70 40-70 80 0 120s-70 80 0 120M1580 150c-70 40 70 80 0 120s70 80 0 120M1530 170h40M1530 260h40M1530 290h40M1530 380h40" stroke="#0f9d91" stroke-width="7"/>
+<path d="M900 300h34M917 300v55l-40 75q-6 18 14 18h52q20 0 14-18l-40-75" stroke="#153f4a" stroke-width="7"/><path d="M890 418h54l12 25h-78z" fill="#e0525f"/>
+</g><g id="boxArt"><rect x="143" y="509" width="1388" height="242" rx="30" fill="#fefefeee" stroke="url(#gold)" stroke-width="3" filter="url(#sh)"/><path d="M630 513L655 490H1018L1043 513L1018 538H655Z" fill="url(#bk)" stroke="url(#gold)" stroke-width="3"/><g transform="translate(681 499) scale(1)" fill="#141519" ><path d="M8 0h20l8 10-18 20L0 10zM0 10h36M8 0l4 10 6-10 6 10 4-10M12 10l6 20 6-20" fill="none" stroke="#ffd34d" stroke-width="3"/></g><text x="737" y="523" font-size="28" font-weight="700" textLength="249" lengthAdjust="spacingAndGlyphs" fill="#fff" >Select Your Details</text><ellipse cx="836" cy="540" rx="200" ry="7" fill="url(#gl)" transform="rotate(0 836 540)"/><rect x="175" y="553" width="426" height="79" rx="18" fill="#fff" stroke="#e4e4ea" stroke-width="2" filter="url(#sh)"/><g transform="translate(199 573) scale(0.95)" fill="#141519" ><path d="M26 0L52 11 26 22 0 11zM11 19v12q15 12 30 0V19l-15 7zM47 14v18h3V13z"/></g><text x="272" y="587" font-size="21" font-weight="700" textLength="50" lengthAdjust="spacingAndGlyphs" fill="#111216" >Class</text><text x="271" y="615" font-size="21" font-weight="400" textLength="108" lengthAdjust="spacingAndGlyphs" fill="#2b2c33" >Select Class</text><path d="M557 589l9 9 9-9" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><rect x="622" y="553" width="426" height="79" rx="18" fill="#fff" stroke="#e4e4ea" stroke-width="2" filter="url(#sh)"/><g transform="translate(646 573) scale(1.05)" fill="#141519" ><path d="M1 4Q11 0 17 7V31Q11 25 1 27ZM35 4Q25 0 19 7V31Q25 25 35 27Z"/></g><text x="719" y="587" font-size="21" font-weight="700" textLength="69" lengthAdjust="spacingAndGlyphs" fill="#111216" >Subject</text><text x="718" y="615" font-size="21" font-weight="400" textLength="122" lengthAdjust="spacingAndGlyphs" fill="#2b2c33" >Select Subject</text><path d="M1004 589l9 9 9-9" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><rect x="1071" y="553" width="426" height="79" rx="18" fill="#fff" stroke="#e4e4ea" stroke-width="2" filter="url(#sh)"/><g transform="translate(1095 573) scale(1.05)" fill="#141519" ><path d="M21 0l21 10-21 10L0 10zM5 18l16 8 16-8 5 3-21 10L0 21zM5 29l16 8 16-8 5 3-21 10L0 32z"/></g><text x="1168" y="587" font-size="21" font-weight="700" textLength="77" lengthAdjust="spacingAndGlyphs" fill="#111216" >Chapter</text><text x="1167" y="615" font-size="21" font-weight="400" textLength="124" lengthAdjust="spacingAndGlyphs" fill="#2b2c33" >Select Chapter</text><path d="M1453 589l9 9 9-9" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><path d="M433 682l13 14-13 14" fill="none" stroke="#e5ac2c" stroke-width="5" stroke-linecap="round"/><path d="M1240 682l-13 14 13 14" fill="none" stroke="#e5ac2c" stroke-width="5" stroke-linecap="round"/><path d="M452 682l13 14-13 14" fill="none" stroke="#e5ac2c" stroke-width="5" stroke-linecap="round"/><path d="M1221 682l-13 14 13 14" fill="none" stroke="#e5ac2c" stroke-width="5" stroke-linecap="round"/><path d="M471 682l13 14-13 14" fill="none" stroke="#e5ac2c" stroke-width="5" stroke-linecap="round"/><path d="M1202 682l-13 14 13 14" fill="none" stroke="#e5ac2c" stroke-width="5" stroke-linecap="round"/></g></svg><button class="tab" aria-label="Home" style="left:36.124%;top:3.294%;width:8.553%;height:5.632%"></button><button class="tab" aria-label="Science" style="left:46.172%;top:3.294%;width:8.254%;height:5.632%"></button><button class="tab" aria-label="Doctor" style="left:56.220%;top:3.294%;width:7.656%;height:5.632%"></button><button class="tab" aria-label="About" style="left:65.789%;top:3.294%;width:7.656%;height:5.632%"></button><button id="bell" aria-label="Notifications" style="left:78.230%;top:3.401%;width:3.589%;height:5.739%"></button><button id="dl" aria-label="Download" style="left:83.911%;top:3.082%;width:12.141%;height:5.632%"><span class="dl-tag"><i>⬇</i><b>Download</b></span></button><button id="get" aria-label="GET PREMIUM NOTES" style="left:33.134%;top:69.819%;width:33.792%;height:8.608%">
  <span class="premium-get-label">GET PREMIUM NOTES</span>
 </button><div class="row" id="cls" style="left:10.467%;top:58.767%;width:25.478%;height:8.395%"></div><div class="row" id="sub" style="left:37.201%;top:58.767%;width:25.478%;height:8.395%"></div><div class="row" id="chp" style="left:64.055%;top:58.767%;width:25.478%;height:8.395%"></div><div class="m brand" aria-hidden="true">Dark<span>Win</span></div><div class="m hero"><p class="sub">Study Smart • Score High</p></div><h2 class="m seltitle">Select Your Details</h2></main>
 <div id="below">
 <section id="lib" aria-label="Notes Library">
- <div class="lib-head"><h2>Notes Library</h2><div class="legend"><span class="tag t-av">Available</span><span class="tag t-soon">Coming Soon</span><span class="tag t-na">Not Available</span><span class="tag t-free">Free</span></div></div>
+ <div class="lib-head"><h2>Notes Library</h2><div class="legend"><span class="tag t-av">Available</span><span class="tag t-na">Not Available</span><span class="tag t-free">Free</span></div></div>
  <div class="ctabs" id="ctabs" role="tablist" aria-label="Class"></div>
  <div class="stabs" id="stabs" role="tablist" aria-label="Subject"></div>
  <div class="cards" id="cards"></div>
 </section>
+<section id="page"></section>
 <div class="feat"><div class="fi"><i>⚡</i><div><b>Instant Access</b><small>Get notes in seconds</small></div></div><div class="fi"><i>💎</i><div><b>Premium Quality</b><small>Exam-Oriented Content</small></div></div><div class="fi"><i>🎯</i><div><b>100% Accurate</b><small>Trusted by Students</small></div></div><div class="fi"><i>📱</i><div><b>Any Device</b><small>Study Anytime, Anywhere</small></div></div></div>
 </div>
 <div id="viewer" hidden role="dialog" aria-modal="true" aria-label="Notes preview">
@@ -703,10 +767,34 @@ const D={
 "10":{Maths:"Real Numbers|Polynomials|Pair of Linear Equations in Two Variables|Quadratic Equations|Arithmetic Progressions|Triangles|Coordinate Geometry|Introduction to Trigonometry|Some Applications of Trigonometry|Circles|Areas Related to Circles|Surface Areas and Volumes|Statistics|Probability",Science:"Chemical Reactions and Equations|Acids, Bases and Salts|Metals and Non-metals|Carbon and its Compounds|Life Processes|Control and Coordination|How do Organisms Reproduce?|Heredity|Light: Reflection and Refraction|The Human Eye and the Colourful World|Electricity|Magnetic Effects of Electric Current|Our Environment",History:"The Rise of Nationalism in Europe|Nationalism in India|The Making of a Global World|The Age of Industrialisation|Print Culture and the Modern World",Geography:"Resources and Development|Forest and Wildlife Resources|Water Resources|Agriculture|Minerals and Energy Resources|Manufacturing Industries|Lifelines of National Economy","Political Science":"Power-sharing|Federalism|Gender, Religion and Caste|Political Parties|Outcomes of Democracy",Economics:"Development|Sectors of the Indian Economy|Money and Credit|Globalisation and the Indian Economy|Consumer Rights"},
 "11":{Physics:"Units and Measurements|Motion in a Straight Line|Motion in a Plane|Laws of Motion|Work, Energy and Power|System of Particles and Rotational Motion|Gravitation|Mechanical Properties of Solids|Mechanical Properties of Fluids|Thermal Properties of Matter|Thermodynamics|Kinetic Theory|Oscillations|Waves",Chemistry:"Some Basic Concepts of Chemistry|Structure of Atom|Classification of Elements and Periodicity|Chemical Bonding and Molecular Structure|Thermodynamics|Equilibrium|Redox Reactions|Organic Chemistry: Basic Principles and Techniques|Hydrocarbons",Maths:"Sets|Relations and Functions|Trigonometric Functions|Complex Numbers and Quadratic Equations|Linear Inequalities|Permutations and Combinations|Binomial Theorem|Sequences and Series|Straight Lines|Conic Sections|Introduction to Three Dimensional Geometry|Limits and Derivatives|Statistics|Probability",Biology:"The Living World|Biological Classification|Plant Kingdom|Animal Kingdom|Morphology of Flowering Plants|Anatomy of Flowering Plants|Structural Organisation in Animals|Cell: The Unit of Life|Biomolecules|Cell Cycle and Cell Division|Photosynthesis in Higher Plants|Respiration in Plants|Plant Growth and Development|Breathing and Exchange of Gases|Body Fluids and Circulation|Excretory Products and their Elimination|Locomotion and Movement|Neural Control and Coordination|Chemical Coordination and Integration"},
 "12":{Physics:"Electric Charges and Fields|Electrostatic Potential and Capacitance|Current Electricity|Moving Charges and Magnetism|Magnetism and Matter|Electromagnetic Induction|Alternating Current|Electromagnetic Waves|Ray Optics and Optical Instruments|Wave Optics|Dual Nature of Radiation and Matter|Atoms|Nuclei|Semiconductor Electronics",Chemistry:"Solutions|Electrochemistry|Chemical Kinetics|The d- and f-Block Elements|Coordination Compounds|Haloalkanes and Haloarenes|Alcohols, Phenols and Ethers|Aldehydes, Ketones and Carboxylic Acids|Amines|Biomolecules",Maths:"Relations and Functions|Inverse Trigonometric Functions|Matrices|Determinants|Continuity and Differentiability|Application of Derivatives|Integrals|Application of Integrals|Differential Equations|Vector Algebra|Three Dimensional Geometry|Linear Programming|Probability",Biology:"Sexual Reproduction in Flowering Plants|Human Reproduction|Reproductive Health|Principles of Inheritance and Variation|Molecular Basis of Inheritance|Evolution|Human Health and Disease|Microbes in Human Welfare|Biotechnology: Principles and Processes|Biotechnology and its Applications|Organisms and Populations|Ecosystem|Biodiversity and Conservation"}};
+
+/* ===== All subjects ===== */
+const PCB=["Physics","Chemistry","Biology"];
+const ORDER=["Science",...PCB,"Maths","Social Science","History","Geography","Civics","Political Science","Economics","Hindi","Hindi Grammar","English","English Grammar","Sanskrit","Computer Science","Accountancy","Business Studies"];
+/* Science ke chapters ko Physics/Chemistry/Biology me baanta gaya (chapter number 0 se) */
+const SPLIT={"6":[[11,12,13,14],[2,3,4,5,15,16],[0,1,6,7,8,9,10,17]],"7":[[0,2,6,7,10,11],[1,3,4],[5,8,9]],"8":[[0,3,4,5,9,10],[6,7,8],[1,2,11,12]],"9":[[0,3,5,6,9],[4,7,8],[1,2,10,11,12]],"10":[[8,9,10,11],[0,1,2,3],[4,5,6,7,12]]};
+const GENERIC="Complete Notes|Important Questions|Revision Notes";
+const TOPICS={
+ "Hindi":"गद्य खंड|काव्य खंड|पूरक पुस्तक|लेखन कौशल|अपठित गद्यांश",
+ "Hindi Grammar":"भाषा और व्याकरण|वर्ण विचार|संज्ञा|सर्वनाम|विशेषण|क्रिया|काल|वाच्य|कारक|संधि|समास|उपसर्ग और प्रत्यय|अलंकार|मुहावरे और लोकोक्तियाँ|पत्र और निबंध लेखन",
+ "English":"Prose|Poetry|Supplementary Reader|Reading Skills|Writing Skills",
+ "English Grammar":"Nouns|Pronouns|Adjectives|Verbs|Adverbs|Prepositions|Conjunctions|Articles|Tenses|Modals|Active and Passive Voice|Direct and Indirect Speech|Subject-Verb Agreement|Clauses"};
+const STRICT=new Set();
+Object.keys(D).forEach(c=>{
+ const o=D[c], senior=+c>10;
+ if(SPLIT[c]){const a=o.Science.split("|");PCB.forEach((s,i)=>o[s]=SPLIT[c][i].map(k=>a[k]).join("|"))}
+ if(c==="10")o["Social Science"]=[o.History,o.Geography,o["Political Science"],o.Economics].join("|");
+ const want=senior?ORDER.filter(s=>s!=="Science"&&s!=="Social Science"&&s!=="Civics"&&s!=="Sanskrit"):ORDER.filter(s=>s!=="Accountancy"&&s!=="Business Studies");
+ const n={};
+ want.forEach(s=>{if(!o[s])STRICT.add(c+"|"+s);n[s]=o[s]||TOPICS[s]||GENERIC});
+ D[c]=n;
+});
+let mode="";
+const subs=c=>Object.keys(D[c]).filter(s=>mode==="science"?PCB.includes(s):mode==="doctor"?s==="Biology":true);
 /* Optional: kisi chapter ki PDF alag path par ho to yahan likhein: "Class|Subject|Chapter": "path" */
 const PDFS={ /* "10|Science|Life Processes":"pdfs/life-processes.pdf" */ };
 const $=id=>document.getElementById(id), ids=["cls","sub","chp"], names=["Class","Subject","Chapter"], v={cls:"",sub:"",chp:""};
-const list={cls:()=>Object.keys(D), sub:()=>v.cls?Object.keys(D[v.cls]):[], chp:()=>v.sub?D[v.cls][v.sub].split("|"):[]};
+const list={cls:()=>Object.keys(D), sub:()=>v.cls?subs(v.cls):[], chp:()=>v.sub?D[v.cls][v.sub].split("|"):[]};
 const show=x=>x.replace(/^(\d+)$/,"Class $1th");
 const pdfCache=new Map();
 function close(){document.querySelectorAll(".row.open").forEach(r=>{r.classList.remove("open");r.firstElementChild.setAttribute("aria-expanded","false");r.lastElementChild.hidden=true})}
@@ -739,11 +827,13 @@ function toast(msg){
    Ek hi naam ke chapters (jaise "Number Play", "Probability") alag classes me hain, unke liye:
    "6 Maths Number Play.pdf" jaisa naam bhi chalega (class, subject, chapter). */
 const clean=c=>c.replace(/[\\/:*?"<>|]+/g,"").replace(/\s+/g," ").trim();
-function candidates(){
- const o=PDFS[[v.cls,v.sub,v.chp].join("|")];
+function candidates(cls=v.cls,sub=v.sub,chp=v.chp){
+ const o=PDFS[[cls,sub,chp].join("|")];
  if(o) return [o];
- const c=clean(v.chp);
- return [...new Set([`${v.cls} ${v.sub} ${c}.pdf`,`${v.chp}.pdf`,`${c}.pdf`])].map(encodeURIComponent);
+ const c=clean(chp), names=[`${cls} ${sub} ${c}.pdf`];
+ if(PCB.includes(sub)&&+cls<=10) names.push(`${cls} Science ${c}.pdf`);
+ if(!STRICT.has(cls+"|"+sub)) names.push(`${chp}.pdf`,`${c}.pdf`);
+ return [...new Set(names)].map(encodeURIComponent);
 }
 function save(url,name){
  const a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
@@ -753,7 +843,7 @@ function loadBytes(url,onProg){
  return new Promise((res,rej)=>{
   const x=new XMLHttpRequest();
   x.open("GET",url);x.responseType="arraybuffer";
-  x.onprogress=e=>{if(e.lengthComputable&&onProg)onProg(e.loaded/e.total)};
+  x.onprogress=e=>{if(onProg&&(x.status===200||x.status===0))onProg(e.lengthComputable&&e.total?e.loaded/e.total:-1,e.loaded)};
   x.onload=()=>{
    const b=x.response, ok=(x.status>=200&&x.status<300)||(x.status===0&&b&&b.byteLength>0);
    if(!ok||!b) return rej(new Error("http"+x.status));
@@ -774,7 +864,8 @@ function pdfCacheKey(){
 function preloadSelection(){
  const key=pdfCacheKey();
  if(!key||pdfCache.has(key)) return;
- const promise=fetchPdf(p=>{if(V.open&&key===pdfCacheKey()){vprog(p);$("vtext").textContent="Loading "+Math.round(p*100)+"%"}}).then(bytes=>{pdfCache.set(key,bytes);return bytes});
+ const start=performance.now();
+ const promise=fetchPdf((p,got)=>{if(key===pdfCacheKey()){V.real=p;V.got=got;V.kbs=got/1024/Math.max(.2,(performance.now()-start)/1000)}}).then(bytes=>{bytes?pdfCache.set(key,bytes):pdfCache.delete(key);return bytes});
  pdfCache.set(key,promise);
  loadPdfjs().catch(()=>{});
 }
@@ -804,7 +895,12 @@ function loadPdfjs(){
 /* ===== Viewer ===== */
 const V={doc:null,bytes:null,name:"",scale:1,open:false,io:null,token:0};
 const vb=$("vbody"), vmsg=$("vmsg");
-function vsay(t,loading=false){$("vtext").textContent=t||"";$("vspinner").hidden=!loading;vmsg.style.display=(t||loading)?"block":"none"}
+function vload(n,info){
+ vmsg.style.display="block";$("vspinner").hidden=false;$("vspinner").dataset.p=n+"%";$("vspinner").style.setProperty("--p",n);
+ if(!$("vtext").querySelector(".dots"))$("vtext").innerHTML='Loading<span class="dots"><i>.</i><i>.</i><i>.</i></span><span class="vbar"><b></b></span><small></small>';
+ $("vtext").querySelector(".vbar b").style.width=n+"%";$("vtext").querySelector("small").textContent=info;vprog(n/100);
+}
+function vsay(t,loading=false){$("vspinner").removeAttribute("data-p");$("vtext").textContent=t||"";$("vspinner").hidden=!loading;vmsg.style.display=(t||loading)?"block":"none"}
 function vprog(p){$("vprog").style.width=Math.round(p*100)+"%"}
 async function layoutPages(){
  const doc=V.doc, tk=++V.token; if(!doc) return;
@@ -871,15 +967,25 @@ async function openViewer(){
  try{localStorage.setItem("dw_sel",JSON.stringify(v))}catch(e){}
  V.name=v.chp.replace(/[\\/:*?"<>|\s]+/g,"_").slice(0,80)+".pdf"; V.scale=1; V.doc=null; V.bytes=null;
  $("vtitle").textContent=v.chp; $("vpg").textContent="–"; vprog(0);
- vb.replaceChildren(vmsg); vsay("Notes load ho rahe hain…",true);
+ vb.replaceChildren(vmsg); vload(0,"Connect ho raha hai");
  $("viewer").hidden=false; document.body.style.overflow="hidden";
  if(!V.open){history.pushState({dwv:1},"");V.open=true}
  const my=++V.token;
- const key=pdfCacheKey();
+ V.real=0;V.got=0;V.kbs=0; let pct=0, finished=false, bytes=null;
  preloadSelection();
- const bytes=await pdfCache.get(key);
+ Promise.resolve(pdfCache.get(pdfCacheKey())).then(x=>{bytes=x;finished=true});
+ /* Percentage asli download se chalta hai: internet tez to loading tez */
+ await new Promise(done=>{(function step(){
+  if(my!==V.token||!V.open||(finished&&!bytes))return done();
+  const known=V.real>=0, goal=finished?100:known?Math.min(99,V.real*100):Math.min(95,pct+.3);
+  pct=Math.min(goal,pct+Math.max(finished?8:.5,(goal-pct)*.25));
+  if(pct<0)pct=0;
+  vload(Math.floor(pct),finished?"":V.got?(V.got/1048576).toFixed(1)+" MB  |  "+Math.round(V.kbs)+" KB/s":"Connect ho raha hai");
+  if(pct>=100)return setTimeout(done,120);
+  requestAnimationFrame(step);
+ })()});
  if(my!==V.token||!V.open) return;
- if(!bytes){vprog(0);return vsay("Is chapter ki PDF abhi uplabdh nahi hai.\nJald hi add hogi.")}
+ if(!bytes){vprog(0);return vsay("Not Available\nIs chapter ka data abhi upload nahi hua hai.")}
  V.bytes=bytes; vprog(1);
  try{
   const L=await loadPdfjs();
@@ -937,43 +1043,38 @@ try{const s=JSON.parse(localStorage.getItem("dw_sel")||"null");
 
 /* ===== Notes Library (class-wise / subject-wise / chapter cards with tags) ===== */
 /* Status: Class 6 Science = available. Baaki ko badalne ke liye STATUS me likhein: "10|Maths":"available" / "soon" / "na" */
-const STATUS={};
-const TXT={available:"Available",soon:"Coming Soon",na:"Not Available"};
-const lib={c:"6",s:"Science"};
-function stat(c,s){const k=c+"|"+s;if(STATUS[k])return STATUS[k];if(c==="6"&&s==="Science")return"available";return +c<=7?"soon":"na"}
+const TXT={available:"Available",na:"Not Available",check:"Tap to check"};
+const lib={c:"6",s:"Science"}, seen=new Map();
 function mk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+async function probe(c,s,n){
+ const k=[c,s,n].join("|");
+ if(seen.has(k))return seen.get(k);
+ let r="na";
+ for(const u of candidates(c,s,n)){
+  try{const x=await fetch(u,{method:"HEAD"});if(x.ok&&!/html/.test(x.headers.get("content-type")||"")){r="available";break}}
+  catch(e){return "check"}
+ }
+ seen.set(k,r);return r;
+}
+let draw=0;
 function renderLib(){
- const ct=$("ctabs"),st=$("stabs"),cd=$("cards");
+ const ct=$("ctabs"),st=$("stabs"),cd=$("cards"),my=++draw;
+ if(!subs(lib.c).includes(lib.s))lib.s=subs(lib.c)[0];
  ct.replaceChildren(...Object.keys(D).map(c=>{
-  const b=mk("button","",show(c));b.type="button";b.setAttribute("role","tab");
-  const any=Object.keys(D[c]).some(x=>stat(c,x)==="available");
-  b.prepend(mk("span","dot "+(any?"available":"na")));
-  if(c===lib.c)b.classList.add("on");
-  b.onclick=()=>{lib.c=c;const ks=Object.keys(D[c]);lib.s=ks.find(x=>stat(c,x)==="available")||ks[0];renderLib()};
-  return b}));
- st.replaceChildren(...Object.keys(D[lib.c]).map(sj=>{
-  const b=mk("button","",sj);b.type="button";b.setAttribute("role","tab");
-  b.prepend(mk("span","dot "+stat(lib.c,sj)));
-  if(sj===lib.s)b.classList.add("on");
-  b.onclick=()=>{lib.s=sj;renderLib()};
-  return b}));
- const status=stat(lib.c,lib.s);
- cd.replaceChildren(...D[lib.c][lib.s].split("|").map((name,i)=>{
-  const c=mk("button","card "+status);c.type="button";
-  if(status!=="available")c.setAttribute("aria-disabled","true");
+  const b=mk("button",c===lib.c?"on":"",show(c));b.type="button";b.setAttribute("role","tab");
+  b.onclick=()=>{lib.c=c;renderLib()};return b}));
+ st.replaceChildren(...subs(lib.c).map(sj=>{
+  const b=mk("button",sj===lib.s?"on":"",sj);b.type="button";b.setAttribute("role","tab");
+  b.onclick=()=>{lib.s=sj;renderLib()};return b}));
+ const cls=lib.c,sub=lib.s;
+ cd.replaceChildren(...D[cls][sub].split("|").map((name,i)=>{
+  const c=mk("button","card");c.type="button";
   c.append(mk("span","no",String(i+1).padStart(2,"0")));
-  const body=mk("span","");body.append(mk("span","ct",name));
-  const tg=mk("span","tg");
-  tg.append(mk("span","tag "+({available:"t-av",soon:"t-soon",na:"t-na"}[status]),TXT[status]));
-  if(status==="available"&&i===0)tg.append(mk("span","tag t-free","Free"));
-  tg.append(mk("span","ic",status==="available"?"📄":"🔒"));
-  body.append(tg);c.append(body);
-  c.style.animationDelay=Math.min(i,12)*25+"ms";
-  c.onclick=()=>{
-   if(status==="soon")return toast("Ye notes jald aa rahe hain • Coming Soon");
-   if(status==="na")return toast("Ye notes abhi available nahi hain");
-   v.cls=lib.c;v.sub=lib.s;v.chp=name;paint();preloadSelection();openViewer();
-  };
+  const body=mk("span"),tg=mk("span","tg");body.append(mk("span","ct",name),tg);c.append(body);
+  const set=s=>{c.className="card "+s;tg.replaceChildren(mk("span","tag "+({available:"t-av",na:"t-na",check:"t-soon"}[s]),TXT[s]));
+   if(s==="available"&&i===0)tg.append(mk("span","tag t-free","Free"))};
+  set("check");probe(cls,sub,name).then(s=>{if(my===draw)set(s)});
+  c.onclick=()=>{v.cls=cls;v.sub=sub;v.chp=name;paint();openViewer()};
   return c}));
 }
 renderLib();
@@ -994,8 +1095,118 @@ $("dl").onclick=async()=>{
  try{const r=await fetch(f,{method:"HEAD"}); if(!r.ok||/html/.test(r.headers.get("content-type")||"")) return toast("darkwin.apk abhi uplabdh nahi hai")}catch(e){/* file:// par check block hota hai, seedha download */}
  save(f,f); toast("Download shuru: "+f);
 };
-$("bell").onclick=()=>toast("Abhi koi nayi notification nahi hai");
-document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>toast(t.ariaLabel==="Home"?"Aap Home par hain":t.ariaLabel+" page jald aa raha hai"));
+/* ===== Full pages: Home, Science, Doctor, About, Notifications ===== */
+const PAGES={"":["Study Smart • Score High","Notes Library","DarkWin | Premium Study Notes – No Login, No Registration","Science",""],
+ science:["Physics • Chemistry • Biology","Science Notes Library","DarkWin Science | Class 6 to 12","Physics","sci"],
+ doctor:["NEET Preparation • Biology","NEET Biology Notes","DarkWin Doctor | NEET Biology","Biology","sci doc"],
+ about:["About Our Services","","About DarkWin","","info abt"],
+ notifications:["New Notes Notifications","","DarkWin Notifications","","info ntf"]};
+function go(name){
+ if(name!==mode){history.pushState(null,"",name?"#"+name:location.pathname+location.search);route()}
+ scrollTo(0,0);
+}
+function route(){
+ let next=location.hash.slice(1); if(!PAGES[next])next="";
+ if(next===mode)return;
+ mode=next;
+ const [sub,title,doc,first,cls]=PAGES[mode];
+ document.body.classList.remove("sci","doc","info","abt","ntf");
+ if(cls)document.body.classList.add(...cls.split(" "));
+ $("heroSub").textContent=sub;document.title=doc;
+ v.cls=v.sub=v.chp="";paint();close();
+ if(first){$("lib").querySelector("h2").textContent=title;lib.s=first;renderLib()}
+ else renderPage();
+ scrollTo(0,0);
+}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>go(t.ariaLabel==="Home"?"":t.ariaLabel.toLowerCase()));
+addEventListener("popstate",route);addEventListener("hashchange",route);
+
+/* ===== Notifications (bina database): PDF files check karke ===== */
+const NKEY="dw_notes";
+let notes={},scanning=false;
+try{notes=JSON.parse(localStorage.getItem(NKEY))||{}}catch(e){}
+function keep(){try{localStorage.setItem(NKEY,JSON.stringify(notes))}catch(e){}badge()}
+function badge(){
+ const n=new Set(Object.values(notes).filter(x=>!x.read).map(x=>x.u)).size;
+ $("nnum").textContent=n>9?"9+":n||"";$("ndot").style.display=n?"":"none";
+}
+async function scan(force){
+ if(scanning||location.protocol==="file:")return;
+ try{if(!force&&Date.now()-(+localStorage.getItem("dw_scan")||0)<6*3600e3)return}catch(e){}
+ scanning=true;
+ const jobs=[],got=new Map();
+ Object.keys(D).forEach(c=>Object.keys(D[c]).filter(s=>!(s==="Science"&&SPLIT[c])).forEach(s=>D[c][s].split("|").forEach(n=>jobs.push({c,s,n}))));
+ const head=u=>{if(!got.has(u))got.set(u,fetch(u,{method:"HEAD",cache:"no-store"}).then(r=>{
+  if(r.ok&&!/html/.test(r.headers.get("content-type")||""))return{ok:true,m:r.headers.get("last-modified")||""};
+  if(r.status===404||r.ok)return{ok:false};
+  throw new Error("server")}));return got.get(u)};
+ let next=0,failed=false;
+ async function work(){
+  while(next<jobs.length&&!failed){
+   const j=jobs[next++],k=[j.c,j.s,j.n].join("|");
+   try{
+    let f=null;
+    for(const u of candidates(j.c,j.s,j.n)){const r=await head(u);if(r.ok){f={u,m:r.m};break}}
+    const old=notes[k];
+    if(!f){delete notes[k];continue}
+    if(!old||old.m!==f.m){notes[k]={...j,u:f.u,m:f.m,t:Date.now(),read:false,up:!!old};seen.delete(k);pdfCache.delete(k)}
+   }catch(e){failed=true}
+  }
+ }
+ await Promise.all([1,2,3,4,5,6].map(work));
+ scanning=false;
+ if(!failed)try{localStorage.setItem("dw_scan",Date.now())}catch(e){}
+ keep();renderLib();
+ if(mode==="notifications")renderPage();
+}
+function renderPage(){
+ const d=$("page"),grid=mk("div","grid");
+ const box=(t,s,fn,cls)=>{const b=mk(fn?"button":"div",fn?cls:"box");b.append(mk("b","",t),mk("small","",s));if(fn)b.onclick=fn;grid.append(b)};
+ if(mode==="about"){
+  d.replaceChildren(mk("h2","","Hamari Services"),grid);
+  box("Class 6 se 12 tak Notes","Har class ke subject aur chapter ke hisab se study notes.");
+  box("Science Page","Physics, Chemistry aur Biology ek hi jagah.");
+  box("Doctor Page","NEET ki taiyari ke liye Class 6 se 12 tak Biology.");
+  box("Online Preview aur Download","Upload kiye gaye notes page par hi padhein ya PDF download karein.");
+  box("Notifications","Naye chapter upload hone par jankari.");
+  box("No Login","Login ya registration ki zaroorat nahi.");
+  return;
+ }
+ d.replaceChildren(mk("h2","","Notifications"),grid);
+ const all=[...new Map(Object.values(notes).map(n=>[n.u,n])).values()].sort((a,b)=>b.t-a.t);
+ const read=u=>{Object.values(notes).forEach(y=>{if(!u||y.u===u)y.read=true});keep()};
+ if(location.protocol==="file:")box("Check nahi ho sakta","Page ko website ya server par chalayein.");
+ else if(scanning)box("Check ho raha hai…","Naye chapters dhoondhe ja rahe hain.");
+ else if(!all.length)box("Koi notification nahi","Abhi koi notes upload nahi hue hain.");
+ all.forEach(n=>box((n.up?"Updated: ":"New: ")+n.n,show(n.c)+", "+n.s+", "+new Date(n.t).toLocaleDateString("en-IN"),()=>{read(n.u);renderPage();v.cls=n.c;v.sub=n.s;v.chp=n.n;openViewer()},n.read?"":"new"));
+ if(location.protocol!=="file:"&&!scanning)box("Abhi check karein","Naye upload turant dekhein.",()=>{scan(true);renderPage()},"");
+ if(all.some(n=>!n.read))box("Sab padha hua mark karein","Lal badge hat jayega.",()=>{read();renderPage()},"");
+}
+$("bell").onclick=()=>go("notifications");
+route();badge();setTimeout(()=>scan(false),2500);
+setTimeout(()=>loadPdfjs().then(()=>fetch("pdfjs/pdf.worker.min.js").then(r=>r.ok?r:fetch(PDFJS_BASE+"pdf.worker.min.js"))).catch(()=>{}),1500); /* PDF viewer pehle se taiyar */
+</script>
+<script>
+(function(){
+ var W=1440,H=810,meta=document.querySelector('meta[name="viewport"]');
+ var parts=[document.getElementById("stage"),document.getElementById("below")];
+ function fit(){
+  var touch=matchMedia("(pointer:coarse)").matches;
+  if(touch){
+   /* phone/tablet: browser ko desktop jitni chaudai dikhane ko kaho */
+   var wide=Math.max(W,Math.ceil(H*innerWidth/innerHeight));
+   var c="width="+wide+", viewport-fit=cover";
+   if(meta.content!==c)meta.content=c;
+  }
+  requestAnimationFrame(function(){
+   var w=document.documentElement.clientWidth,z=w/W;
+   if(w>innerHeight)z=Math.min(z,innerHeight/H); /* landscape: poori pehli screen dikhe */
+   if(touch&&w>=W)z=1;
+   parts.forEach(function(el){el.style.zoom=z});
+  });
+ }
+ addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,300)});fit();
+})();
 </script>
 </body>
 </html>
