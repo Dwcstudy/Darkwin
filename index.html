@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: blob: data:; script-src 'self' 'unsafe-inline' file: https://cdnjs.cloudflare.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' file: https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' file: data: blob:; connect-src 'self' file: blob: data: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: blob: data:; script-src 'self' 'unsafe-inline' file: https://cdnjs.cloudflare.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' file: https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' file: data: blob:; connect-src 'self' file: blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <script>if(self!==top){try{top.location=self.location}catch(e){document.documentElement.style.display="none"}}</script>
@@ -675,51 +675,73 @@ body.doc,body.doc #bg>rect{background:#f0f5ff;fill:#f0f5ff}
 @media (pointer:coarse) and (orientation:portrait){#gate:not(.off){display:flex}}
 </style>
 <style id="pv-css">
-#viewer.pv{position:fixed;inset:0;z-index:50;display:flex;padding:14px;background:linear-gradient(135deg,#e8f3ffee,#f7fbffee 50%,#dff9ffee);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:fade .25s;color:#0b2a5b;user-select:none;-webkit-user-select:none}
+#viewer.pv{position:fixed;left:0;top:0;width:100%;height:100vh;height:100dvh;z-index:50;display:flex;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:linear-gradient(135deg,#1456d9,#4d9bff 50%,#0a3ea8);animation:fade .25s;color:#0b2a6b;font-family:'Open Sans',system-ui,sans-serif;user-select:none;-webkit-user-select:none}
 #viewer[hidden],.pv [hidden]{display:none!important}
-.pv-frame{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;border:2px solid transparent;border-radius:22px;overflow:hidden;background:linear-gradient(#ffffffd9,#ffffffc4) padding-box,linear-gradient(135deg,#1565ff,#22d3ee,#1565ff) border-box;box-shadow:0 24px 60px #0b4cc433,0 0 28px #22d3ee55}
-.pv.full{padding:0}.pv.full .pv-frame{border-radius:0;border-width:0}
-.pv-bar{display:flex;align-items:center;gap:9px;padding:9px 14px;background:#ffffffb3;border-bottom:1px solid #38bdf855;zoom:var(--k,1)}
-.pv-title{flex:1;min-width:0;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pv button{position:static;flex:none;display:grid;place-items:center;width:38px;height:38px;padding:0;border-radius:12px;color:#0b4cc4;background:linear-gradient(#fff,#e6f2ff);border:1px solid #38bdf899;box-shadow:0 4px 12px #0b4cc422,inset 0 1px 0 #fff;transition:translate .18s,box-shadow .18s,scale .12s}
-.pv button:hover{translate:0 -2px;background:#fff;box-shadow:0 0 16px #22d3ee99}.pv button:active{scale:.92}
-.pv button:focus-visible{outline:3px solid #1565ff;outline-offset:2px}
-.pv button:disabled{opacity:.35;pointer-events:none}
-.pv button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.pv button.tile{border:0;background:none;box-shadow:0 5px 12px #0b4cc455}.pv button.tile svg{width:38px;height:38px;stroke:none}
-.pv button.tile[aria-pressed=true]{box-shadow:0 0 0 2px #22d3ee,0 0 16px #22d3ee}
-.pv button.x{color:#fff;background:linear-gradient(#ff6473,#d5132f);border-color:#ffb3bb}
-.pv button.done{color:#fff;background:linear-gradient(#4ade80,#15803d);border-color:#bbf7d0}
-.pv button.busy svg{animation:vspin 1s linear infinite}
-.pv-body{flex:1;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.pv-pages{display:flex;flex-direction:column;align-items:center;gap:16px;width:max-content;min-width:100%;padding:16px 16px 76px}
-.pv-page{position:relative;overflow:hidden;background:#fff;border-radius:6px;box-shadow:0 10px 30px #0b2a5b2e,0 0 0 1px #38bdf833}
-.pv-page canvas{display:block;width:100%;height:100%;animation:fade .3s}
-.pv-page::after{content:"DARKWIN • PREMIUM NOTES";position:absolute;left:50%;top:50%;translate:-50% -50%;rotate:-28deg;white-space:nowrap;color:#00000016;font-size:26px;font-weight:800;pointer-events:none}
-.pv-dock{position:absolute;left:50%;bottom:12px;translate:-50% 0;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:99px;background:#ffffffc7;border:1px solid #38bdf899;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 28px #0b4cc433;zoom:var(--k,1);font-size:13px;font-weight:700;white-space:nowrap}
-.pv-dock button{border-radius:50%;width:34px;height:34px}.pv-dock span{min-width:48px;text-align:center}.pv-dock i{width:1px;height:22px;background:#38bdf877}
-.pv-state{position:absolute;inset:60px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;pointer-events:none}
-.pv-state>*{zoom:var(--k,1);pointer-events:auto}
-.pv-ring{position:relative;width:128px;height:128px;border-radius:50%;display:grid;place-items:center;background:#ffffffcc;border:1px solid #38bdf877;box-shadow:0 0 34px #22d3ee66,inset 0 0 18px #fff}
-.pv-ring svg{position:absolute;inset:8px;width:110px;height:110px;animation:vspin 1s steps(12) infinite}
-.pv-ring b{font-size:22px}
-.pv-state small{font-size:12px;color:#4b6691}
-.pv-card{padding:20px 26px;border-radius:18px;background:#fff;border:1px solid #38bdf888;box-shadow:0 14px 34px #0b4cc433;font-size:14px}
-.pv-card div{display:flex;justify-content:center;gap:10px;margin-top:12px}
-.pv-ok{position:absolute;right:22px;top:50%;width:84px;height:84px;margin-top:-42px;border-radius:50%;padding:9px;background:#ffffffa6;border:1px solid #fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 0 30px #22c55e99;pointer-events:none;zoom:var(--k,1);animation:okin .6s cubic-bezier(.2,1.6,.4,1) both,okout .5s 3s forwards}
-.pv-ok::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #22c55e;animation:okring 1.1s .3s 2 both}
-.pv-ok svg{width:100%;height:100%}.pv-ok path{stroke-dasharray:50;stroke-dashoffset:50;animation:draw .5s .35s forwards}
-@keyframes okin{from{opacity:0;scale:.3}}@keyframes okout{to{opacity:.75;scale:.62}}
-@keyframes okring{from{scale:1;opacity:1}to{scale:1.7;opacity:0}}@keyframes draw{to{stroke-dashoffset:0}}
+.pv *{box-sizing:border-box}
+.pv-frame{--b:38px;position:relative;flex:1;min-width:0;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:4px;margin:3px;padding:4px;border-radius:14px;background:linear-gradient(135deg,#f2f8ff,#cfe3ff 55%,#eef6ff);border:1px solid #fff}
+.pv-bar,.pv-dock{display:flex;align-items:center;gap:5px;min-width:0;padding:4px 6px;background:#ffffffd9;border-radius:12px;box-shadow:0 3px 10px #1456d933}
+.pv-bar{grid-area:1/1/2/3}.pv-dock{grid-area:3/1/4/3;justify-content:space-evenly}
+#viewer.pv.wide .pv-frame{grid-template-columns:auto minmax(0,1fr) auto}
+.pv.wide .pv-bar{grid-area:1/1/2/3}.pv.wide .pv-dock{grid-area:1/3/2/4}
+#viewer.pv button{position:static;flex:none;display:grid;place-items:center;width:var(--b);height:var(--b);min-width:0;padding:0;border:1px solid #cfe2ff;border-radius:50%;color:#0a48bd;background:linear-gradient(#fff,#e3efff);box-shadow:0 2px 6px #1456d92e;touch-action:manipulation}
+#viewer.pv button:active{scale:.92}#viewer.pv button:disabled{opacity:.35;pointer-events:none}
+#viewer.pv button:focus-visible{outline:3px solid #1565ff;outline-offset:2px}
+#viewer.pv button[aria-pressed=true],#viewer.pv button.blue{color:#fff;background:linear-gradient(#3d8bff,#0a48bd)}
+.pv button svg{width:55%;height:55%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pv-pdf{flex:none;width:24px;height:28px}
+@media (max-width:419px){.pv .pv-pdf{display:none}.pv .pv-frame{--b:33px}}
+body.pv-on #toast{zoom:1!important;font-size:13px;width:max-content;max-width:88vw;text-align:center;bottom:64px;border-radius:14px;clip-path:none}
+.pv-name{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25;white-space:nowrap;overflow:hidden}
+#viewer.pv #vtitle{flex:none;overflow:hidden;text-overflow:ellipsis;font:800 14px 'Open Sans',system-ui,sans-serif;text-transform:none;letter-spacing:0}
+#pvSize{font-size:11px;color:#2c6bd6}
+#viewer.pv #vpg{width:auto;min-width:62px;padding:0 8px;border-radius:99px;font:800 13px 'Open Sans',system-ui,sans-serif;color:#0a48bd;background:#fff;white-space:nowrap}
+#pvZ{min-width:40px;text-align:center;font-size:12px;font-weight:800}
+.pv-thumbs{grid-area:2/1/3/2;width:92px;min-height:0;overflow-y:auto;padding:6px;background:#ffffffd9;border-radius:12px;scrollbar-width:none;overscroll-behavior:contain;display:none}
+.pv.thumbs .pv-thumbs{display:block}
+.pv:not(.big) .pv-thumbs{grid-area:2/1/3/-1;justify-self:start;z-index:3;box-shadow:6px 0 20px #0b2a6b55}
+#viewer.pv button.pv-th{display:block;width:100%;height:auto;margin:0 0 6px;padding:3px;border:2px solid transparent;border-radius:8px}
+#viewer.pv button.pv-th.on{border-color:#1565ff;box-shadow:0 0 10px #1565ff88}
+.pv-th i{display:block;background:#fff;min-height:40px}.pv-th canvas{display:block;width:100%;height:auto}
+.pv-th b{display:inline-block;margin-top:2px;padding:0 8px;border-radius:99px;background:#0a48bd;color:#fff;font-size:10px}
+#viewer.pv #vbody{grid-area:2/1/3/-1;min-height:0;min-width:0;overflow:auto;padding:0;background:none;will-change:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+.pv.thumbs.big #vbody{grid-column:2/-1}
+.pv-pages{display:flex;flex-direction:column;align-items:center;gap:8px;width:max-content;min-width:100%;padding:2px 4px;transform-origin:0 0}
+.pv-page{position:relative;flex:none;overflow:hidden;background:#fff;box-shadow:0 3px 12px #0b2a6b33}
+#viewer.pv .pv-page{pointer-events:auto}
+.pv-page canvas{display:block;width:100%;height:100%}
+.pv-page:empty::before,.pv-page.err::before{content:"Page load ho raha hai…";position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#3b6fc4;font-size:13px;font-weight:700}
+.pv-page.err::before{content:"Ye page render nahi hua. Tap karke dobara try karein."}
+.pv-page::after{content:"DARKWIN • PREMIUM NOTES";position:absolute;left:50%;top:50%;translate:-50% -50%;rotate:-28deg;white-space:nowrap;color:#00000016;font-size:clamp(14px,4vw,28px);font-weight:800;pointer-events:none}
+.pv.night .pv-frame{background:#0b1430}.pv.night .pv-page canvas{filter:invert(.92) hue-rotate(180deg)}.pv.night .pv-page{background:#141414}
+.pv-jump{position:absolute;z-index:6;left:50%;top:50%;translate:-50% -50%;display:flex;gap:8px;align-items:center;padding:12px;background:#fff;border-radius:16px;box-shadow:0 14px 40px #0b2a6b66}
+.pv-jump input{width:110px;height:38px;padding:0 10px;border:2px solid #9cc8ff;border-radius:10px;font:700 16px 'Open Sans',sans-serif;color:#0b2a6b;-webkit-user-select:text;user-select:text}
+.pv-state{grid-area:2/1/3/-1;place-self:center;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;pointer-events:none;font-size:13px}
+.pv-state>*{pointer-events:auto}
+.pv-ring{position:relative;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 0 24px #1565ff55}
+.pv-ring svg{position:absolute;inset:7%;width:86%;height:86%;animation:vspin 1s steps(12) infinite}
+.pv-ring b{font-size:18px}
+.pv-card{margin:0 12px;padding:16px;border-radius:14px;background:#fff;box-shadow:0 10px 28px #0b4cc433}
+.pv-card div{display:flex;justify-content:center;gap:10px;margin-top:10px}
+/* chhoti screen par button chhote aur extra button chhupte hain */
+.pv:not(.big) #pvSize,.pv.mid #pvFirst,.pv.mid #pvLast,.pv.mid .pv-pdf,.pv.tiny .pv-pdf,.pv.tiny #pvFirst,.pv.tiny #pvLast{display:none}
+.pv.tiny .pv-frame{--b:32px;margin:0;border-radius:0}
+.pv.tiny .pv-bar,.pv.tiny .pv-dock{gap:3px;padding:3px}
+.pv.tiny .pv-pdf,#viewer.pv.tiny #pvSide,#viewer.pv.tiny #pvNight{display:none}
+/* full screen: sirf page, tap karne par controls */
+.pv.full .pv-frame{margin:0;padding:0;border:0;border-radius:0}
+.pv.full .pv-bar,.pv.full .pv-dock{position:absolute;z-index:4;left:6px;right:6px}
+.pv.full .pv-bar{top:6px}.pv.full .pv-dock{bottom:6px}
+.pv.full.bare .pv-bar,.pv.full.bare .pv-dock,.pv.full .pv-thumbs{display:none}
+.pv.full #vbody{grid-area:1/1/4/-1}
 </style>
 <style id="pv-dl-css">
 #toast{z-index:60}
-.pv button#pvDl{position:relative;border-radius:50%}
+#viewer.pv button#pvDl{position:relative}
 #pvDl .ok,#pvDl b,#pvDl.done .dl{display:none}
-.pv button#pvDl.load{background:radial-gradient(circle,#fff 56%,#0000 58%),conic-gradient(#1565ff calc(var(--p)*1%),#cfe6ff 0)}
-.pv button#pvDl.busy{background:radial-gradient(circle,#fff 56%,#0000 58%),conic-gradient(#cfe6ff,#1565ff);animation:vspin .9s linear infinite}
-.pv button#pvDl.busy svg{animation:none}
-.pv button#pvDl.done{color:#fff;background:radial-gradient(circle at 35% 30%,#6ee787,#16a34a 70%);border:3px solid #ffffffd9;box-shadow:0 0 0 2px #22c55e,0 0 20px #22c55e;animation:tick .5s cubic-bezier(.2,1.8,.4,1)}
+#viewer.pv button#pvDl.load{background:radial-gradient(circle,#fff 56%,#0000 58%),conic-gradient(#1565ff calc(var(--p)*1%),#cfe6ff 0)}
+#viewer.pv button#pvDl.busy{background:radial-gradient(circle,#fff 56%,#0000 58%),conic-gradient(#cfe6ff,#1565ff);animation:vspin .9s linear infinite}
+#viewer.pv button#pvDl.busy svg{animation:none}
+#viewer.pv button#pvDl.done{color:#fff;background:radial-gradient(circle at 35% 30%,#6ee787,#16a34a 70%);border:3px solid #ffffffd9;box-shadow:0 0 0 2px #22c55e,0 0 20px #22c55e;animation:tick .5s cubic-bezier(.2,1.8,.4,1)}
 #pvDl.done .ok{display:block;stroke-width:4}
 @keyframes tick{from{scale:.4}}
 </style>
@@ -822,25 +844,22 @@ body.doc,body.doc #bg>rect{background:#f0f5ff;fill:#f0f5ff}
 <div id="viewer" class="pv" hidden role="dialog" aria-modal="true" aria-label="PDF preview">
  <div class="pv-frame">
   <div class="pv-bar">
-   <svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M4 0h15l11 11v19q0 4-4 4H4q-4 0-4-4V4q0-4 4-4z" fill="#d91e28"/><path d="M19 0l11 11h-8q-3 0-3-3z" fill="#ff8a90"/><text x="15" y="26" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">PDF</text></svg>
-   <div class="pv-title" id="vtitle"></div>
-   <button class="tile" id="pvA4" aria-label="A4 document view" title="A4 view"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="url(#pvb)"/><path d="M12 8h17l9 9v23H12z" fill="#fff"/><path d="M29 8l9 9h-9z" fill="#bcd6f7"/><path d="M16 14h9M16 33h18M16 36h18" stroke="#7b8fb8" stroke-width="2"/><path d="M16 19h18v11H16z" fill="#38bdf8"/><path d="M16 30l8-9 4 5 3-3 3 4v3z" fill="#1d4ed8"/><path d="M16 30v-3q9-2 18 1v2z" fill="#22a447"/></svg></button>
-   <button id="pvRot" aria-label="Rotate page" title="Rotate"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M17 2v4h-4"/></svg></button>
-   <button class="tile" id="pvFull" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="url(#pvb)"/><path d="M20 20l-8-8m0 8v-8h8M28 20l8-8m-8 0h8v8M20 28l-8 8m0-8v8h8M28 28l8 8m-8 0h8v-8" style="stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round"/></svg></button>
-   <button id="pvDl" aria-label="Download PDF" title="Download"><svg class="dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5l5 5 5-5M4 21h16"/></svg><svg class="ok" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><b></b></button>
-   <button class="x" id="vclose" aria-label="Close preview" title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+   <button id="vclose" class="blue" type="button" aria-label="Back" title="Back"><svg viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button>
+   <svg class="pv-pdf" viewBox="0 0 30 34" aria-hidden="true"><path d="M4 0h15l11 11v19q0 4-4 4H4q-4 0-4-4V4q0-4 4-4z" fill="#d91e28"/><path d="M19 0l11 11h-8q-3 0-3-3z" fill="#ff8a90"/><text x="15" y="26" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">PDF</text></svg>
+   <div class="pv-name"><span id="vtitle"></span><span id="pvSize"></span></div>
+   <button id="pvSide" class="" type="button" aria-label="Page list" title="Page list"><svg viewBox="0 0 24 24"><path d="M4 4h6v16H4zM14 6h6M14 12h6M14 18h6"/></svg></button><button id="pvNight" class="" type="button" aria-label="Night mode" title="Night mode"><svg viewBox="0 0 24 24"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/></svg></button><button id="pvA4" class="" type="button" aria-label="Fit page or width" title="Fit page or width"><svg viewBox="0 0 24 24"><path d="M4 3h16v18H4zM7 12h10M9 10l-2 2 2 2M15 10l2 2-2 2"/></svg></button><button id="pvRot" class="" type="button" aria-label="Rotate page" title="Rotate page"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M17 2v4h-4"/></svg></button><button id="pvFull" class="" type="button" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></button>
+   <button id="pvDl" type="button" aria-label="Download PDF" title="Download"><svg class="dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5l5 5 5-5M4 21h16"/></svg><svg class="ok" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><b></b></button>
   </div>
-  <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="pvb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22d3ee"/><stop offset=".45" stop-color="#1565ff"/><stop offset="1" stop-color="#0a2fb0"/></linearGradient></defs></svg>
+  <div class="pv-thumbs" id="pvThumbs"></div>
   <div class="pv-body" id="vbody"><div class="pv-pages" id="pvPages"></div></div>
   <div class="pv-state" id="pvState" aria-live="polite"></div>
-  
+  <form class="pv-jump" id="pvJump" hidden><input id="pvNum" type="number" inputmode="numeric" min="1" aria-label="Page number" placeholder="Page no."><button class="blue" type="submit" aria-label="Go to page"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
   <div class="pv-dock" id="pvDock">
-   <button id="pvPrev" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="vpg">–</span><button id="pvNext" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><i></i>
-   <button id="pvOut" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><span id="pvZ">100%</span><button id="pvIn" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+   <button id="pvFirst" class="" type="button" aria-label="First page" title="First page"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5l-9 7 9 7"/></svg></button><button id="pvPrev" class="" type="button" aria-label="Previous page" title="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="vpg" type="button" aria-label="Go to page">–</button><button id="pvNext" class="" type="button" aria-label="Next page" title="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button id="pvLast" class="" type="button" aria-label="Last page" title="Last page"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l9 7-9 7"/></svg></button>
+   <button id="pvOut" class="" type="button" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><span id="pvZ">100%</span><button id="pvIn" class="" type="button" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
   </div>
  </div>
 </div>
-<div id="gate"><i>📱</i><div>DarkWin landscape mode me khulta hai</div><button id="ggo">Landscape me kholein</button><div id="ghelp" hidden>Phone ka auto-rotate on karke phone ko tirchha karein</div><button id="gskip" hidden>Seedha hi dekhein</button></div>
 <div id="toast" role="status"></div>
 <script>
 const D={
@@ -946,6 +965,8 @@ function pdfCacheKey(){
  return [v.cls,v.sub,v.chp].join("|");
 }
 function preloadSelection(){
+ /* website par file pehle se poori download nahi karte: viewer use tukdon me padhta hai */
+ if(location.protocol.startsWith("http")){loadPdfjs().catch(()=>{});return}
  const key=pdfCacheKey();
  if(!key||pdfCache.has(key)) return;
  const start=performance.now();
@@ -1019,29 +1040,72 @@ function fail(msg,retry){
 }
 /* rendering (only visible pages, to stay fast) */
 const view=(p,scale)=>p.getViewport({scale,rotation:(p.rotate+V.rot)%360});
-async function renderPage(d,tk,css){
- const p=await V.doc.getPage(+d.dataset.n),base=view(p,1);
- d.style.width=Math.floor(base.width*css)+"px";d.style.height=Math.floor(base.height*css)+"px";
- const vp=view(p,Math.min(css*Math.min(devicePixelRatio||1,2.5),Math.sqrt(8e6/(base.width*base.height))));
- const c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;
- await p.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;
- if(tk===V.token&&d.dataset.on)d.replaceChildren(c);
+const touchDev=()=>matchMedia("(pointer:coarse)").matches;
+/* phone par page ka viewport chauda hota hai, isliye viewer ko usi hisab se bada karo */
+/* screen ki asli chaudai ke hisab se layout: phone, tablet, desktop, split screen sab */
+function sizeViewer(){
+ const w=$("viewer").clientWidth||innerWidth,h=innerHeight,c=$("viewer").classList;
+ c.toggle("wide",w>=760);c.toggle("big",w>=900&&h>=500);c.toggle("tiny",w<360);c.toggle("mid",w>=760&&w<960);
 }
-async function layoutPages(keepPage){
+function drop(d){d.querySelectorAll("canvas").forEach(c=>{c.width=c.height=0});d.replaceChildren()}
+async function draw1(n,css,max){
+ const p=await V.doc.getPage(n),base=view(p,1);
+ const vp=view(p,Math.min(css,Math.sqrt(max/(base.width*base.height))));
+ const c=document.createElement("canvas");c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);
+ await p.render({canvasContext:c.getContext("2d",{alpha:false}),viewport:vp}).promise;
+ return {c,base};
+}
+async function drawPage(d,tk,css,tries=0){
+ d.classList.remove("err");
+ try{
+  const ratio=Math.min(2,devicePixelRatio||1);
+  const {c,base}=await draw1(+d.dataset.n,css*ratio,touchDev()?4e6/(tries+1):8e6);
+  if(tk!==V.token||!d.dataset.on){c.width=c.height=0;return}
+  d.style.width=Math.floor(base.width*css)+"px";d.style.height=Math.floor(base.height*css)+"px";
+  drop(d);d.append(c);
+ }catch(e){
+  if(tk!==V.token||!d.dataset.on)return;
+  if(tries<2)return drawPage(d,tk,css,tries+1);
+  d.classList.add("err");d.onclick=()=>drawPage(d,tk,css);
+ }
+}
+async function layoutPages(keepPage,anchor){
  if(!V.doc)return;
- const tk=++V.token,at=keepPage||current();
+ const at=keepPage||current();
+ sizeViewer();
+ const tk=++V.token;
  const base=view(await V.doc.getPage(1),1);
  if(tk!==V.token)return;
- const w=vb.clientWidth-32,h=vb.clientHeight-92;
- const css=(V.fit==="page"?Math.min(w/base.width,h/base.height):Math.min(w/base.width,3))*V.zoom;
+ V.w=innerWidth;V.h=innerHeight;
+ const w=vb.clientWidth-8,h=vb.clientHeight-4;
+ const fit=V.fit==="page"?Math.min(w/base.width,h/base.height):Math.min(w,1100)/base.width;
+ const css=fit*V.zoom;V.css=css;
  if(V.io)V.io.disconnect();
- pages.replaceChildren(...Array.from({length:V.doc.numPages},(_,i)=>{const d=document.createElement("div");d.className="pv-page";d.dataset.n=i+1;d.style.width=Math.floor(base.width*css)+"px";d.style.height=Math.floor(base.height*css)+"px";return d}));
+ const W=Math.floor(base.width*css)+"px",H=Math.floor(base.height*css)+"px";
+ /* wahi pages dobara use karo, taaki zoom ya rotate phone par screen khali na ho */
+ if(pages.children.length!==V.doc.numPages||V.drawnRot!==V.rot){
+  [...pages.children].forEach(drop);
+  pages.replaceChildren(...Array.from({length:V.doc.numPages},(_,i)=>{const d=document.createElement("div");d.className="pv-page";d.dataset.n=i+1;return d}));
+  V.drawnRot=V.rot;
+ }
+ [...pages.children].forEach(d=>{d.style.width=W;d.style.height=H;d.dataset.on=""});
  V.io=new IntersectionObserver(es=>es.forEach(e=>{const d=e.target;
-  if(e.isIntersecting){if(!d.dataset.on){d.dataset.on="1";renderPage(d,tk,css).catch(()=>{d.dataset.on=""})}}
-  else{d.dataset.on="";d.replaceChildren()}}),{root:vb,rootMargin:"100% 0px"});
+  if(e.isIntersecting){if(!d.dataset.on){d.dataset.on="1";drawPage(d,tk,css)}}
+  else{d.dataset.on="";drop(d)}}),{root:vb,rootMargin:"60% 0px"});
  [...pages.children].forEach(d=>V.io.observe(d));
  $("pvZ").textContent=Math.round(V.zoom*100)+"%";$("pvA4").setAttribute("aria-pressed",V.fit==="page");
- goPage(at,"auto");
+ if(anchor){vb.scrollLeft=anchor.x*vb.scrollWidth-anchor.px;vb.scrollTop=anchor.y*vb.scrollHeight-anchor.py;updPg()}
+ else goPage(at,"auto");
+}
+/* left side ke chhote page */
+function thumbs(){
+ const box=$("pvThumbs"),doc=V.doc;
+ if(V.tio)V.tio.disconnect();
+ box.replaceChildren(...Array.from({length:doc.numPages},(_,i)=>{const b=document.createElement("button");b.type="button";b.className="pv-th";b.dataset.n=i+1;b.setAttribute("aria-label","Page "+(i+1));b.innerHTML="<i></i><b>"+(i+1)+"</b>";b.onclick=()=>goPage(i+1);return b}));
+ V.tio=new IntersectionObserver(es=>es.forEach(async e=>{const b=e.target;
+  if(!e.isIntersecting||b.dataset.done)return;b.dataset.done="1";
+  try{const p=await doc.getPage(+b.dataset.n),{c}=await draw1(+b.dataset.n,160/view(p,1).width,1e5);if(V.doc===doc)b.firstChild.replaceChildren(c)}catch(err){b.dataset.done=""}}),{root:box});
+ [...box.children].forEach(b=>V.tio.observe(b));
 }
 function current(){
  const mid=vb.scrollTop+vb.clientHeight/3;let n=1;
@@ -1051,53 +1115,127 @@ function current(){
 function updPg(){
  if(!V.doc)return;
  const n=vb.scrollTop+vb.clientHeight>=vb.scrollHeight-4&&vb.scrollTop>0?V.doc.numPages:current();
- $("vpg").textContent=n+" / "+V.doc.numPages;$("pvPrev").disabled=n<=1;$("pvNext").disabled=n>=V.doc.numPages;
+ $("vpg").textContent=n+" / "+V.doc.numPages;$("pvPrev").disabled=$("pvFirst").disabled=n<=1;$("pvNext").disabled=$("pvLast").disabled=n>=V.doc.numPages;
+ const box=$("pvThumbs");[...box.children].forEach(b=>b.classList.toggle("on",+b.dataset.n===n));
+ if(V.ready)remember(n);
+ const t=box.children[n-1];if(t&&V.th!==n){V.th=n;box.scrollTop=t.offsetTop-box.offsetTop-box.clientHeight/3}
 }
 function goPage(n,behavior="smooth"){
  const d=pages.children[n-1];if(!d)return;
- vb.scrollTo({top:d.offsetTop-pages.offsetTop-16,behavior});updPg();
+ vb.scrollTo({top:d.offsetTop-pages.offsetTop,behavior});updPg();
 }
 vb.addEventListener("scroll",()=>requestAnimationFrame(updPg),{passive:true});
+
+/* Android: tap ke saath fullscreen + landscape (auto-rotate band ho tab bhi) */
+async function lockLand(){
+ if(!touchDev())return;
+ try{
+  const el=document.documentElement;
+  if(!document.fullscreenElement){const rq=el.requestFullscreen||el.webkitRequestFullscreen;if(rq)await rq.call(el,{navigationUI:"hide"})}
+  await screen.orientation.lock("landscape");
+ }catch(e){/* jahan browser allow nahi karta wahan normal view chalta hai */}
+}
+function pdfOpts(extra){
+ const cdn="https://cdn.jsdelivr.net/npm/pdfjs-dist@"+PDFJS_V+"/";
+ /* cmaps + standard fonts ke bina Hindi/kuch fonts wale page khali dikhte hain */
+ return Object.assign({cMapUrl:cdn+"cmaps/",cMapPacked:true,standardFontDataUrl:cdn+"standard_fonts/",isEvalSupported:false,enableXfa:false},extra);
+}
+async function findUrl(){
+ for(const u of candidates()){
+  try{const r=await fetch(u,{method:"HEAD"});if(r.ok&&!/html/.test(r.headers.get("content-type")||""))return u}catch(e){}
+ }
+ return null;
+}
+function progress(p){
+ const el=$("pvPct");if(el)el.textContent=Math.floor(p)+"%";$("pvDl").style.setProperty("--p",p);
+}
 
 async function openViewer(){
  close();
  const i=ids.findIndex(k=>!v[k]);
  if(i>=0){$(ids[i]).classList.add("err");return toast("Pehle "+names[i]+" select karein")}
+ lockLand();
  try{localStorage.setItem("dw_sel",JSON.stringify(v))}catch(e){}
- Object.assign(V,{name:v.chp.replace(/[\\/:*?"<>|\s]+/g,"_").slice(0,80)+".pdf",zoom:1,rot:0,fit:"page",doc:null,bytes:null});
- $("vtitle").textContent=v.chp;$("vpg").textContent="–";clearTimeout(downloadPdf.t);$("pvDl").className="load";$("pvDl").style.setProperty("--p",0);$("pvDl").querySelector("b").textContent="";
- pages.replaceChildren();$("pvDock").hidden=true;loader();
- const k=matchMedia("(pointer:coarse)").matches?innerWidth/(innerWidth>innerHeight?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height)):1;
- $("viewer").style.setProperty("--k",Math.min(2.6,Math.max(1,k)));
+ Object.assign(V,{name:v.chp.replace(/[\\/:*?"<>|\s]+/g,"_").slice(0,80)+".pdf",zoom:1,rot:0,fit:"page",doc:null,bytes:null,th:0});
+ $("vtitle").textContent=v.chp;$("vpg").textContent="–";$("pvSize").textContent="";clearTimeout(downloadPdf.t);$("pvDl").className="load";$("pvDl").style.setProperty("--p",0);$("pvDl").querySelector("b").textContent="";
+ pages.replaceChildren();$("pvThumbs").replaceChildren();$("pvJump").hidden=true;loader();
+ if(!window.dwViewer){V.scroll=scrollY;window.dwViewer=true;document.body.classList.add("pv-on");window.dwFit&&dwFit()}
  $("viewer").hidden=false;document.body.style.overflow="hidden";
+ sizeViewer();V.ready=false;
+ $("viewer").classList.toggle("thumbs",$("viewer").classList.contains("big"));
+ V.fit=$("viewer").classList.contains("big")?"page":"width";
  if(!V.open){history.pushState({dwv:1},"");V.open=true}
- const my=++V.token;
- V.real=0;V.got=0;V.kbs=0;let pct=0,finished=false,bytes=null;
- preloadSelection();
- Promise.resolve(pdfCache.get(pdfCacheKey())).then(x=>{bytes=x;finished=true});
- await new Promise(done=>{(function step(){
-  if(my!==V.token||(finished&&!bytes))return done();
-  const goal=finished?100:V.real>=0?Math.min(99,V.real*100):Math.min(95,pct+.3);
-  pct=Math.min(goal,pct+Math.max(finished?8:.5,(goal-pct)*.25));
-  $("pvPct").textContent=Math.floor(Math.max(0,pct))+"%";$("pvDl").style.setProperty("--p",pct);
-  $("pvInfo").textContent=V.got&&!finished?Math.round(V.kbs)+" KB/s":"";
-  if(pct>=100)return done();
-  requestAnimationFrame(step);
- })()});
- if(my!==V.token||!V.open)return;
- if(!bytes)$("pvDl").className="";
- if(!bytes)return fail("Not Available: ye chapter abhi upload nahi hua hai.",true);
- V.bytes=bytes;
+ const my=V.sess=(V.sess||0)+1, live=()=>my===V.sess&&V.open, key=pdfCacheKey();
+ const missing=()=>{$("pvDl").className="";fail("Not Available: ye chapter abhi upload nahi hua hai.",true)};
  try{
   const L=await loadPdfjs();
-  const doc=await L.getDocument({data:new Uint8Array(bytes.slice(0)),isEvalSupported:false,enableXfa:false}).promise;
-  if(my!==V.token||!V.open)return doc.destroy();
-  V.doc=doc;$("pvDock").hidden=false;
-  await layoutPages(1);state.replaceChildren();autoDownload();
- }catch(e){$("pvDl").className="";fail("Preview load nahi ho paya. Internet check karein.",true)}
+  let src=null;
+  if(pdfCache.has(key)){const b=await pdfCache.get(key);if(b)src={data:new Uint8Array(b.slice(0))}}
+  if(!src&&location.protocol.startsWith("http")){
+   const u=await findUrl();
+   if(!live())return;
+   if(!u)return missing();
+   src={url:new URL(u,location.href).href,rangeChunkSize:262144};
+  }
+  if(!src){
+   const b=await fetchPdf((p)=>{if(live()&&p>=0)progress(p*99)});
+   if(!live())return;
+   if(!b)return missing();
+   pdfCache.set(key,b);src={data:new Uint8Array(b.slice(0))};
+  }
+  const task=L.getDocument(pdfOpts(src));
+  task.onProgress=x=>{if(live()&&x.total)progress(Math.min(99,x.loaded/x.total*100))};
+  const doc=await task.promise;
+  if(!live())return doc.destroy();
+  V.doc=doc;
+  const last=Math.min(saved()[key]||1,doc.numPages);
+  await layoutPages(last);
+  if(!live())return;
+  state.replaceChildren();thumbs();V.ready=true;updPg();
+  if(last>1)toast("Page "+last+" se aage padhein");
+  /* poori file peeche se aati rahegi, tab download ready */
+  const data=await doc.getData();
+  if(!live())return;
+  V.bytes=data.slice().buffer;pdfCache.set(key,V.bytes);
+  const n=V.bytes.byteLength;$("pvSize").textContent=n<1048576?Math.ceil(n/1024)+" KB":(n/1048576).toFixed(1)+" MB";
+  autoDownload();
+ }catch(e){
+  if(!live())return;
+  pdfCache.delete(key);$("pvDl").className="";
+  if(V.doc)return toast("Poori file load nahi hui. Internet check karein.");
+  fail("Preview load nahi ho paya. Internet check karein.",true);
+ }
 }
+function saved(){try{return JSON.parse(localStorage.getItem("dw_pg"))||{}}catch(e){return{}}}
+function remember(n){const m=saved(),k=pdfCacheKey();if(m[k]===n)return;m[k]=n;try{localStorage.setItem("dw_pg",JSON.stringify(m))}catch(e){}}
+/* zoom: ungli wali jagah apni jagah par rahe */
+function zoomAt(z,cx,cy){
+ if(!V.doc)return;
+ z=Math.min(4,Math.max(.5,+z.toFixed(2)));
+ const r=vb.getBoundingClientRect(),px=cx==null?r.width/2:cx-r.left,py=cy==null?r.height/2:cy-r.top;
+ const a={px,py,x:(vb.scrollLeft+px)/vb.scrollWidth,y:(vb.scrollTop+py)/vb.scrollHeight};
+ V.zoom=z;layoutPages(0,a);
+}
+let pinch=null,tapT=0,lastTap=0;
+const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+vb.addEventListener("touchstart",e=>{if(e.touches.length===2&&V.doc){const r=pages.getBoundingClientRect(),x=(e.touches[0].clientX+e.touches[1].clientX)/2,y=(e.touches[0].clientY+e.touches[1].clientY)/2;pinch={d:dist(e.touches),f:1,x,y};pages.style.transformOrigin=(x-r.left)+"px "+(y-r.top)+"px"}},{passive:true});
+vb.addEventListener("touchmove",e=>{if(!pinch||e.touches.length!==2)return;e.preventDefault();pinch.f=Math.min(4/V.zoom,Math.max(.5/V.zoom,dist(e.touches)/pinch.d));pages.style.transform="scale("+pinch.f+")"},{passive:false});
+const pinchEnd=()=>{if(!pinch)return;const p=pinch;pinch=null;lastTap=0;pages.style.transform="";if(Math.abs(p.f-1)>.03)zoomAt(V.zoom*p.f,p.x,p.y)};
+vb.addEventListener("touchend",pinchEnd);vb.addEventListener("touchcancel",pinchEnd);
+/* ek tap: full screen me controls, do tap: zoom */
+vb.addEventListener("click",e=>{
+ $("pvJump").hidden=true;
+ if(!$("viewer").classList.contains("big"))$("viewer").classList.remove("thumbs");
+ const now=Date.now();
+ if(now-lastTap<300){clearTimeout(tapT);lastTap=0;return zoomAt(V.zoom>1.05?1:2,e.clientX,e.clientY)}
+ lastTap=now;tapT=setTimeout(()=>{if($("viewer").classList.contains("full"))$("viewer").classList.toggle("bare")},300);
+});
+$("pvSide").onclick=()=>{$("viewer").classList.toggle("thumbs");if($("viewer").classList.contains("big"))layoutPages();else{V.th=0;updPg()}};
+$("pvNight").onclick=()=>$("pvNight").setAttribute("aria-pressed",$("viewer").classList.toggle("night"));
+$("vpg").onclick=()=>{if(!V.doc)return;const j=$("pvJump");j.hidden=!j.hidden;if(!j.hidden){$("pvNum").max=V.doc.numPages;$("pvNum").value="";$("pvNum").focus()}};
+$("pvJump").onsubmit=e=>{e.preventDefault();const n=parseInt($("pvNum").value,10);if(n)goPage(Math.min(V.doc.numPages,Math.max(1,n)),"auto");$("pvJump").hidden=true;$("pvNum").blur()};
 function setFull(on){
- $("viewer").classList.toggle("full",on);$("pvFull").setAttribute("aria-pressed",on);
+ $("viewer").classList.toggle("full",on);$("viewer").classList.toggle("bare",on);$("pvFull").setAttribute("aria-pressed",on);
  const el=document.documentElement;
  if(on&&!document.fullscreenElement&&el.requestFullscreen){V.enteredFs=true;el.requestFullscreen().catch(()=>{V.enteredFs=false})}
  if(!on&&V.enteredFs&&document.fullscreenElement){V.enteredFs=false;document.exitFullscreen().catch(()=>{})}
@@ -1105,15 +1243,13 @@ function setFull(on){
 }
 function closeViewer(fromPop){
  if(!V.open)return;
- setFull(false);V.open=false;V.token++;if(V.io)V.io.disconnect();
+ setFull(false);V.open=false;V.token++;V.sess++;if(V.io)V.io.disconnect();if(V.tio)V.tio.disconnect();
  try{V.doc&&V.doc.destroy()}catch(e){}V.doc=null;
- pages.replaceChildren();$("viewer").hidden=true;document.body.style.overflow="";
+ pages.replaceChildren();$("viewer").hidden=true;document.body.style.overflow="";$("viewer").classList.remove("full","bare");
+ window.dwViewer=false;document.body.classList.remove("pv-on");window.dwFit&&dwFit();requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo(0,V.scroll||0)));
  if(!fromPop&&history.state&&history.state.dwv)history.back();
 }
-function zoom(f){
- if(!V.doc)return;
- V.zoom=Math.min(3,Math.max(.5,+(V.zoom*f).toFixed(2)));layoutPages();
-}
+function zoom(f){zoomAt(V.zoom*f)}
 $("vclose").onclick=()=>closeViewer(false);
 $("pvIn").onclick=()=>zoom(1.25);$("pvOut").onclick=()=>zoom(.8);
 $("pvPrev").onclick=()=>goPage(current()-1);$("pvNext").onclick=()=>goPage(current()+1);
@@ -1121,6 +1257,7 @@ $("pvA4").onclick=()=>{V.fit=V.fit==="page"?"width":"page";V.zoom=1;layoutPages(
 $("pvRot").onclick=()=>{V.rot=(V.rot+90)%360;layoutPages()};
 $("pvFull").onclick=()=>setFull(!$("viewer").classList.contains("full"));
 $("pvDl").onclick=downloadPdf;
+$("pvFirst").onclick=()=>goPage(1);$("pvLast").onclick=()=>V.doc&&goPage(V.doc.numPages);
 addEventListener("popstate",()=>closeViewer(true));
 addEventListener("keydown",e=>{
  const k=e.key.toLowerCase();
@@ -1133,7 +1270,9 @@ addEventListener("keydown",e=>{
  if(e.key==="ArrowRight")goPage(current()+1);
  if(e.key==="ArrowLeft")goPage(current()-1);
 },{capture:true});
-let rsT;addEventListener("resize",()=>{if(!V.open||!V.doc)return;clearTimeout(rsT);rsT=setTimeout(layoutPages,250)});
+let rsT;addEventListener("resize",()=>{if(!V.open)return;clearTimeout(rsT);rsT=setTimeout(()=>{sizeViewer();
+ /* sirf address bar chhupne par pages dobara blank na hon */
+ if(V.doc&&document.activeElement!==$("pvNum")&&(innerWidth!==V.w||Math.abs(innerHeight-V.h)>V.h*.15))layoutPages()},250)});
 $("viewer").addEventListener("contextmenu",e=>e.preventDefault());
 ["copy","cut","selectstart","dragstart"].forEach(t=>document.addEventListener(t,e=>{if(V.open)e.preventDefault()},{capture:true}));
 addEventListener("beforeprint",()=>{$("viewer").style.visibility="hidden"});
@@ -1294,6 +1433,10 @@ setTimeout(()=>loadPdfjs().then(()=>fetch("pdfjs/pdf.worker.min.js").then(r=>r.o
  var parts=[document.getElementById("stage"),document.getElementById("below")];
  function fit(){
   var touch=matchMedia("(pointer:coarse)").matches;
+  if(window.dwViewer){
+   if(touch)meta.content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover";
+   return;
+  }
   if(touch){
    /* phone/tablet: browser ko desktop jitni chaudai dikhane ko kaho */
    var wide=Math.max(W,Math.ceil(H*innerWidth/innerHeight));
@@ -1307,23 +1450,13 @@ setTimeout(()=>loadPdfjs().then(()=>fetch("pdfjs/pdf.worker.min.js").then(r=>r.o
    parts.forEach(function(el){el.style.zoom=z});
   });
  }
+ window.dwFit=fit;
  addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,300)});fit();
 })();
 </script>
 <script>
-/* Android / tablet: landscape lock (browser ise ek tap ke baad hi karne deta hai) */
-(function(){
- const g=document.getElementById("gate"),help=document.getElementById("ghelp"),skip=document.getElementById("gskip");
- function fail(){help.hidden=skip.hidden=false}
- document.getElementById("ggo").onclick=async()=>{
-  try{
-   const el=document.documentElement;
-   await (el.requestFullscreen||el.webkitRequestFullscreen).call(el,{navigationUI:"hide"});
-   await screen.orientation.lock("landscape");
-  }catch(e){fail()}
- };
- skip.onclick=()=>g.classList.add("off");
-})();
+/* Android: koi message page nahi; pehle tap par landscape */
+addEventListener("click",()=>lockLand(),{capture:true,once:true});
 /* Welcome awaaz */
 (function(){
  let said=false;try{said=sessionStorage.getItem("dw_hi")==="1"}catch(e){}
