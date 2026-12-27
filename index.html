@@ -2251,10 +2251,12 @@ function gate(reg){
      try{c=await signUp(auth,uid+"@dwcstudy.app",studentPw(uid))}catch(err){if(err.code!=="auth/email-already-in-use")throw err;if(++tries%5===0)digits++}}
     await set(R("users/"+c.user.uid),{name:n,uid,created:Date.now()});
     done(uid);
-   }else if(n.includes("@")){if(/@dwcstudy\.app$/i.test(n)){b.disabled=false;return toast("Incorrect details")}await signIn(auth,n,id.value);home()} /* admin: email + password */
+   }else if(n.includes("@")){if(/@dwcstudy\.app$/i.test(n)){b.disabled=false;return toast("Incorrect details")}registering=true;const c=await signIn(auth,n,id.value); /* admin: email + password */
+    try{await get(R("users"));registering=false;home()}
+    catch(err){await signOut(auth);registering=false;gate(false);toast("Firebase rules me ye email admin nahi hai: "+c.user.email)}}
    else{registering=true;const uid=id.value.trim(),c=await signIn(auth,uid+"@dwcstudy.app",studentPw(uid));const d=(await get(R("users/"+c.user.uid))).val();
     if(!d||d.name.toLowerCase()!==n.toLowerCase()){await signOut(auth);toast("Incorrect name or UID")}else home();registering=false}
-  }catch(err){registering=false;toast(({"auth/invalid-credential":"Incorrect name or UID","auth/too-many-requests":"Too many attempts. Try again later","auth/network-request-failed":"Check your internet connection"})[err.code]||"Error: "+(err.code||err.message))}
+  }catch(err){registering=false;toast(({"auth/invalid-credential":isAdmin()?"Galat admin email ya password":"Incorrect name or UID","auth/too-many-requests":"Too many attempts. Try again later","auth/network-request-failed":"Check your internet connection"})[err.code]||"Error: "+(err.code||err.message))}
   b.disabled=false};
  const field=(ic,el,y)=>at(x("r-field",x("r-dot",fa(ic)),h("s"),el),336,y,1000,93);
  const idBox=reg?null:field("id-card",id,547);
@@ -2283,6 +2285,7 @@ function gate(reg){
 const icon=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
 /* console se delete hua account: sign out karke registration form dikhayein */
 async function alive(user){
+ if(!/@dwcstudy\.app$/i.test(user.email||""))return;
  const gone=async()=>{try{localStorage.removeItem("dw_known")}catch(e){}await signOut(auth);gate(true)};
  try{await user.reload()}catch(e){if(["auth/user-not-found","auth/user-token-expired","auth/user-disabled"].includes(e.code))await gone();return}
  if(registering)return;
