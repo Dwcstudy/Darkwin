@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#6366f1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: blob: data:; script-src 'self' 'unsafe-inline' file: https://cdnjs.cloudflare.com https://www.gstatic.com https://*.firebaseio.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' file: https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; img-src 'self' file: data: blob:; connect-src 'self' file: blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com; frame-src 'self' https://*.firebaseio.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: blob: data:; script-src 'self' 'unsafe-inline' file: https://cdnjs.cloudflare.com https://www.gstatic.com https://*.firebaseio.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' file: https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; img-src 'self' file: data: blob:; connect-src 'self' file: blob: data: https://formsubmit.co https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com; frame-src 'self' https://*.firebaseio.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <script>if(self!==top){try{top.location=self.location}catch(e){document.documentElement.style.display="none"}}</script>
@@ -932,6 +932,14 @@ body #below #page h2{background:var(--grad);color:#fff;border-radius:99px;clip-p
   <div class="cards" id="cards"></div>
 </section>
 <section id="page"></section>
+<section id="dwFb" aria-label="Feedback">
+ <h2>Feedback dein</h2>
+ <div class="fb-score"><b id="fbPct">--</b><span id="fbInfo">Abhi koi rating nahi</span></div>
+ <div class="fb-bar"><i id="fbBar"></i></div>
+ <div id="fbStars" role="group" aria-label="Star rating"></div>
+ <textarea id="fbText" maxlength="500" placeholder="Apna feedback likhein..." aria-label="Feedback"></textarea>
+ <button type="button" id="fbSend">Submit Feedback</button>
+</section>
 <div class="feat"><div class="fi"><i>⚡</i><div><b>Instant Access</b><small>Get notes in seconds</small></div></div><div class="fi"><i>💎</i><div><b>Premium Quality</b><small>Exam-Oriented Content</small></div></div><div class="fi"><i>🎯</i><div><b>100% Accurate</b><small>Trusted by Students</small></div></div><div class="fi"><i>📱</i><div><b>Any Device</b><small>Study Anytime, Anywhere</small></div></div></div>
 </div>
 <div id="viewer" class="pv" hidden role="dialog" aria-modal="true" aria-label="PDF preview">
@@ -2168,6 +2176,15 @@ body:has(#dwGate:not([hidden])) :is(#dwUser,#dwHome){display:none}
 #dwGate .r .r-gen{position:relative!important;gap:3em}}
 @media (prefers-reduced-motion:reduce){.r-gen::after{animation:none}}
 </style>
+<style>
+#dwFb{max-width:640px;margin:22px auto;padding:22px;text-align:center;background:#ffffffd9;border:3px solid #ae90f4;border-radius:22px;box-shadow:0 10px 30px #4c14cf1f;color:#151145}
+#dwFb[hidden]{display:none}#dwFb h2{margin:0 0 6px}
+.fb-score b{display:block;font-size:42px;color:#4c1fd1}.fb-score span{font-size:14px}
+.fb-bar{height:10px;margin:10px 0;border-radius:10px;background:#e4e0fa;overflow:hidden}.fb-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffdd33,#f5a300);transition:width .6s}
+#dwFb #fbStars button{position:static;width:auto;height:auto;margin:0;box-shadow:none;background:none;border:0;padding:4px 6px;font-size:38px;line-height:1;color:#c9c4e6;cursor:pointer}#dwFb #fbStars button.on{color:#f5a300}
+#dwFb textarea{box-sizing:border-box;width:100%;min-height:90px;margin:8px 0;padding:12px;border:2px solid #b9a7f0;border-radius:14px;font:inherit;background:#fff}
+#dwFb #fbSend{position:static;width:auto;height:auto;padding:12px 34px;border:0;border-radius:40px;background:linear-gradient(135deg,#6227ea,#1445cc);color:#fff;font-weight:800;cursor:pointer}#fbSend:disabled{opacity:.6}
+</style>
 <button id="dwUser" type="button" aria-label="Login" hidden></button>
 <button id="dwHome" type="button" hidden></button>
 <div id="dwGate" class="dwv" hidden></div>
@@ -2318,6 +2335,35 @@ async function profile(){
   card(h("h3",{textContent:"Details jodein ya badlein"}),...Object.values(f),btn("Save karein",async()=>{try{await update(R(path+"/extra"),Object.fromEntries(Object.keys(f).map(k=>[k,f[k].value.trim()])));toast("Save ho gaya");profile()}catch(e){say(e)}})));
  P.hidden=false;
 }
+/* ---------- feedback + star rating ---------- */
+const FEEDBACK_EMAIL="darkwinsupport@gmail.com"; /* feedback is email par aayega */
+const F$=id=>document.getElementById(id);
+let myStars=0;
+const stars=[1,2,3,4,5].map(i=>h("button",{type:"button",textContent:"★",ariaLabel:i+" star",onclick:()=>setStars(i)}));
+const setStars=n=>{myStars=n;stars.forEach((b,i)=>{b.classList.toggle("on",i<n);b.setAttribute("aria-pressed",i<n)})};
+F$("fbStars").append(...stars);
+onValue(R("ratings"),snap=>{const a=Object.values(snap.val()||{}),pct=a.length?Math.round(a.reduce((t,v)=>t+v,0)/a.length*20):0;
+ F$("fbPct").textContent=a.length?pct+"%":"--";F$("fbBar").style.width=pct+"%";
+ F$("fbInfo").textContent=a.length?(pct/20).toFixed(1)+" / 5 ★ • "+a.length+" students ne rating di":"Abhi koi rating nahi"});
+async function mailFeedback(d){
+ if(FEEDBACK_EMAIL.startsWith("YOUR_EMAIL"))return;
+ try{await fetch("https://formsubmit.co/ajax/"+FEEDBACK_EMAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+  body:JSON.stringify({_subject:"DarkWin Feedback: "+d.stars+" star",Name:d.name,Rating:d.stars+" / 5",Feedback:d.text||"-"})})}catch(e){}
+}
+F$("fbSend").onclick=async()=>{
+ if(!me)return toast("Pehle login karein");
+ if(!myStars)return toast("Pehle star rating chunein");
+ const b=F$("fbSend");b.disabled=true;
+ try{const u=(await get(R("users/"+me.uid))).val()||{};
+  const d={name:u.name||"Admin",uid:u.uid||"-",stars:myStars,text:F$("fbText").value.trim(),t:Date.now()};
+  await set(R("ratings/"+me.uid),myStars);
+  await set(push(R("feedback/"+me.uid)),d);
+  mailFeedback(d);
+  F$("fbText").value="";setStars(0);toast("Thank you! Feedback mil gaya")
+ }catch(e){toast("Feedback nahi gaya. Firebase rules check karein")}
+ b.disabled=false};
+setInterval(()=>{F$("dwFb").hidden=mode!==""},300);
+
 /* ---------- admin control panel ---------- */
 async function panel(){
  const run=async(job)=>{try{await job;toast("Update ho gaya");panel()}catch(e){say(e)}};
@@ -2330,8 +2376,10 @@ async function panel(){
  c.onchange=fillS;s.onchange=fillN;fillS();
  t.append(...Object.entries({available:"Available (hara)",na:"Not Available (laal)",soon:"Coming Soon (peela)",off:"Disable","":"Enable / Auto"}).map(([a,b])=>new Option(b,a)));
  const students=Object.values((await get(R("users"))).val()||{});
+ let fb=[];try{fb=Object.values((await get(R("feedback"))).val()||{}).flatMap(o=>Object.values(o)).sort((a,b)=>b.t-a.t)}catch(e){}
  P.replaceChildren(
   card(h("h2",{textContent:"Admin Dashboard"}),close()),
+  card(h("h3",{textContent:"Feedback ("+fb.length+")"}),h("table",{},...fb.slice(0,50).map(f=>h("tr",{},h("td",{textContent:f.name+" ("+f.uid+")"}),h("td",{textContent:"★".repeat(f.stars)}),h("td",{textContent:f.text||"-"}))))),
   card(h("h3",{textContent:"Notification bhejein"}),title,body,btn("Bhejein",()=>{if(!title.value.trim())return toast("Title likhein");run(set(push(R("notifications")),{title:title.value.trim(),body:body.value.trim(),t:Date.now()}))}),
    h("table",{},...list().map(([id,x])=>h("tr",{},h("td",{textContent:x.title}),h("td",{},btn("Delete",()=>run(remove(R("notifications/"+id))),"red")))))),
   card(h("h3",{textContent:"Class / Subject / Chapter status"}),c,s,n,t,btn("Lagayein",()=>{const r=R("status/"+key(...[c.value,s.value,s.value&&n.value].filter(Boolean)));run(t.value?set(r,t.value):remove(r))}),
