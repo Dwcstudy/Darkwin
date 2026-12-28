@@ -1,0 +1,140 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "status": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email == 'dwcstudy@gmail.com'"
+    },
+
+    "notifications": {
+      ".read": true,
+      "$notification": {
+        ".write": "auth != null && auth.token.email == 'dwcstudy@gmail.com'",
+        ".validate": "newData.hasChildren(['title', 'body', 't'])",
+        "title": {
+          ".validate": "newData.isString() && newData.val().length <= 120"
+        },
+        "body": {
+          ".validate": "newData.isString() && newData.val().length <= 300"
+        },
+        "t": {
+          ".validate": "newData.isNumber()"
+        },
+        "to": {
+          ".validate": "newData.isString()"
+        }
+      }
+    },
+
+    "users": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid == $uid || auth.token.email == 'dwcstudy@gmail.com')",
+        "name": {
+          ".write": "auth != null && (auth.uid == $uid || auth.token.email == 'dwcstudy@gmail.com')",
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "uid": {
+          ".write": "auth != null && (auth.uid == $uid || auth.token.email == 'dwcstudy@gmail.com')",
+          ".validate": "newData.isString()"
+        },
+        "created": {
+          ".write": "auth != null && (auth.uid == $uid || auth.token.email == 'dwcstudy@gmail.com')",
+          ".validate": "newData.isNumber()"
+        },
+        "class": {
+          ".write": "auth != null && (auth.uid == $uid || auth.token.email == 'dwcstudy@gmail.com')",
+          ".validate": "newData.isString()"
+        },
+        "extra": {
+          ".write": "auth != null && (auth.uid == $uid || auth.token.email == 'dwcstudy@gmail.com')"
+        },
+        "coins": {
+          "total": {
+            ".write": "auth != null && (auth.uid == $uid || auth.token.email == 'dwcstudy@gmail.com')",
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          }
+        },
+        "unlocked": {
+          ".write": "auth != null && (auth.uid == $uid || auth.token.email == 'dwcstudy@gmail.com')"
+        },
+        "role": {
+          ".write": "auth != null && auth.token.email == 'dwcstudy@gmail.com'"
+        },
+        "status": {
+          ".write": "auth != null && auth.token.email == 'dwcstudy@gmail.com'",
+          ".validate": "newData.isString() && (newData.val() == 'active' || newData.val() == 'disabled' || newData.val() == 'suspended')"
+        }
+      }
+    },
+
+    "ratings": {
+      ".read": true,
+      "$uid": {
+        ".write": "auth != null && auth.uid == $uid",
+        ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 5"
+      }
+    },
+
+    "feedback": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid == $uid || auth.token.email == 'dwcstudy@gmail.com')",
+        "$feedback": {
+          ".write": "auth != null && auth.uid == $uid",
+          ".validate": "newData.hasChildren(['name', 'uid', 'stars', 'text', 't'])",
+          "name": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          },
+          "uid": {
+            ".validate": "newData.isString()"
+          },
+          "stars": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 5"
+          },
+          "text": {
+            ".validate": "newData.isString() && newData.val().length <= 500"
+          },
+          "t": {
+            ".validate": "newData.isNumber()"
+          }
+        }
+      }
+    },
+
+    "reports": {
+      ".read": "auth != null && auth.token.email == 'dwcstudy@gmail.com'",
+      "$report": {
+        ".write": "auth != null && ((data.exists() && auth.token.email == 'dwcstudy@gmail.com') || (!data.exists() && newData.child('uid').val() == auth.uid))",
+        ".validate": "newData.hasChildren(['uid', 'type', 't', 'status'])"
+      }
+    },
+
+    "classChanges": {
+      ".read": "auth != null && auth.token.email == 'dwcstudy@gmail.com'",
+      "$change": {
+        ".write": "auth != null && newData.child('uid').val() == auth.uid"
+      }
+    },
+
+    "coinsLog": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid == $uid || auth.token.email == 'dwcstudy@gmail.com')",
+        "$entry": {
+          ".write": "auth != null && auth.uid == $uid",
+          ".validate": "newData.hasChildren(['n', 't'])"
+        }
+      }
+    },
+
+    "reactions": {
+      "$chapter": {
+        ".read": true,
+        "$uid": {
+          ".write": "auth != null && auth.uid == $uid",
+          ".validate": "newData.isString()"
+        }
+      }
+    }
+  }
+}

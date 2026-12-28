@@ -2195,6 +2195,7 @@ import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword as signUp,sign
 import {getDatabase,ref,get,set,push,remove,update,onValue} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-database.js";
 const app=initializeApp({apiKey:"AIzaSyDW8XJ6aOGDQ3uTkPtG7RlDhZIB6h0iNOQ",authDomain:"dwcstudy-ad27f.firebaseapp.com",databaseURL:"https://dwcstudy-ad27f-default-rtdb.firebaseio.com",projectId:"dwcstudy-ad27f",storageBucket:"dwcstudy-ad27f.firebasestorage.app",messagingSenderId:"89865011297",appId:"1:89865011297:web:659c58ba10f7d7778a6a20"});
 const auth=getAuth(app),db=getDatabase(app),R=path=>ref(db,path);
+const ADMIN_EMAIL="dwcstudy@gmail.com";
 const G=document.getElementById("dwGate"),P=document.getElementById("dwPage"),U=document.getElementById("dwUser"),H=document.getElementById("dwHome");
 const h=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 const btn=(t,fn,cls="")=>h("button",{type:"button",textContent:t,className:cls,onclick:fn});
@@ -2260,7 +2261,7 @@ const home=()=>{G.hidden=true;if(location.hash){history.replaceState(null,"",loc
 function gate(reg){
  const name=inp("Enter Your Name"),id=inp("Enter Your UID");
  name.autocomplete="username";name.setAttribute("aria-label","Your name");id.setAttribute("aria-label","UID");id.inputMode="numeric";id.autocomplete="off";if(reg)name.maxLength=40;
- const isAdmin=()=>!reg&&name.value.includes("@");
+ const isAdmin=()=>!reg&&name.value.trim().toLowerCase()===ADMIN_EMAIL;
  const go_=async e=>{e.preventDefault();const n=name.value.trim(),b=e.submitter||e.target.querySelector(".r-gen");b.disabled=true;
   try{
    if(reg){registering=true;let tries=0,digits=8,uid,c;
@@ -2268,7 +2269,7 @@ function gate(reg){
      try{c=await signUp(auth,uid+"@dwcstudy.app",studentPw(uid))}catch(err){if(err.code!=="auth/email-already-in-use")throw err;if(++tries%5===0)digits++}}
     await set(R("users/"+c.user.uid),{name:n,uid,created:Date.now()});
     done(uid);
-   }else if(n.includes("@")){if(/@dwcstudy\.app$/i.test(n)){b.disabled=false;return toast("Incorrect details")}registering=true;const c=await signIn(auth,n,id.value); /* admin: email + password */
+   }else if(n.includes("@")){if(/@dwcstudy\.app$/i.test(n)||n.toLowerCase()!==ADMIN_EMAIL){b.disabled=false;return toast("Student ke liye Naam aur UID use karein")}registering=true;const c=await signIn(auth,n,id.value); /* admin: email + password */
     try{await get(R("users"));registering=false;home()}
     catch(err){await signOut(auth);registering=false;gate(false);toast("Firebase rules me ye email admin nahi hai: "+c.user.email)}}
    else{registering=true;const uid=id.value.trim(),c=await signIn(auth,uid+"@dwcstudy.app",studentPw(uid));const d=(await get(R("users/"+c.user.uid))).val();
@@ -2317,8 +2318,8 @@ onAuthStateChanged(auth,async user=>{
  try{localStorage.setItem("dw_known","1")}catch(e){}
  if(!registering){G.hidden=true;alive(user)}
  H.textContent=user?.email&&!/@dwcstudy\.app$/i.test(user.email)?"Admin Dashboard":"Student Dashboard";
- /* database rules hi batate hain ki admin kaun hai */
- try{await get(R("users"));admin=true}catch(e){}
+ /* Admin access sirf configured Firebase account se milega. */
+ admin=!!user?.email&&user.email.toLowerCase()===ADMIN_EMAIL;
  H.textContent=admin?"Admin Dashboard":"Student Dashboard";
 });
 U.onclick=()=>me?signOut(auth):gate(false);
@@ -2387,6 +2388,136 @@ async function panel(){
   card(h("h3",{textContent:"Students ("+students.length+")"}),h("table",{},...students.map(u=>h("tr",{},h("td",{textContent:u.name||""}),h("td",{textContent:u.uid||""}),h("td",{textContent:u.extra?.class||""}))))));
  P.hidden=false;
 }
+</script>
+
+<script type="module">
+/* ===== DarkWin Advanced Module (merged inline) ===== */
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut, updateEmail, updatePassword } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+import { getDatabase, ref, get, set, push, remove, runTransaction, query, orderByChild, limitToLast } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-database.js";
+
+const app = getApps().length ? getApps()[0] : initializeApp({
+  apiKey:"AIzaSyDW8XJ6aOGDQ3uTkPtG7RlDhZIB6h0iNOQ",
+  authDomain:"dwcstudy-ad27f.firebaseapp.com",
+  databaseURL:"https://dwcstudy-ad27f-default-rtdb.firebaseio.com",
+  projectId:"dwcstudy-ad27f",
+  storageBucket:"dwcstudy-ad27f.firebasestorage.app",
+  messagingSenderId:"89865011297",
+  appId:"1:89865011297:web:659c58ba10f7d7778a6a20"
+});
+const auth = getAuth(app), db = getDatabase(app), R = p => ref(db, p);
+const me = () => auth.currentUser;
+
+const el = (t,c,tx)=>{const e=document.createElement(t);if(c)e.className=c;if(tx!=null)e.textContent=tx;return e;};
+const toast = m =>{const t=document.getElementById("toast");if(t){t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),3200);}else console.log(m);};
+const key=(c,s,n)=>encodeURIComponent([c,s,n].join("|")).replace(/\./g,"%2E");
+async function isAdmin(){const u=me();return !!u?.email&&u.email.toLowerCase()==="dwcstudy@gmail.com";}
+
+/* 1. account status guard */
+onAuthStateChanged(auth, async u=>{
+  if(!u)return;
+  const st=await get(R("users/"+u.uid+"/status"));const v=st.val()||"active";
+  if(v==="disabled"||v==="suspended"){
+    document.body.innerHTML='<div style="min-height:100vh;display:grid;place-items:center;font-family:sans-serif;background:#120f3d;color:#fff;text-align:center;padding:24px"><div><h1 style="font-size:28px;margin-bottom:12px">Account '+(v==="suspended"?"Suspended":"Disabled")+'</h1><p style="max-width:420px;line-height:1.6;opacity:.85">Aapka account admin dwara '+v+' kar diya gaya hai. Support: darkwinsupport@gmail.com</p><button onclick="window.__dwLogout()" style="margin-top:20px;padding:12px 26px;border:0;border-radius:30px;background:linear-gradient(#946cf1,#5617e8);color:#fff;font-weight:700;cursor:pointer">Logout</button></div></div>';
+  }
+});
+window.__dwLogout=()=>signOut(auth).then(()=>location.reload());
+
+/* 2. wrong-activity detection */
+const susp={fails:0,lastReport:0};
+function reportActivity(type,detail){const u=me();if(!u)return;const now=Date.now();if(now-susp.lastReport<15000)return;susp.lastReport=now;push(R("reports"),{uid:u.uid,name:u.displayName||"",type,detail:detail||"",t:now,status:"open"});}
+let opens=[];
+window.addEventListener("darkwin:opened",()=>{const now=Date.now();opens.push(now);opens=opens.filter(x=>now-x<6000);if(opens.length>=8)reportActivity("rapid_access","8+ chapters opened in 6s");});
+document.addEventListener("keydown",e=>{if(e.key==="F12"||(e.ctrlKey&&e.shiftKey&&/i|j|c/i.test(e.key))){const v=document.getElementById("viewer");if(v&&!v.hidden)reportActivity("devtools_attempt","F12 / inspect while PDF open");}},true);
+window.addEventListener("darkwin:loginfail",()=>{susp.fails++;if(susp.fails>=5)reportActivity("login_failures",susp.fails+" failed attempts");});
+
+/* 3. UID card */
+async function makeUidCard(name,uid){
+  const W=900,H=520,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#120f3d");g.addColorStop(.55,"#5617e8");g.addColorStop(1,"#0c2874");
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  for(let i=0;i<60;i++){x.globalAlpha=Math.random()*.12;x.fillStyle="#bca3f6";x.beginPath();x.arc(Math.random()*W,Math.random()*H,Math.random()*3,0,7);x.fill();}
+  x.globalAlpha=1;x.fillStyle="#fff";x.font="800 46px Rajdhani, Arial";x.fillText("DarkWin",60,110);
+  x.fillStyle="#c5b0f7";x.font="600 22px Arial";x.fillText("PREMIUM STUDY NOTES  •  STUDENT ID CARD",60,150);
+  x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=2;x.beginPath();x.moveTo(60,185);x.lineTo(W-60,185);x.stroke();
+  x.fillStyle="#fff";x.font="700 34px Arial";x.fillText((name||"Student").slice(0,26),60,260);
+  x.fillStyle="#d8c9fa";x.font="600 18px Arial";x.fillText("NAME",60,300);
+  x.fillStyle="#fff";x.font="800 40px 'Courier New', monospace";x.fillText("UID: "+uid,60,400);
+  x.fillStyle="#b2b0cd";x.font="500 16px Arial";x.fillText("Issued "+new Date().toLocaleDateString("en-IN"),60,450);
+  x.fillStyle="#946cf1";x.beginPath();x.roundRect(W-200,60,140,140,28);x.fill();
+  x.fillStyle="#fff";x.font="900 90px Arial";x.textAlign="center";x.fillText("D",W-130,165);x.textAlign="left";
+  return c;
+}
+async function downloadUidCard(name,uid){ 
+  const c=await makeUidCard(name,uid);const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="DarkWin-UID-"+uid+".png";document.body.appendChild(a);a.click();a.remove();toast("Aapka UID card download ho gaya");
+}
+onAuthStateChanged(auth,async u=>{if(!u)return;if(localStorage.getItem("dw_card_"+u.uid))return;const nm=await get(R("users/"+u.uid+"/name"));setTimeout(()=>{downloadUidCard(nm.val()||u.displayName||"Student",u.uid);localStorage.setItem("dw_card_"+u.uid,"1");},1800);});
+window.dwDownloadCard=async()=>{const u=me();if(!u)return toast("Pehle login karein");const nm=await get(R("users/"+u.uid+"/name"));downloadUidCard(nm.val()||"Student",u.uid);};
+
+/* 4. coins + unlock */
+const REWARD_READ=5,REWARD_TEST=10,UNLOCK_COST=20;
+async function addCoins(uid,n){await runTransaction(R("users/"+uid+"/coins/total"),v=>(v||0)+n);push(R("coinsLog/"+uid),{n,t:Date.now()});}
+async function getCoins(uid){const s=await get(R("users/"+uid+"/coins/total"));return s.val()||0;}
+window.dwEarnCoins=async reason=>{const u=me();if(!u)return;const n=reason==="test"?REWARD_TEST:REWARD_READ;await addCoins(u.uid,n);toast("+"+n+" coins! Total: "+(await getCoins(u.uid)));};
+window.addEventListener("darkwin:chapterread",()=>window.dwEarnCoins("read"));
+window.addEventListener("darkwin:quizdone",()=>window.dwEarnCoins("test"));
+window.dwUnlock=async(c,s,n)=>{const u=me();if(!u)return toast("Login karein");const k=key(c,s,n);if((await get(R("users/"+u.uid+"/unlocked/"+k))).val())return true;const bal=await getCoins(u.uid);if(bal<UNLOCK_COST)return toast("Coins kam hain ("+bal+"/"+UNLOCK_COST+")");await addCoins(u.uid,-UNLOCK_COST);await set(R("users/"+u.uid+"/unlocked/"+k),true);toast("Chapter unlock! -"+UNLOCK_COST+" coins");return true;};
+
+/* 5. reactions */
+const REACTIONS={like:"👍",heart:"❤️",star:"⭐",fire:"🔥",clap:"👏"};
+window.dwReact=async(chapterKey,type)=>{const u=me();if(!u)return toast("Login karein");const rk=chapterKey.replace(/\./g,"_");await set(R("reactions/"+rk+"/"+u.uid),type);toast("Reaction bheja: "+(REACTIONS[type]||type));};
+
+/* 6. student dashboard */
+async function studentDashboard(){
+  const u=me();if(!u)return;const snap=await get(R("users/"+u.uid));const d=snap.val()||{};
+  const wrap=el("div");wrap.style.cssText="position:fixed;inset:0;z-index:9999;background:#0f0c33ee;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto";
+  const box=el("div");box.style.cssText="background:#fff;border:3px solid #875aef;border-radius:22px;max-width:520px;width:100%;padding:24px;color:#161248;font-family:Open Sans,sans-serif";
+  box.innerHTML="<h2 style='font:800 24px Rajdhani;letter-spacing:1px;margin-bottom:4px'>Student Dashboard</h2><p style='color:#595586;font-size:13px;margin-bottom:16px'>UID: <b>"+u.uid+"</b> • Coins: <b id='dwCoins'>…</b></p>";
+  const field=(label,val,type)=>{const l=el("label","",label);l.style.cssText="display:block;font-weight:700;font-size:13px;margin:10px 0 4px";const i=el("input");i.type=type||"text";i.value=val||"";i.style.cssText="width:100%;padding:11px 14px;border:2px solid #cbc9ef;border-radius:12px;font-size:14px";return{l,i};};
+  const nameF=field("Naam",d.name),emailF=field("Email",u.email,"email"),pwF=field("Naya Password (khali = na badle)","","password"),clsF=field("Class (6-12)",d.class),reasonF=field("Class change karne ka karan","");
+  [nameF,emailF,pwF,clsF,reasonF].forEach(o=>box.append(o.l,o.i));
+  const save=el("button","","Save Changes");save.style.cssText="margin-top:18px;width:100%;padding:14px;border:0;border-radius:30px;background:linear-gradient(#946cf1,#5617e8);color:#fff;font-weight:800;font-size:16px;cursor:pointer";
+  const close=el("button","","Band karein");close.style.cssText="margin-top:8px;width:100%;padding:10px;border:0;background:none;color:#595586;font-weight:700;cursor:pointer";
+  box.append(save,close);wrap.append(box);document.body.append(wrap);
+  document.getElementById("dwCoins").textContent=(await getCoins(u.uid))+" coins";
+  close.onclick=()=>wrap.remove();
+  save.onclick=async()=>{save.disabled=true;save.textContent="Saving…";try{
+    const newName=nameF.i.value.trim(),newEmail=emailF.i.value.trim(),newPw=pwF.i.value.trim(),newCls=clsF.i.value.trim(),reason=reasonF.i.value.trim();
+    if(newName)await set(R("users/"+u.uid+"/name"),newName);
+    if(newEmail&&newEmail!==u.email)await updateEmail(u,newEmail);
+    if(newPw){if(newPw.length<6)throw new Error("Password kam se kam 6 akshar");await updatePassword(u,newPw);}
+    if(newCls&&newCls!==d.class){if(!reason)throw new Error("Class change ke liye karan likhein");const oldCls=d.class||"";await set(R("users/"+u.uid+"/class"),newCls);await push(R("classChanges"),{uid:u.uid,from:oldCls,to:newCls,reason,t:Date.now()});await push(R("reports"),{uid:u.uid,name:newName||d.name||"",type:"class_change",detail:oldCls+" -> "+newCls+" | "+reason,t:Date.now(),status:"open"});}
+    toast("Profile update ho gayi");wrap.remove();
+  }catch(e){toast(e.message||"Update fail");save.disabled=false;save.textContent="Save Changes";}};
+}
+window.dwStudentDashboard=studentDashboard;
+
+/* 7. admin panel */
+async function adminPanel(){
+  if(!(await isAdmin()))return toast("Sirf admin ke liye");
+  const wrap=el("div");wrap.style.cssText="position:fixed;inset:0;z-index:9999;background:#0f0c33ee;overflow:auto;padding:16px";
+  const box=el("div");box.style.cssText="background:#fff;border:3px solid #875aef;border-radius:22px;max-width:920px;margin:0 auto;padding:22px;color:#161248;font-family:Open Sans,sans-serif";
+  box.innerHTML="<h2 style='font:800 26px Rajdhani;letter-spacing:1px'>Admin Dashboard</h2>";
+  const close=el("button","","✕ Band karein");close.style.cssText="float:right;border:0;background:#f4f3fc;border-radius:20px;padding:8px 16px;font-weight:700;cursor:pointer";close.onclick=()=>wrap.remove();box.prepend(close);
+  const rSec=el("div");rSec.innerHTML="<h3 style='margin:18px 0 8px;font:700 18px Rajdhani'>Reports / Wrong Activity</h3>";
+  const rs=await get(query(R("reports"),orderByChild("t"),limitToLast(40)));const rlist=[];rs.forEach(c=>rlist.push(Object.assign({_id:c.key},c.val())));rlist.reverse();
+  if(!rlist.length)rSec.append(el("p","","Koi report nahi."));
+  rlist.forEach(r=>{const row=el("div");row.style.cssText="display:flex;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #eee;font-size:13px";row.innerHTML="<span style='flex:1'><b>"+(r.type||"")+"</b> • "+(r.name||r.uid||"")+"<br><small style='color:#888'>"+(r.detail||"")+"</small></span>";const act=el("button","","Suspend");act.style.cssText="border:0;border-radius:12px;background:#fde;color:#b00;padding:7px 12px;font-weight:700;cursor:pointer";act.onclick=async()=>{await set(R("users/"+r.uid+"/status"),"suspended");await set(R("reports/"+r._id+"/status"),"actioned");toast("User suspend");};row.append(act);rSec.append(row);});
+  const uSec=el("div");uSec.innerHTML="<h3 style='margin:18px 0 8px;font:700 18px Rajdhani'>Users</h3>";
+  const us=await get(R("users"));const users=[];us.forEach(c=>users.push(Object.assign({_id:c.key},c.val())));
+  users.forEach(u=>{const row=el("div");row.style.cssText="display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:9px 0;border-bottom:1px solid #eee;font-size:13px";row.innerHTML="<span style='flex:1;min-width:160px'><b>"+(u.name||"")+"</b><br><small style='color:#888'>"+u._id+" • "+(u.role||"student")+" • "+(u.status||"active")+"</small></span>";
+    const mk=(t,fn,col)=>{const b=el("button","",t);b.style.cssText="border:0;border-radius:10px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;background:"+col+";color:#fff";b.onclick=fn;return b;};
+    row.append(
+      mk("Enable",async()=>{await set(R("users/"+u._id+"/status"),"active");toast("Enabled");},"#1547d2"),
+      mk("Disable",async()=>{await set(R("users/"+u._id+"/status"),"disabled");toast("Disabled");},"#6b7280"),
+      mk("Suspend",async()=>{await set(R("users/"+u._id+"/status"),"suspended");toast("Suspended");},"#b45309"),
+      mk("Delete",async()=>{if(confirm("User data delete? (UID "+u._id+")")){await remove(R("users/"+u._id));toast("Deleted (Auth account Console se hatayein)");row.remove();}},"#dc2626"),
+      mk("SMS",async()=>{const msg=prompt("User ("+u._id+") ko message:");if(!msg)return;await push(R("notifications"),{title:"Admin Message",body:msg,to:u._id,t:Date.now()});toast("Message bheja");},"#5617e8")
+    );uSec.append(row);});
+  box.append(rSec,uSec);wrap.append(box);document.body.append(wrap);
+}
+window.dwAdminPanel=adminPanel;
+console.log("DarkWin advanced module ready");
 </script>
 </body>
 </html>
